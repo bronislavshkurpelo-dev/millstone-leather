@@ -84,7 +84,7 @@ export default function CatalogPage() {
         </div>
 
         {/* Category Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-5 no-scrollbar">
+        <div className="flex items-center gap-2 overflow-x-auto overscroll-x-contain touch-pan-x pb-3 mb-5 no-scrollbar">
           {CATEGORIES.map((cat) => (
             <button
               key={cat.id}

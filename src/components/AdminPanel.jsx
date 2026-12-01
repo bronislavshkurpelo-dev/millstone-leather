@@ -20,6 +20,7 @@ import { CATEGORIES } from '../data/products';
 import { useProducts } from '../hooks/useProducts';
 import { checkAdminAuth, loginAdmin, logoutAdmin } from '../services/productStore';
 import BrandLogo from './BrandLogo';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 const CATEGORY_MAP = {
   straps: 'Ремешки для часов',
@@ -30,6 +31,7 @@ const CATEGORY_MAP = {
 };
 
 export default function AdminPanel({ onClose }) {
+  useBodyScrollLock(true);
   const [isAuthenticated, setIsAuthenticated] = useState(checkAdminAuth());
   const [passwordInput, setPasswordInput] = useState('');
   const [loginError, setLoginError] = useState('');

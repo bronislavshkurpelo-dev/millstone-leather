@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { X, Check, Clock, ExternalLink, MessageSquare, Star, Send } from 'lucide-react';
 import { MASTER_VK_LINK } from '../data/products';
 import { getReviewsForProduct, addReviewForProduct, formatReviewsWord } from '../services/reviewsStore';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 export default function ProductModal({ product, onClose, onReviewAdded }) {
+  useBodyScrollLock(Boolean(product));
   const [reviews, setReviews] = useState([]);
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [author, setAuthor] = useState('');
@@ -53,7 +55,7 @@ export default function ProductModal({ product, onClose, onReviewAdded }) {
       <div
         role="dialog"
         aria-modal="true"
-        className="relative bg-[#1B130B] border border-[#3E2C1A] rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl z-10 my-4"
+        className="relative bg-[#1B130B] border border-[#3E2C1A] rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto overscroll-contain shadow-2xl z-10 my-4"
       >
         {/* Close Button */}
         <button

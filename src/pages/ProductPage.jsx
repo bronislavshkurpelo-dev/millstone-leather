@@ -171,7 +171,7 @@ export default function ProductPage({ productId }) {
 
             {/* Clickable Thumbnails Strip */}
             {hasCarousel && (
-              <div className="flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar">
+              <div className="flex items-center gap-2.5 overflow-x-auto overscroll-x-contain touch-pan-x pb-1 no-scrollbar">
                 {gallery.map((imgSrc, idx) => (
                   <button
                     key={idx}

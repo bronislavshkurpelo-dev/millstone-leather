@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { X, ShieldCheck, FileText, CheckCircle2 } from 'lucide-react';
 import { LEGAL_DOCS } from '../data/legalContent';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 export default function LegalModal({ isOpen, onClose, initialTab = 'privacy' }) {
   const [activeTab, setActiveTab] = useState(initialTab);
+  useBodyScrollLock(isOpen);
 
   useEffect(() => {
     if (isOpen && initialTab) {
@@ -96,7 +98,7 @@ export default function LegalModal({ isOpen, onClose, initialTab = 'privacy' }) 
         </div>
 
         {/* Document Content (Properly bounded scrollable region with min-h-0) */}
-        <div className="p-5 sm:p-7 overflow-y-auto min-h-0 flex-1 space-y-5 text-sm text-[#D6C4AF] leading-relaxed break-words">
+        <div className="p-5 sm:p-7 overflow-y-auto overscroll-contain min-h-0 flex-1 space-y-5 text-sm text-[#D6C4AF] leading-relaxed break-words">
           
           <div className="pb-4 border-b border-[#322314]">
             <h2 className="text-lg sm:text-xl font-extrabold text-[#F7EFE4] mb-1 leading-snug">
