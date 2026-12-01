@@ -24,15 +24,14 @@
   );
 }
 
-/* Full-width Hero Vignette Banner matching the reference logo background */
+/* Subtle warm ambient hero surface (seamless dark espresso with soft amber vignette) */
 .hero-logo-banner {
   background: radial-gradient(
-    ellipse 68% 74% at 50% 48%,
-    #ffb95a 0%,
-    #f5ad46 38%,
-    #cf8324 66%,
-    #3d230b 87%,
-    #0e0904 100%
+    ellipse 62% 70% at 50% 42%,
+    rgba(255, 185, 90, 0.14) 0%,
+    rgba(196, 122, 34, 0.06) 42%,
+    #19110A 78%,
+    #130D07 100%
   );
 }
 

@@ -1,55 +1,50 @@
 import React from 'react';
 
 /**
- * 1-to-1 Millstone Brand Logo extracted directly from the master's cliché reference.
+ * Seamless 1-to-1 Millstone Brand Logo extracted directly from the master's cliché.
+ * Renders directly in warm honey-amber (#ffb95a) on transparent background so it blends
+ * naturally into the dark espresso surfaces without heavy boxes or glaring badges.
  */
-export default function BrandLogo({ variant = 'badge', size = 'md', showSubtitle = false, lightMode = false, className = '' }) {
+export default function BrandLogo({ variant = 'default', size = 'md', showSubtitle = false, className = '' }) {
   if (variant === 'hero') {
     return (
       <img
-        src="/images/millstone-cliche-black.png"
+        src="/images/millstone-cliche-amber.png"
         alt="Millstone"
-        className={`w-[240px] sm:w-[320px] md:w-[380px] h-auto object-contain select-none pointer-events-none ${className}`}
+        className={`w-[200px] sm:w-[260px] md:w-[300px] h-auto object-contain select-none pointer-events-none opacity-95 drop-shadow-[0_4px_24px_rgba(255,185,90,0.14)] ${className}`}
       />
     );
   }
 
   const sizeStyles = {
     sm: {
-      box: 'px-3 py-1.5 rounded-xl',
-      img: 'h-6 sm:h-7 w-auto',
+      img: 'h-7 sm:h-8 w-auto',
       sub: 'text-[10px]'
     },
     md: {
-      box: 'px-4 py-2 rounded-xl',
       img: 'h-8 sm:h-9 w-auto',
       sub: 'text-[10px]'
+    },
+    lg: {
+      img: 'h-10 sm:h-11 w-auto',
+      sub: 'text-[11px]'
     }
   }[size] || {
-    box: 'px-4 py-2 rounded-xl',
     img: 'h-8 sm:h-9 w-auto',
     sub: 'text-[10px]'
   };
 
   return (
-    <div className={`inline-flex items-center gap-2.5 ${className}`}>
-      <div
-        className={`logo-vignette-bg ${sizeStyles.box} shadow-sm flex items-center justify-center overflow-hidden`}
-      >
-        <img
-          src="/images/millstone-cliche-black.png"
-          alt="Millstone"
-          className={`${sizeStyles.img} object-contain select-none pointer-events-none`}
-        />
-      </div>
+    <div className={`inline-flex items-center gap-3 ${className}`}>
+      <img
+        src="/images/millstone-cliche-amber.png"
+        alt="Millstone"
+        className={`${sizeStyles.img} object-contain select-none pointer-events-none opacity-95 group-hover:opacity-100 transition-opacity`}
+      />
       {showSubtitle && (
-        <span
-          className={`hidden sm:block ${sizeStyles.sub} font-semibold uppercase tracking-[0.14em] leading-tight ${
-            lightMode ? 'text-[#5C4936]' : 'text-[#b5a392]'
-          }`}
-        >
+        <span className="hidden sm:block pl-3 border-l border-[#3A2918] text-[10px] font-medium uppercase tracking-[0.14em] leading-tight text-[#A6927A]">
           Кожа ручной работы
-          <span className={`block font-bold ${lightMode ? 'text-[#140E08]' : 'text-[#FFB95A]'}`}>
+          <span className="block font-semibold text-[#E8D8C3]">
             Санкт-Петербург
           </span>
         </span>
