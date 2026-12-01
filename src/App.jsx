@@ -54,7 +54,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFBF4] text-[#140E08] flex flex-col font-sans selection:bg-[#FFB95A] selection:text-[#0E0A06]">
+    <div className="min-h-screen bg-[#130D07] text-[#F7EFE4] flex flex-col font-sans selection:bg-[#FFB95A] selection:text-[#0E0A06]">
       <Navbar onOpenAdmin={handleOpenAdmin} />
       <main className="flex-grow">
         <Hero />

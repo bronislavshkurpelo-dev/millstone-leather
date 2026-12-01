@@ -3,8 +3,8 @@
 @layer base {
   body {
     font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #FFFBF4;
-    color: #140E08;
+    background-color: #130D07;
+    color: #F7EFE4;
   }
   h1, h2, h3, .font-display {
     font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -27,12 +27,12 @@
 /* Full-width Hero Vignette Banner matching the reference logo background */
 .hero-logo-banner {
   background: radial-gradient(
-    ellipse 68% 72% at 50% 48%,
+    ellipse 68% 74% at 50% 48%,
     #ffb95a 0%,
     #f5ad46 38%,
-    #cf8324 68%,
-    #3d230b 88%,
-    #0c0804 100%
+    #cf8324 66%,
+    #3d230b 87%,
+    #0e0904 100%
   );
 }
 
@@ -45,17 +45,17 @@
   scrollbar-width: none;
 }
 
-/* Custom subtle scrollbar */
+/* Custom scrollbar in logo tones */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #FFF6E8;
+  background: #130D07;
 }
 ::-webkit-scrollbar-thumb {
-  background: #DFC39B;
+  background: #3D2B19;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #F2A238;
+  background: #FFB95A;
 }

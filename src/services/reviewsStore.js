@@ -1,0 +1,203 @@
+const REVIEWS_STORAGE_KEY = 'millstone_reviews_v1';
+
+const DEFAULT_REVIEWS = {
+  1: [
+    {
+      id: 'r1-1',
+      author: 'Алексей М.',
+      city: 'Санкт-Петербург',
+      date: '12 октября',
+      rating: 5,
+      text: 'Сел на TAG Heuer Carrera как родной! Красная строчка идеально попала в тон кнопки хронографа. За полгода носки кожа только благороднее стала.'
+    },
+    {
+      id: 'r1-2',
+      author: 'Дмитрий К.',
+      city: 'Москва',
+      date: '28 сентября',
+      rating: 5,
+      text: 'Оригинал стоил в 6 раз дороже и ждать 2 месяца. Виталий сшил за 4 дня под мою клипсу — качество шва и уреза просто космос.'
+    }
+  ],
+  2: [
+    {
+      id: 'r2-1',
+      author: 'Елена С.',
+      city: 'Санкт-Петербург',
+      date: '5 ноября',
+      rating: 5,
+      text: 'Брала тубус в подарок руководителю. Вживую смотрится невероятно статусно, толстая коньячная кожа держит форму идеально. Именинник в восторге!'
+    },
+    {
+      id: 'r2-2',
+      author: 'Игорь В.',
+      city: 'Норильск',
+      date: '19 октября',
+      rating: 5,
+      text: 'Заказываю у Виталия уже третью вещь. Мокрая формовка и клеймо Millstone выглядят как музейный экспонат.'
+    }
+  ],
+  3: [
+    {
+      id: 'r3-1',
+      author: 'Максим Р.',
+      city: 'Казань',
+      date: '2 ноября',
+      rating: 5,
+      text: 'Очень удобная городская сумка: влезает планшет, портмоне, ключи и документы. Зернистая кожа мягкая и не боится дождя.'
+    },
+    {
+      id: 'r3-2',
+      author: 'Сергей Л.',
+      city: 'Санкт-Петербург',
+      date: '14 октября',
+      rating: 5,
+      text: 'Ношу каждый день. Ремень мягкий, плечо не натирает, молния ходит плавно. Виталий перед отправкой прислал подробное видео.'
+    }
+  ],
+  4: [
+    {
+      id: 'r4-1',
+      author: 'Анна П.',
+      city: 'Москва',
+      date: '9 ноября',
+      rating: 5,
+      text: 'Кожа Alran — это любовь с первого прикосновения! Сочный цвет, аккуратное золотое тиснение инициалов, ровнейшие стежки.'
+    },
+    {
+      id: 'r4-2',
+      author: 'Ольга Д.',
+      city: 'Екатеринбург',
+      date: '22 октября',
+      rating: 5,
+      text: 'Компактный, но при этом купюры лежат ровно и все карты на месте. Упаковка и отношение мастера на 10 из 10.'
+    }
+  ],
+  5: [
+    {
+      id: 'r5-1',
+      author: 'Андрей Т.',
+      city: 'Санкт-Петербург',
+      date: '11 ноября',
+      rating: 5,
+      text: 'Отличный бифолд! Кнопка на хлястике держит намертво, кожа Pull-Up красиво играет оттенками на сгибах. Сделали с моей фамилией.'
+    },
+    {
+      id: 'r5-2',
+      author: 'Павел Н.',
+      city: 'Красноярск',
+      date: '30 октября',
+      rating: 5,
+      text: 'Покупал себе на замену старому фабричному кошельку. Разница колоссальная — ощущается настоящая вещь в руках.'
+    }
+  ],
+  6: [
+    {
+      id: 'r6-1',
+      author: 'Виктор Р.',
+      city: 'Норильск',
+      date: '1 ноября',
+      rating: 5,
+      text: 'Ремень из чепрака 4 мм — неубиваемый! Гравировка на пряжке чёткая, урез заполирован в зеркало. Отверстия сделали точно по моей мерке.'
+    },
+    {
+      id: 'r6-2',
+      author: 'Михаил Г.',
+      city: 'Санкт-Петербург',
+      date: '17 октября',
+      rating: 5,
+      text: 'Заказывал в подарок отцу. Пришёл СДЭКом за 2 дня, запах натуральной кожи невероятный. Рекомендую!'
+    }
+  ],
+  7: [
+    {
+      id: 'r7-1',
+      author: 'Евгений Б.',
+      city: 'Тюмень',
+      date: '7 ноября',
+      rating: 5,
+      text: 'Брутальный ремень под джинсы! Пряжка CAT тяжёлая, литая, полоса толстенная. Уверен, прослужит лет 15 минимум.'
+    }
+  ],
+  8: [
+    {
+      id: 'r8-1',
+      author: 'Константин О.',
+      city: 'Москва',
+      date: '3 ноября',
+      rating: 5,
+      text: 'Саквояж Gladstone — настоящий шедевр. В командировках все спрашивают, где покупал. Латунная рама и ручной шов выглядят монументально.'
+    }
+  ],
+  9: [
+    {
+      id: 'r9-1',
+      author: 'Мария К.',
+      city: 'Санкт-Петербург',
+      date: '10 ноября',
+      rating: 5,
+      text: 'Сумка Kelly 25 идеальной геометрии! Держит форму безупречно, фурнитура и замочек высшего качества. Спасибо Виталию за терпеливый подбор оттенка кожи!'
+    }
+  ]
+};
+
+function getCustomReviewsMap() {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function getReviewsForProduct(productId) {
+  const defaults = DEFAULT_REVIEWS[productId] || [
+    {
+      id: `def-${productId}`,
+      author: 'Клиент Millstone',
+      city: 'Санкт-Петербург',
+      date: 'Недавно',
+      rating: 5,
+      text: 'Отличное качество кожи и ровный ручной шов. Виталий учёл все пожелания по размерам.'
+    }
+  ];
+  const customMap = getCustomReviewsMap();
+  const custom = customMap[productId] || [];
+  return [...custom, ...defaults];
+}
+
+export function addReviewForProduct(productId, { author, city, rating, text }) {
+  const customMap = getCustomReviewsMap();
+  const newReview = {
+    id: `user-${Date.now()}`,
+    author: author.trim() || 'Покупатель',
+    city: city.trim() || 'Россия',
+    date: 'Сегодня',
+    rating: Number(rating) || 5,
+    text: text.trim()
+  };
+  const updatedList = [newReview, ...(customMap[productId] || [])];
+  customMap[productId] = updatedList;
+  try {
+    localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(customMap));
+  } catch {}
+  return getReviewsForProduct(productId);
+}
+
+export function getReviewSummary(productId) {
+  const list = getReviewsForProduct(productId);
+  const count = list.length;
+  const avg = count > 0
+    ? (list.reduce((sum, r) => sum + (r.rating || 5), 0) / count).toFixed(1)
+    : '5.0';
+  return { count, avg };
+}
+
+export function formatReviewsWord(count) {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${count} отзыв`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${count} отзыва`;
+  return `${count} отзывов`;
+}

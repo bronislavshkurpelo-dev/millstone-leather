@@ -17,8 +17,8 @@ export default function Navbar({ onOpenAdmin }) {
     <header
       className={`sticky top-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? 'bg-[#FFFBF4]/95 backdrop-blur-md shadow-sm border-b border-[#EFE2CE]'
-          : 'bg-[#FFFBF4] border-b border-[#F3E8D8]'
+          ? 'bg-[#130D07]/95 backdrop-blur-md shadow-xl border-b border-[#342415]'
+          : 'bg-[#130D07] border-b border-[#291C10]'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -26,21 +26,21 @@ export default function Navbar({ onOpenAdmin }) {
           
           {/* Logo */}
           <a href="#" className="group flex items-center shrink-0">
-            <BrandLogo variant="badge" size="sm" showSubtitle={true} lightMode={true} />
+            <BrandLogo variant="badge" size="sm" showSubtitle={true} lightMode={false} />
           </a>
 
           {/* Concise Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#3D3024]">
-            <a href="#catalog" className="hover:text-[#C97B18] transition-colors">
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#D6C4AF]">
+            <a href="#catalog" className="hover:text-[#FFB95A] transition-colors">
               Каталог
             </a>
-            <a href="#customizer" className="hover:text-[#C97B18] transition-colors">
+            <a href="#customizer" className="hover:text-[#FFB95A] transition-colors">
               Калькулятор
             </a>
-            <a href="#about" className="hover:text-[#C97B18] transition-colors">
+            <a href="#about" className="hover:text-[#FFB95A] transition-colors">
               О мастере
             </a>
-            <a href="#contacts" className="hover:text-[#C97B18] transition-colors">
+            <a href="#contacts" className="hover:text-[#FFB95A] transition-colors">
               Контакты
             </a>
           </nav>
@@ -51,7 +51,7 @@ export default function Navbar({ onOpenAdmin }) {
               href={MASTER_VK_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-wider font-bold text-[#0E0A06] bg-[#FFB95A] hover:bg-[#F2A238] rounded-xl transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-wider font-bold text-[#0E0A06] bg-[#FFB95A] hover:bg-[#F2A238] rounded-xl transition-colors shadow-md shadow-[#FFB95A]/15"
             >
               <span>Написать в VK</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -71,7 +71,7 @@ export default function Navbar({ onOpenAdmin }) {
             </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-[#140E08] hover:bg-[#F6EBD9] rounded-xl border border-[#E8D8C0]"
+              className="p-2 text-[#F7EFE4] hover:bg-[#24190F] rounded-xl border border-[#3A2918]"
               aria-label="Открыть меню"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -81,17 +81,17 @@ export default function Navbar({ onOpenAdmin }) {
 
         {/* Mobile dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-[#EFE2CE] space-y-2.5">
-            <a href="#catalog" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#140E08]">
+          <div className="lg:hidden py-4 border-t border-[#2E2012] space-y-2.5">
+            <a href="#catalog" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#F7EFE4] hover:text-[#FFB95A]">
               Каталог изделий
             </a>
-            <a href="#customizer" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#140E08]">
+            <a href="#customizer" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#F7EFE4] hover:text-[#FFB95A]">
               Калькулятор заказа
             </a>
-            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#140E08]">
+            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#F7EFE4] hover:text-[#FFB95A]">
               О мастере
             </a>
-            <a href="#contacts" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#140E08]">
+            <a href="#contacts" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#F7EFE4] hover:text-[#FFB95A]">
               Контакты
             </a>
             <div className="pt-2 flex flex-col gap-2">
@@ -109,9 +109,9 @@ export default function Navbar({ onOpenAdmin }) {
                   setMobileMenuOpen(false);
                   if (onOpenAdmin) onOpenAdmin();
                 }}
-                className="w-full py-2.5 rounded-xl bg-[#F6ECDC] text-[#5C4936] font-semibold text-xs flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 rounded-xl bg-[#21170E] border border-[#3A2918] text-[#C4B098] font-semibold text-xs flex items-center justify-center gap-1.5"
               >
-                <Lock className="w-3.5 h-3.5" />
+                <Lock className="w-3.5 h-3.5 text-[#FFB95A]" />
                 <span>Панель мастера</span>
               </button>
             </div>

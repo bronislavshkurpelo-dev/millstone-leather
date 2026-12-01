@@ -32,15 +32,15 @@ export default function Contacts({ onOpenLegal }) {
   };
 
   return (
-    <section id="contacts" className="py-12 sm:py-16 bg-[#FFF5E4] border-t border-[#EFE2CE] scroll-mt-20">
+    <section id="contacts" className="py-12 sm:py-16 bg-[#191109] border-t border-[#322314] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-xl mx-auto mb-8">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#140E08]">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F7EFE4]">
             Обсудим ваш заказ
           </h2>
-          <p className="text-xs sm:text-sm text-[#6E5C4B] mt-1.5">
+          <p className="text-xs sm:text-sm text-[#A8947C] mt-1.5">
             Отвечаю лично в VK каждый день с 10:00 до 22:00
           </p>
         </div>
@@ -49,14 +49,14 @@ export default function Contacts({ onOpenLegal }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch mb-12">
           
           {/* Left: Direct VK */}
-          <div className="bg-[#0E0A06] text-white rounded-3xl p-6 sm:p-7 shadow-lg flex flex-col justify-between h-full">
+          <div className="bg-[#21170E] border border-[#3A2918] text-white rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between h-full">
             <div>
               <div className="flex items-center justify-between gap-4 mb-3">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#FFB95A] block">
                     Прямая связь
                   </span>
-                  <h3 className="text-xl font-extrabold text-white mt-0.5">
+                  <h3 className="text-xl font-extrabold text-[#F7EFE4] mt-0.5">
                     Страница мастера в VK
                   </h3>
                 </div>
@@ -65,7 +65,7 @@ export default function Contacts({ onOpenLegal }) {
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#B8A898] leading-relaxed mb-6">
+              <p className="text-xs sm:text-sm text-[#BFA98E] leading-relaxed mb-6">
                 Свежие работы, видео отрезов кожи, процесс пошива и отзывы клиентов.
               </p>
 
@@ -81,33 +81,33 @@ export default function Contacts({ onOpenLegal }) {
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-5 border-t border-white/10">
-              <div className="p-3.5 rounded-2xl bg-white/5">
+              <div className="p-3.5 rounded-2xl bg-[#150E08] border border-[#302114]">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#FFB95A] mb-1">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>Город</span>
                 </div>
-                <div className="text-xs sm:text-sm font-bold">Санкт-Петербург</div>
-                <div className="text-[11px] text-[#9E8E7E]">СДЭК / Почта по РФ</div>
+                <div className="text-xs sm:text-sm font-bold text-[#F7EFE4]">Санкт-Петербург</div>
+                <div className="text-[11px] text-[#9E8A72]">СДЭК / Почта по РФ</div>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-white/5">
+              <div className="p-3.5 rounded-2xl bg-[#150E08] border border-[#302114]">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#FFB95A] mb-1">
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>Ответ</span>
                 </div>
-                <div className="text-xs sm:text-sm font-bold">1–2 часа</div>
-                <div className="text-[11px] text-[#9E8E7E]">Ежедневно 10–22</div>
+                <div className="text-xs sm:text-sm font-bold text-[#F7EFE4]">1–2 часа</div>
+                <div className="text-[11px] text-[#9E8A72]">Ежедневно 10–22</div>
               </div>
             </div>
           </div>
 
           {/* Right: Quick Inquiry Form */}
-          <div className="bg-white border border-[#EFE2CE] rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col justify-between h-full">
+          <div className="bg-[#21170E] border border-[#3A2918] rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between h-full">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#B86E10] block">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#FFB95A] block">
                 Быстрая заявка
               </span>
-              <h3 className="text-xl font-extrabold text-[#140E08] mt-0.5 mb-4">
+              <h3 className="text-xl font-extrabold text-[#F7EFE4] mt-0.5 mb-4">
                 Напишите пожелания
               </h3>
 
@@ -119,7 +119,7 @@ export default function Contacts({ onOpenLegal }) {
                     placeholder="Ваше имя"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-[#FFFBF4] border border-[#E5D6BF] rounded-xl px-4 py-2.5 text-sm text-[#140E08] focus:outline-none focus:border-[#F2A238]"
+                    className="w-full bg-[#150E08] border border-[#3D2B1A] rounded-xl px-4 py-2.5 text-sm text-[#F7EFE4] placeholder:text-[#8A755E] focus:outline-none focus:border-[#FFB95A]"
                   />
                   <input
                     type="text"
@@ -127,7 +127,7 @@ export default function Contacts({ onOpenLegal }) {
                     placeholder="VK или телефон"
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
-                    className="w-full bg-[#FFFBF4] border border-[#E5D6BF] rounded-xl px-4 py-2.5 text-sm text-[#140E08] focus:outline-none focus:border-[#F2A238]"
+                    className="w-full bg-[#150E08] border border-[#3D2B1A] rounded-xl px-4 py-2.5 text-sm text-[#F7EFE4] placeholder:text-[#8A755E] focus:outline-none focus:border-[#FFB95A]"
                   />
                 </div>
 
@@ -136,7 +136,7 @@ export default function Contacts({ onOpenLegal }) {
                   placeholder="Что хотите заказать (модель, цвет кожи, размеры)..."
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  className="w-full bg-[#FFFBF4] border border-[#E5D6BF] rounded-xl px-4 py-2.5 text-sm text-[#140E08] focus:outline-none focus:border-[#F2A238] resize-none"
+                  className="w-full bg-[#150E08] border border-[#3D2B1A] rounded-xl px-4 py-2.5 text-sm text-[#F7EFE4] placeholder:text-[#8A755E] focus:outline-none focus:border-[#FFB95A] resize-none"
                 />
               </form>
             </div>
@@ -151,12 +151,12 @@ export default function Contacts({ onOpenLegal }) {
                 <span>Написать мастеру в VK</span>
               </button>
 
-              <p className="text-[10px] text-[#847260] text-center pt-2 leading-relaxed">
+              <p className="text-[10px] text-[#8E7A64] text-center pt-2 leading-relaxed">
                 Нажимая кнопку, вы соглашаетесь с{' '}
                 <button
                   type="button"
                   onClick={() => onOpenLegal && onOpenLegal('privacy')}
-                  className="text-[#B86E10] hover:underline font-semibold"
+                  className="text-[#FFB95A] hover:underline font-semibold"
                 >
                   Политикой конфиденциальности (152-ФЗ)
                 </button>
@@ -172,17 +172,17 @@ export default function Contacts({ onOpenLegal }) {
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={idx} className="bg-white border border-[#EFE2CE] rounded-2xl overflow-hidden">
+                <div key={idx} className="bg-[#21170E] border border-[#382717] rounded-2xl overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-[#140E08] hover:text-[#B86E10] transition-colors"
+                    className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-[#F7EFE4] hover:text-[#FFB95A] transition-colors"
                   >
                     <span>{item.q}</span>
-                    <ChevronDown className={`w-4 h-4 text-[#D98A1E] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 text-[#FFB95A] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-4 text-xs sm:text-sm text-[#5C4936] leading-relaxed border-t border-[#F4EBD9] pt-2.5">
+                    <div className="px-5 pb-4 text-xs sm:text-sm text-[#C4B098] leading-relaxed border-t border-[#322314] pt-2.5">
                       {item.a}
                     </div>
                   )}
