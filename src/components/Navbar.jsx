@@ -134,6 +134,34 @@ export default function Navbar({ onOpenAdmin }) {
           </div>
         )}
       </div>
+      {/* Subtle animated golden stitch seam along header bottom */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 2"
+        preserveAspectRatio="none"
+        className="w-full h-[2px] block opacity-40 pointer-events-none"
+      >
+        <defs>
+          <linearGradient id="navStitchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#FFB95A" stopOpacity="0" />
+            <stop offset="15%" stopColor="#FFB95A" stopOpacity="0.55" />
+            <stop offset="85%" stopColor="#FFB95A" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#FFB95A" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <line
+          x1="0"
+          y1="1"
+          x2="1440"
+          y2="1"
+          stroke="url(#navStitchGrad)"
+          strokeWidth="1.2"
+          strokeDasharray="7 8"
+          strokeLinecap="round"
+          className="animate-stitch-flow"
+          style={{ animationDuration: '24s' }}
+        />
+      </svg>
     </header>
   );
 }

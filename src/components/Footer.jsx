@@ -2,13 +2,15 @@ import React from 'react';
 import { MASTER_VK_LINK } from '../data/products';
 import { ExternalLink, Lock, ShieldCheck, Scale } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import StitchDivider from './StitchDivider';
 import { Link } from '../utils/router';
 
 export default function Footer({ onOpenAdmin, onOpenLegal }) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0E0A06] text-[#A89888] text-xs py-10">
+    <footer className="bg-[#0E0A06] text-[#A89888] text-xs pb-10">
+      <StitchDivider className="mb-8" showCenterDiamond={true} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         
         {/* Top Row */}

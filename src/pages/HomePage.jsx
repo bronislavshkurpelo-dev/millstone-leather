@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { ArrowRight, Sliders, ChevronLeft, ChevronRight, MessageCircle, Ruler, Palette, Camera } from 'lucide-react';
 import Hero from '../components/Hero';
 import ProductCard from '../components/ProductCard';
+import StitchDivider from '../components/StitchDivider';
 import { useProducts } from '../hooks/useProducts';
 import { Link } from '../utils/router';
 
@@ -118,6 +119,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <StitchDivider className="my-2" />
+      </div>
 
       {/* Featured Catalog Scrollable Shelf (Ozon-style horizontal carousel) */}
       <section className="py-8 sm:py-12 bg-[#130D07]">
@@ -237,6 +242,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <StitchDivider className="my-2" showCenterDiamond={false} />
+      </div>
 
       {/* Compact Calculator Callout Strip */}
       <section className="pb-14 pt-6 bg-[#130D07]">
