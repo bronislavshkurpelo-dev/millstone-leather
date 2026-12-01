@@ -6,7 +6,7 @@ import { useProducts } from '../hooks/useProducts';
 import { Link } from '../utils/router';
 
 const CRAFT_TAGS = [
-  'Ручной седельный шов',
+  'Ручной и машинный шов',
   'Цельный чепрак 4 мм',
   'Французская кожа Alran',
   'Кожа аллигатора',

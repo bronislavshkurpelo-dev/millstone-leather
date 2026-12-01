@@ -123,8 +123,8 @@ export default function Hero() {
           <div className="bg-[#1D150D]/90 border border-[#352516] hover:border-[#FFB95A]/50 transition-colors rounded-2xl px-4 py-3 flex items-center gap-3">
             <Scissors className="w-5 h-5 text-[#FFB95A] shrink-0" />
             <div>
-              <div className="text-xs sm:text-sm font-bold text-[#F7EFE4]">100% ручной шов</div>
-              <div className="text-[11px] text-[#A6927A]">Седельный, двумя иглами</div>
+              <div className="text-xs sm:text-sm font-bold text-[#F7EFE4]">Ручной и машинный шов</div>
+              <div className="text-[11px] text-[#A6927A]">Седельный и машинный пошив</div>
             </div>
           </div>
 
