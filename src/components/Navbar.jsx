@@ -37,9 +37,6 @@ export default function Navbar({ onOpenAdmin }) {
             <a href="#customizer" className="hover:text-[#FFB95A] transition-colors">
               Калькулятор
             </a>
-            <a href="#about" className="hover:text-[#FFB95A] transition-colors">
-              О мастере
-            </a>
             <a href="#contacts" className="hover:text-[#FFB95A] transition-colors">
               Контакты
             </a>
@@ -87,9 +84,6 @@ export default function Navbar({ onOpenAdmin }) {
             </a>
             <a href="#customizer" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#F7EFE4] hover:text-[#FFB95A]">
               Калькулятор заказа
-            </a>
-            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#F7EFE4] hover:text-[#FFB95A]">
-              О мастере
             </a>
             <a href="#contacts" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#F7EFE4] hover:text-[#FFB95A]">
               Контакты

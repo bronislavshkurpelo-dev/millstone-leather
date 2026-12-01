@@ -22,7 +22,6 @@ export default function Footer({ onOpenAdmin, onOpenLegal }) {
           <div className="flex flex-wrap items-center justify-center gap-5 font-medium">
             <a href="#catalog" className="hover:text-[#FFB95A] transition-colors">Каталог</a>
             <a href="#customizer" className="hover:text-[#FFB95A] transition-colors">Калькулятор</a>
-            <a href="#about" className="hover:text-[#FFB95A] transition-colors">О мастере</a>
             <a href="#contacts" className="hover:text-[#FFB95A] transition-colors">Контакты</a>
             <a
               href={MASTER_VK_LINK}

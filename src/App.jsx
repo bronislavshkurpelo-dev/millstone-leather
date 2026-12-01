@@ -3,7 +3,6 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Portfolio from './components/Portfolio';
 import CustomOrderCalculator from './components/CustomOrderCalculator';
-import MasterStory from './components/MasterStory';
 import Contacts from './components/Contacts';
 import Footer from './components/Footer';
 import AdminPanel from './components/AdminPanel';
@@ -60,7 +59,6 @@ export default function App() {
         <Hero />
         <Portfolio />
         <CustomOrderCalculator />
-        <MasterStory />
         <Contacts onOpenLegal={handleOpenLegal} />
       </main>
       <Footer onOpenAdmin={handleOpenAdmin} onOpenLegal={handleOpenLegal} />
