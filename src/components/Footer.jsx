@@ -1,8 +1,8 @@
 import React from 'react';
-import { SOCIAL_LINKS } from '../data/products';
-import { ExternalLink, Lock, ShieldCheck, Scale } from 'lucide-react';
+import { Lock, ShieldCheck, Scale } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import StitchDivider from './StitchDivider';
+import SocialButtons from './SocialButtons';
 import { Link } from '../utils/router';
 
 export default function Footer({ onOpenAdmin, onOpenLegal }) {
@@ -22,26 +22,19 @@ export default function Footer({ onOpenAdmin, onOpenLegal }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-5 font-medium">
-            <Link to="/" className="hover:text-[#FFB95A] transition-colors">Главная</Link>
-            <Link to="/catalog" className="hover:text-[#FFB95A] transition-colors">Каталог</Link>
-            <Link to="/calculator" className="hover:text-[#FFB95A] transition-colors">Калькулятор</Link>
-            <Link to="/contacts" className="hover:text-[#FFB95A] transition-colors">Контакты</Link>
-            {SOCIAL_LINKS.map((item) => (
-              <a
-                key={item.id}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#FFB95A] hover:underline flex items-center gap-1"
-              >
-                <span>{item.short}</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            ))}
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
+            <div className="flex items-center gap-5 font-medium">
+              <Link to="/" className="hover:text-[#FFB95A] transition-colors">Главная</Link>
+              <Link to="/catalog" className="hover:text-[#FFB95A] transition-colors">Каталог</Link>
+              <Link to="/calculator" className="hover:text-[#FFB95A] transition-colors">Калькулятор</Link>
+              <Link to="/contacts" className="hover:text-[#FFB95A] transition-colors">Контакты</Link>
+            </div>
+
+            <SocialButtons variant="compact" className="justify-center" />
+
             <button
               onClick={onOpenAdmin}
-              className="hover:text-[#FFB95A] text-[#8C7A68] transition-colors flex items-center gap-1.5 py-1 px-2.5 rounded-lg border border-white/10 hover:border-[#FFB95A]/40 text-[11px]"
+              className="hover:text-[#FFB95A] text-[#8C7A68] transition-colors flex items-center gap-1.5 py-2 px-3 rounded-xl border border-white/10 hover:border-[#FFB95A]/40 text-[11px]"
             >
               <Lock className="w-3 h-3 text-[#FFB95A]" />
               <span>Вход для мастера</span>

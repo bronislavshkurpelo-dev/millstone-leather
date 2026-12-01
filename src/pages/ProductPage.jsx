@@ -14,7 +14,8 @@ import {
   Star,
   Truck
 } from 'lucide-react';
-import { CATEGORIES, MASTER_VK_LINK, MASTER_TG_LINK, MASTER_MAX_LINK } from '../data/products';
+import { CATEGORIES, MASTER_VK_LINK } from '../data/products';
+import SocialButtons from '../components/SocialButtons';
 import { useProducts } from '../hooks/useProducts';
 import {
   getReviewsForProduct,
@@ -252,25 +253,10 @@ export default function ProductPage({ productId, onOpenLegal }) {
                 </Link>
               </div>
 
-              {/* Alternative messengers (Telegram & MAX) */}
-              <div className="flex items-center gap-2 text-xs">
+              {/* Alternative messengers (styled brand-icon buttons) */}
+              <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="text-[#8E7A64]">Или написать в:</span>
-                <a
-                  href={MASTER_TG_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-2.5 py-1 rounded-lg bg-[#150E08] hover:bg-[#2A1E13] border border-[#382717] text-[#FFB95A] font-semibold transition-colors"
-                >
-                  Telegram
-                </a>
-                <a
-                  href={MASTER_MAX_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-2.5 py-1 rounded-lg bg-[#150E08] hover:bg-[#2A1E13] border border-[#382717] text-[#FFB95A] font-semibold transition-colors"
-                >
-                  MAX
-                </a>
+                <SocialButtons variant="compact" ids={['tg', 'max', 'ig']} />
               </div>
 
               <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#322314] text-xs text-[#C4B098]">

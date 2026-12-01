@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { MessageSquare, MapPin, Send, ExternalLink, ChevronDown } from 'lucide-react';
-import { MASTER_VK_LINK, SOCIAL_LINKS } from '../data/products';
+import { MessageSquare, MapPin, Send, ChevronDown } from 'lucide-react';
+import { MASTER_VK_LINK } from '../data/products';
+import SocialButtons from './SocialButtons';
 
 const FAQ_ITEMS = [
   {
@@ -63,38 +64,8 @@ export default function Contacts({ onOpenLegal }) {
                 Свежие работы, видео отрезов кожи, процесс пошива и прямая связь с Виталием.
               </p>
 
-              {/* 4 Channels Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
-                {SOCIAL_LINKS.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`p-3.5 rounded-xl border transition-all flex items-center justify-between gap-2 ${
-                      item.id === 'vk'
-                        ? 'bg-[#FFB95A] hover:bg-[#F2A238] border-[#FFB95A] text-[#0E0A06]'
-                        : 'bg-[#150E08] hover:bg-[#2A1E13] border-[#382717] hover:border-[#FFB95A]/60 text-[#F7EFE4]'
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="text-sm font-extrabold leading-tight">{item.name}</div>
-                      <div
-                        className={`text-[11px] truncate mt-0.5 ${
-                          item.id === 'vk' ? 'text-[#2B1C0B] font-medium' : 'text-[#A8947C]'
-                        }`}
-                      >
-                        {item.handle}
-                      </div>
-                    </div>
-                    <ExternalLink
-                      className={`w-4 h-4 shrink-0 ${
-                        item.id === 'vk' ? 'text-[#0E0A06]' : 'text-[#FFB95A]'
-                      }`}
-                    />
-                  </a>
-                ))}
-              </div>
+              {/* 4 Styled Brand-Icon Buttons */}
+              <SocialButtons variant="cards" className="mb-4" />
 
               <p className="text-[10px] text-[#7D6B59] leading-snug mb-5">
                 * Instagram принадлежит компании Meta Platforms Inc., признанной экстремистской организацией и запрещённой на территории РФ.
