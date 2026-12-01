@@ -87,8 +87,41 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* Concise Advantages of Ordering Directly from the Master */}
+      <section className="pt-10 pb-4 sm:pt-12 sm:pb-6 bg-[#130D07]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-5">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#F7EFE4]">
+              Почему заказывают у мастера
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {MASTER_ADVANTAGES.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={idx}
+                  className="bg-[#1D150D] border border-[#352516] hover:border-[#FFB95A]/45 transition-colors rounded-2xl p-4 sm:p-5 flex flex-col gap-2.5"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-[#FFB95A]/12 border border-[#FFB95A]/25 flex items-center justify-center text-[#FFB95A]">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <h3 className="text-sm font-bold text-[#F7EFE4]">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#A8947C] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Featured Catalog Scrollable Shelf (Ozon-style horizontal carousel) */}
-      <section className="py-10 sm:py-14 bg-[#130D07]">
+      <section className="py-8 sm:py-12 bg-[#130D07]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="flex items-end justify-between gap-4 mb-6">
@@ -202,39 +235,6 @@ export default function HomePage() {
                 <div className="text-[11px] text-[#D6C4AF] line-clamp-1 px-0.5">{item.title}</div>
               </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Concise Advantages of Ordering Directly from the Master */}
-      <section className="py-8 sm:py-10 bg-[#130D07]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-5">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#F7EFE4]">
-              Почему заказывают у мастера
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {MASTER_ADVANTAGES.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={idx}
-                  className="bg-[#1D150D] border border-[#352516] hover:border-[#FFB95A]/45 transition-colors rounded-2xl p-4 sm:p-5 flex flex-col gap-2.5"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-[#FFB95A]/12 border border-[#FFB95A]/25 flex items-center justify-center text-[#FFB95A]">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-sm font-bold text-[#F7EFE4]">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-[#A8947C] leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>
