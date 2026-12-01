@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import {
   ArrowLeft,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   ExternalLink,
   Heart,
@@ -27,6 +29,7 @@ export default function ProductPage({ productId }) {
   const product = products.find((p) => String(p.id) === String(productId));
 
   const [isFav, setIsFav] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
   const [reviews, setReviews] = useState([]);
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [author, setAuthor] = useState('');
@@ -38,6 +41,7 @@ export default function ProductPage({ productId }) {
     if (product) {
       setReviews(getReviewsForProduct(product.id));
       setShowReviewForm(false);
+      setActiveSlide(0);
     }
   }, [product]);
 
@@ -62,6 +66,12 @@ export default function ProductPage({ productId }) {
       </section>
     );
   }
+
+  const gallery = Array.isArray(product.images) && product.images.length > 0
+    ? product.images
+    : [product.image];
+  const hasCarousel = gallery.length > 1;
+  const currentImg = gallery[activeSlide] || product.image;
 
   const categoryObj = CATEGORIES.find((c) => c.id === product.category);
   const avgRating = reviews.length > 0
@@ -108,13 +118,13 @@ export default function ProductPage({ productId }) {
         {/* Main Ozon-style Product Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           
-          {/* Left: Product Photo (6 cols) */}
-          <div className="lg:col-span-6">
+          {/* Left: Product Photo Carousel (6 cols) */}
+          <div className="lg:col-span-6 space-y-3">
             <div className="relative bg-[#0E0A06] border border-[#322314] rounded-3xl aspect-[4/5] sm:aspect-square flex items-center justify-center p-6 sm:p-8 overflow-hidden shadow-xl">
               <img
-                src={product.image}
+                src={currentImg}
                 alt={product.title}
-                className="w-full h-full object-contain"
+                className="w-full h-full object-contain transition-opacity duration-200"
               />
               {product.tag && (
                 <span className="absolute top-4 left-4 px-3 py-1 text-xs font-bold bg-[#FFB95A] text-[#0E0A06] rounded-lg shadow">
@@ -133,7 +143,55 @@ export default function ProductPage({ productId }) {
                   }`}
                 />
               </button>
+
+              {hasCarousel && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSlide((prev) => (prev - 1 + gallery.length) % gallery.length)}
+                    aria-label="Предыдущее фото"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1B130B]/90 hover:bg-[#2A1D12] border border-[#3E2C1A] text-[#F7EFE4] flex items-center justify-center transition-colors shadow-lg"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSlide((prev) => (prev + 1) % gallery.length)}
+                    aria-label="Следующее фото"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#1B130B]/90 hover:bg-[#2A1D12] border border-[#3E2C1A] text-[#F7EFE4] flex items-center justify-center transition-colors shadow-lg"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                  <span className="absolute bottom-4 right-4 px-2.5 py-1 rounded-lg bg-[#0E0A06]/85 border border-white/10 text-[11px] font-bold text-[#EFE3D4]">
+                    {activeSlide + 1} / {gallery.length}
+                  </span>
+                </>
+              )}
             </div>
+
+            {/* Clickable Thumbnails Strip */}
+            {hasCarousel && (
+              <div className="flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar">
+                {gallery.map((imgSrc, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    className={`w-16 h-20 sm:w-20 sm:h-24 rounded-xl bg-[#0E0A06] p-1.5 border-2 shrink-0 overflow-hidden transition-all ${
+                      idx === activeSlide
+                        ? 'border-[#FFB95A] shadow-md shadow-[#FFB95A]/20'
+                        : 'border-[#322314] opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={imgSrc}
+                      alt={`${product.title} — ракурс ${idx + 1}`}
+                      className="w-full h-full object-contain"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Right: Title, Price, Specs, Buy Box (6 cols) */}
