@@ -337,27 +337,28 @@ export default function AdminPanel({ onClose }) {
 
           </div>
 
-          {/* Search & Filter Bar */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mt-6 pt-6 border-t border-[#291e15]">
+          {/* Search & Filter Bar (stacked cleanly with flex-wrap so zero buttons overflow) */}
+          <div className="space-y-3.5 mt-6 pt-6 border-t border-[#291e15]">
             
-            <div className="md:col-span-6 relative">
+            <div className="relative max-w-xl">
               <Search className="w-4 h-4 text-[#8c7b6f] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Поиск по названию или описанию изделия..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#120f0c] border border-[#33251a] rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors"
+                className="w-full bg-[#120f0c] border border-[#33251a] rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#f5eee8] focus:outline-none focus:border-[#FFB95A] transition-colors"
               />
             </div>
 
-            <div className="md:col-span-6 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <div className="flex flex-wrap items-center gap-2">
               <button
+                type="button"
                 onClick={() => setSelectedCategory('all')}
-                className={`px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-colors ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
                   selectedCategory === 'all'
-                    ? 'bg-[#f0a843] text-[#0d0a07] font-bold'
-                    : 'bg-[#120f0c] text-[#9c8c7f] hover:text-[#f5eee8] border border-[#33251a]'
+                    ? 'bg-[#FFB95A] text-[#0d0a07] font-bold'
+                    : 'bg-[#120f0c] text-[#b5a396] hover:text-[#f5eee8] border border-[#33251a] hover:border-[#FFB95A]/50'
                 }`}
               >
                 Все ({products.length})
@@ -367,11 +368,12 @@ export default function AdminPanel({ onClose }) {
                 return (
                   <button
                     key={cat.id}
+                    type="button"
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-colors ${
+                    className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
                       selectedCategory === cat.id
-                        ? 'bg-[#f0a843] text-[#0d0a07] font-bold'
-                        : 'bg-[#120f0c] text-[#9c8c7f] hover:text-[#f5eee8] border border-[#33251a]'
+                        ? 'bg-[#FFB95A] text-[#0d0a07] font-bold'
+                        : 'bg-[#120f0c] text-[#b5a396] hover:text-[#f5eee8] border border-[#33251a] hover:border-[#FFB95A]/50'
                     }`}
                   >
                     {cat.name} ({count})
