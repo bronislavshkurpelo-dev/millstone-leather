@@ -1,6 +1,6 @@
 import { PRODUCTS as DEFAULT_PRODUCTS } from '../data/products';
 
-const STORAGE_KEY = 'millstone_catalog_v3';
+const STORAGE_KEY = 'millstone_catalog_v4';
 const AUTH_KEY = 'millstone_admin_auth_v1';
 const DEFAULT_PASSWORD = 'millstone2026';
 

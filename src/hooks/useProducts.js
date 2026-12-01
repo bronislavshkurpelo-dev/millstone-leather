@@ -19,7 +19,7 @@ export function useProducts() {
 
     // Also sync on window storage event if modified in another tab
     const handleStorage = (e) => {
-      if (e.key === 'millstone_catalog_v3') {
+      if (e.key === 'millstone_catalog_v4') {
         setProducts(getProducts());
       }
     };
