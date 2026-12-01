@@ -1,9 +1,32 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { ArrowRight, Sliders, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, Sliders, ChevronLeft, ChevronRight, MessageCircle, Ruler, Palette, Camera } from 'lucide-react';
 import Hero from '../components/Hero';
 import ProductCard from '../components/ProductCard';
 import { useProducts } from '../hooks/useProducts';
 import { Link } from '../utils/router';
+
+const MASTER_ADVANTAGES = [
+  {
+    icon: MessageCircle,
+    title: 'Напрямую без посредников',
+    desc: 'Общаетесь лично с мастером — без наценок магазинов и переплат.'
+  },
+  {
+    icon: Ruler,
+    title: 'Точно по вашим меркам',
+    desc: 'Подгонка под корпус часов, обхват талии и нужный формат карманов.'
+  },
+  {
+    icon: Palette,
+    title: 'Свой дизайн и кожа',
+    desc: 'Выбираете кожу по видео, цвет нити, фурнитуру и именное тиснение.'
+  },
+  {
+    icon: Camera,
+    title: 'Фотоотчёт до отправки',
+    desc: 'Присылаю фото и видео готового изделия перед отправкой СДЭКом.'
+  }
+];
 
 const CRAFT_TAGS = [
   'Ручной и машинный шов',
@@ -179,6 +202,39 @@ export default function HomePage() {
                 <div className="text-[11px] text-[#D6C4AF] line-clamp-1 px-0.5">{item.title}</div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Concise Advantages of Ordering Directly from the Master */}
+      <section className="py-8 sm:py-10 bg-[#130D07]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-5">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#F7EFE4]">
+              Почему заказывают у мастера
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {MASTER_ADVANTAGES.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={idx}
+                  className="bg-[#1D150D] border border-[#352516] hover:border-[#FFB95A]/45 transition-colors rounded-2xl p-4 sm:p-5 flex flex-col gap-2.5"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-[#FFB95A]/12 border border-[#FFB95A]/25 flex items-center justify-center text-[#FFB95A]">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <h3 className="text-sm font-bold text-[#F7EFE4]">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#A8947C] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
