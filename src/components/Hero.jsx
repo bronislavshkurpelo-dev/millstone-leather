@@ -19,7 +19,7 @@ export default function Hero() {
             <h1 className="flex flex-col items-center">
               <BrandLogo variant="hero" />
               <span className="text-base sm:text-xl font-semibold text-[#EFE3D4] mt-5">
-                Ремешки для часов, ремни, сумки и кошельки ручной работы
+                Широкий ассортимент авторских изделий из натуральной кожи — ручная работа по вашим меркам
               </span>
             </h1>
 
