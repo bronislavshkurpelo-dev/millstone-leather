@@ -25,7 +25,7 @@ const THREAD_COLORS = [
   { id: 'red', name: 'Красная', hex: '#B91C1C' },
 ];
 
-export default function CustomOrderCalculator() {
+export default function CustomOrderCalculator({ onOpenLegal }) {
   const [selectedItem, setSelectedItem] = useState(ITEM_TYPES[0]);
   const [selectedLeather, setSelectedLeather] = useState(LEATHER_TYPES[0]);
   const [selectedThread, setSelectedThread] = useState(THREAD_COLORS[0]);
@@ -250,6 +250,17 @@ export default function CustomOrderCalculator() {
                 {copied ? <Check className="w-4 h-4 text-[#FFB95A]" /> : <Copy className="w-4 h-4" />}
                 <span>{copied ? 'Скопировано в буфер' : 'Скопировать расчёт'}</span>
               </button>
+
+              <p className="text-[10px] text-[#8A7662] text-center pt-1.5 leading-relaxed">
+                Расчёт ориентировочный и не является публичной офертой (ст. 437 ГК РФ).{' '}
+                <button
+                  type="button"
+                  onClick={() => onOpenLegal && onOpenLegal('terms')}
+                  className="text-[#FFB95A] hover:underline"
+                >
+                  Условия заказа
+                </button>
+              </p>
             </div>
           </div>
 

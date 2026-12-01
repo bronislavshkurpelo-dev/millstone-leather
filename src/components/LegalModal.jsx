@@ -128,12 +128,12 @@ export default function LegalModal({ isOpen, onClose, initialTab = 'privacy' }) 
           {/* Requisites Footer Box */}
           <div className="bg-[#130D07] border border-[#322314] p-4 rounded-2xl text-xs text-[#A8947C] space-y-1">
             <span className="font-bold text-[#F7EFE4] block mb-1">
-              Реквизиты оператора и мастера:
+              Реквизиты оператора и исполнителя (ст. 9 ЗоЗПП, 422-ФЗ):
             </span>
             <p>Жерновой Виталий (Мастерская Millstone)</p>
-            <p>Статус: Плательщик налога на профессиональный доход (Самозанятый)</p>
-            <p>Регион деятельности: г. Санкт-Петербург, доставка по всей территории РФ</p>
-            <p className="break-all">Канал связи: https://vk.ru/millstone_v</p>
+            <p>Статус: Плательщик НПД (Самозанятый), выдаётся официальный чек ФНС «Мой налог»</p>
+            <p>Регион деятельности: г. Санкт-Петербург, доставка СДЭК и Почтой по всей РФ</p>
+            <p className="break-all">Канал связи и отзыв согласия: https://vk.ru/millstone_v</p>
           </div>
 
         </div>

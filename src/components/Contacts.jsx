@@ -22,9 +22,11 @@ export default function Contacts({ onOpenLegal }) {
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
   const [comment, setComment] = useState('');
+  const [consentChecked, setConsentChecked] = useState(false);
 
   const handleQuickInquiry = (e) => {
     e.preventDefault();
+    if (!consentChecked) return;
     const query = encodeURIComponent(
       `Здравствуйте, Виталий! Заявка с сайта Millstone:\nИмя: ${name || 'Клиент'}\nКонтакт: ${contact}\nПожелания: ${comment || 'Консультация по заказу'}`
     );
@@ -138,6 +140,35 @@ export default function Contacts({ onOpenLegal }) {
                   onChange={(e) => setComment(e.target.value)}
                   className="w-full bg-[#150E08] border border-[#3D2B1A] rounded-xl px-4 py-2.5 text-sm text-[#F7EFE4] placeholder:text-[#8A755E] focus:outline-none focus:border-[#FFB95A] resize-none"
                 />
+
+                {/* Required 152-FZ Consent Checkbox (unchecked by default) */}
+                <label className="flex items-start gap-2.5 text-[11px] text-[#B5A089] cursor-pointer pt-1 leading-relaxed">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={consentChecked}
+                    onChange={(e) => setConsentChecked(e.target.checked)}
+                    className="w-4 h-4 mt-0.5 accent-[#FFB95A] rounded shrink-0"
+                  />
+                  <span>
+                    Даю{' '}
+                    <button
+                      type="button"
+                      onClick={() => onOpenLegal && onOpenLegal('consent')}
+                      className="text-[#FFB95A] hover:underline font-semibold"
+                    >
+                      согласие на обработку персональных данных
+                    </button>{' '}
+                    и принимаю{' '}
+                    <button
+                      type="button"
+                      onClick={() => onOpenLegal && onOpenLegal('privacy')}
+                      className="text-[#FFB95A] hover:underline font-semibold"
+                    >
+                      Политику конфиденциальности (152-ФЗ)
+                    </button>
+                  </span>
+                </label>
               </form>
             </div>
 
@@ -145,22 +176,16 @@ export default function Contacts({ onOpenLegal }) {
               <button
                 type="submit"
                 form="quick-inquiry-form"
-                className="w-full py-3.5 px-5 rounded-xl bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] font-bold text-sm transition-colors flex items-center justify-center gap-2"
+                disabled={!consentChecked}
+                className={`w-full py-3.5 px-5 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2 ${
+                  consentChecked
+                    ? 'bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] cursor-pointer'
+                    : 'bg-[#362717] text-[#8A755E] cursor-not-allowed'
+                }`}
               >
                 <Send className="w-4 h-4" />
                 <span>Написать мастеру в VK</span>
               </button>
-
-              <p className="text-[10px] text-[#8E7A64] text-center pt-2 leading-relaxed">
-                Нажимая кнопку, вы соглашаетесь с{' '}
-                <button
-                  type="button"
-                  onClick={() => onOpenLegal && onOpenLegal('privacy')}
-                  className="text-[#FFB95A] hover:underline font-semibold"
-                >
-                  Политикой конфиденциальности (152-ФЗ)
-                </button>
-              </p>
             </div>
           </div>
 

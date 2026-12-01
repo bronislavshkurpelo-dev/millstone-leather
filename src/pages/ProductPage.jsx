@@ -24,7 +24,7 @@ import {
 import { Link } from '../utils/router';
 import ProductCard from '../components/ProductCard';
 
-export default function ProductPage({ productId }) {
+export default function ProductPage({ productId, onOpenLegal }) {
   const { products } = useProducts();
   const product = products.find((p) => String(p.id) === String(productId));
 
@@ -36,6 +36,7 @@ export default function ProductPage({ productId }) {
   const [city, setCity] = useState('');
   const [rating, setRating] = useState(5);
   const [text, setText] = useState('');
+  const [reviewConsent, setReviewConsent] = useState(false);
 
   useEffect(() => {
     if (product) {
@@ -86,13 +87,14 @@ export default function ProductPage({ productId }) {
 
   const handleAddReview = (e) => {
     e.preventDefault();
-    if (!text.trim()) return;
+    if (!text.trim() || !reviewConsent) return;
     const updated = addReviewForProduct(product.id, { author, city, rating, text });
     setReviews(updated);
     setAuthor('');
     setCity('');
     setRating(5);
     setText('');
+    setReviewConsent(false);
     setShowReviewForm(false);
   };
 
@@ -358,9 +360,36 @@ export default function ProductPage({ productId }) {
                 className="w-full bg-[#130D07] border border-[#3E2C1A] rounded-xl px-4 py-2.5 text-sm text-[#F7EFE4] placeholder:text-[#7E6B57] focus:outline-none focus:border-[#FFB95A] resize-none"
               />
 
+              {/* Required 152-FZ (art. 10.1) Consent Checkbox for publishing review */}
+              <label className="flex items-start gap-2 text-[11px] text-[#B5A089] cursor-pointer leading-relaxed">
+                <input
+                  type="checkbox"
+                  required
+                  checked={reviewConsent}
+                  onChange={(e) => setReviewConsent(e.target.checked)}
+                  className="w-4 h-4 mt-0.5 accent-[#FFB95A] rounded shrink-0"
+                />
+                <span>
+                  Даю{' '}
+                  <button
+                    type="button"
+                    onClick={() => onOpenLegal && onOpenLegal('consent')}
+                    className="text-[#FFB95A] hover:underline font-semibold"
+                  >
+                    согласие на публикацию имени и отзыва
+                  </button>{' '}
+                  (ст. 10.1 152-ФЗ)
+                </span>
+              </label>
+
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] font-bold text-xs sm:text-sm transition-colors"
+                disabled={!reviewConsent}
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-colors ${
+                  reviewConsent
+                    ? 'bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] cursor-pointer'
+                    : 'bg-[#362717] text-[#8A755E] cursor-not-allowed'
+                }`}
               >
                 <Send className="w-4 h-4" />
                 <span>Опубликовать отзыв</span>

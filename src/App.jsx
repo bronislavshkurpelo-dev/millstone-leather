@@ -17,7 +17,7 @@ function PageContent({ onOpenLegal }) {
   // Match /product/:id
   const productMatch = path.match(/^\/product\/([^/]+)\/?$/);
   if (productMatch) {
-    return <ProductPage productId={productMatch[1]} />;
+    return <ProductPage productId={productMatch[1]} onOpenLegal={onOpenLegal} />;
   }
 
   if (path === '/catalog' || path === '/catalog/') {
@@ -34,7 +34,7 @@ function PageContent({ onOpenLegal }) {
             <span className="text-[#EFE3D4] font-semibold">Калькулятор заказа</span>
           </nav>
         </div>
-        <CustomOrderCalculator />
+        <CustomOrderCalculator onOpenLegal={onOpenLegal} />
       </div>
     );
   }

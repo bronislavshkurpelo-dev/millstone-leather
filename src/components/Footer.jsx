@@ -70,8 +70,8 @@ export default function Footer({ onOpenAdmin, onOpenLegal }) {
           </div>
 
           <div className="flex flex-col md:flex-row items-center justify-between gap-3 pt-2 border-t border-white/5 text-[10px] text-[#6E6053]">
-            <p className="text-center md:text-left max-w-2xl">
-              Информация на сайте носит ознакомительный характер и не является публичной офертой (ст. 437 ГК РФ).
+            <p className="text-center md:text-left max-w-2xl leading-relaxed">
+              Информация на сайте не является публичной офертой (ст. 437 ГК РФ). Упоминаемые бренды часов принадлежат их правообладателям и указаны для обозначения совместимости. По каждой оплате выдаётся чек ФНС «Мой налог» (422-ФЗ).
             </p>
             <div className="text-center md:text-right shrink-0">
               © {currentYear} Millstone • Виталий Жерновой (Самозанятый, СПб)

@@ -18,9 +18,9 @@ export default function CookieBanner({ onOpenLegal }) {
     }
   }, []);
 
-  const handleAccept = () => {
+  const handleChoice = (choice) => {
     try {
-      localStorage.setItem(STORAGE_KEY, 'accepted');
+      localStorage.setItem(STORAGE_KEY, choice);
     } catch (e) {}
     setVisible(false);
   };
@@ -33,25 +33,31 @@ export default function CookieBanner({ onOpenLegal }) {
         <ShieldCheck className="w-4 h-4 text-[#FFB95A] shrink-0 mt-0.5" />
         <div className="flex-grow">
           <p className="leading-relaxed text-[#C9BBA9]">
-            Используем cookie для работы сайта. Продолжая, вы соглашаетесь с{' '}
+            Используем файлы cookie и localStorage для работы сайта. Подробнее в{' '}
             <button
               onClick={() => onOpenLegal('privacy')}
               className="text-[#FFB95A] hover:underline font-semibold"
             >
-              Политикой (152-ФЗ)
+              Политике (152-ФЗ)
             </button>.
           </p>
-          <div className="flex items-center gap-2 mt-2.5">
+          <div className="flex flex-wrap items-center gap-2 mt-2.5">
             <button
-              onClick={handleAccept}
-              className="py-1.5 px-4 rounded-lg bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] font-bold text-xs transition-colors"
+              onClick={() => handleChoice('all')}
+              className="py-1.5 px-3.5 rounded-lg bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] font-bold text-xs transition-colors"
             >
               Принять
+            </button>
+            <button
+              onClick={() => handleChoice('essential')}
+              className="py-1.5 px-3 rounded-lg bg-white/10 hover:bg-white/15 text-[#D6C4AF] font-semibold text-xs transition-colors"
+            >
+              Только необходимые
             </button>
           </div>
         </div>
         <button
-          onClick={handleAccept}
+          onClick={() => handleChoice('essential')}
           className="text-[#8A7A6A] hover:text-white p-0.5"
           aria-label="Закрыть"
         >
