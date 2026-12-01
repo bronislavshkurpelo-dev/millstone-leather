@@ -1,133 +1,152 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, ShieldCheck, FileText, CheckCircle2 } from 'lucide-react';
 import { LEGAL_DOCS } from '../data/legalContent';
 
 export default function LegalModal({ isOpen, onClose, initialTab = 'privacy' }) {
   const [activeTab, setActiveTab] = useState(initialTab);
 
+  useEffect(() => {
+    if (isOpen && initialTab) {
+      setActiveTab(initialTab);
+    }
+  }, [isOpen, initialTab]);
+
   if (!isOpen) return null;
 
   const currentDoc = LEGAL_DOCS[activeTab] || LEGAL_DOCS.privacy;
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0c0a08]/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-[#18130e] border border-[#3d2c1f] rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden my-8 flex flex-col max-h-[90vh]">
+    <div
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        onClick={(e) => e.stopPropagation()}
+        className="bg-[#1B130B] border border-[#3E2C1A] rounded-3xl max-w-3xl w-full max-h-[88vh] shadow-2xl overflow-hidden flex flex-col"
+      >
         
         {/* Header */}
-        <div className="p-6 border-b border-[#2d2117] flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#f0a843]/15 border border-[#f0a843]/30 flex items-center justify-center text-[#f0a843]">
+        <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#322314] flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FFB95A]/15 border border-[#FFB95A]/30 flex items-center justify-center text-[#FFB95A] shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <div>
-              <span className="text-[10px] uppercase font-bold tracking-widest text-[#f0a843] block">
+            <div className="min-w-0">
+              <span className="text-[10px] uppercase font-bold tracking-widest text-[#FFB95A] block">
                 Юридическая информация • РФ
               </span>
-              <h3 className="font-display text-lg sm:text-xl font-bold text-[#f5eee8]">
+              <h3 className="text-base sm:text-lg font-extrabold text-[#F7EFE4] truncate">
                 Правовые документы Millstone
               </h3>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-[#241a12] text-[#9c8c7f] hover:text-[#f5eee8] hover:bg-[#33251a] flex items-center justify-center transition-colors"
+            className="w-9 h-9 rounded-full bg-[#271C11] text-[#C4B098] hover:text-white hover:bg-[#362617] flex items-center justify-center transition-colors shrink-0 border border-[#3E2C1A]"
             aria-label="Закрыть"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Tab Navigation */}
-        <div className="flex border-b border-[#2d2117] bg-[#14100c] px-6 gap-2 overflow-x-auto no-scrollbar shrink-0">
+        {/* Tab Navigation — wrapped cleanly so nothing overflows */}
+        <div className="flex flex-wrap border-b border-[#322314] bg-[#150E08] px-4 sm:px-6 py-2 gap-1.5 shrink-0">
           <button
+            type="button"
             onClick={() => setActiveTab('privacy')}
-            className={`py-3.5 px-4 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors flex items-center gap-2 ${
+            className={`py-2 px-3 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 ${
               activeTab === 'privacy'
-                ? 'border-[#f0a843] text-[#f5eee8]'
-                : 'border-transparent text-[#8c7b6f] hover:text-[#d6c7bc]'
+                ? 'bg-[#FFB95A] text-[#0E0A06] font-bold'
+                : 'text-[#B5A089] hover:text-[#F7EFE4] hover:bg-[#241A10]'
             }`}
           >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Политика конфиденциальности (152-ФЗ)</span>
+            <FileText className="w-3.5 h-3.5 shrink-0" />
+            <span>Политика (152-ФЗ)</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('terms')}
-            className={`py-3.5 px-4 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors flex items-center gap-2 ${
+            className={`py-2 px-3 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 ${
               activeTab === 'terms'
-                ? 'border-[#f0a843] text-[#f5eee8]'
-                : 'border-transparent text-[#8c7b6f] hover:text-[#d6c7bc]'
+                ? 'bg-[#FFB95A] text-[#0E0A06] font-bold'
+                : 'text-[#B5A089] hover:text-[#F7EFE4] hover:bg-[#241A10]'
             }`}
           >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Пользовательское соглашение и оферта</span>
+            <FileText className="w-3.5 h-3.5 shrink-0" />
+            <span>Соглашение и оферта</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('consent')}
-            className={`py-3.5 px-4 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors flex items-center gap-2 ${
+            className={`py-2 px-3 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 ${
               activeTab === 'consent'
-                ? 'border-[#f0a843] text-[#f5eee8]'
-                : 'border-transparent text-[#8c7b6f] hover:text-[#d6c7bc]'
+                ? 'bg-[#FFB95A] text-[#0E0A06] font-bold'
+                : 'text-[#B5A089] hover:text-[#F7EFE4] hover:bg-[#241A10]'
             }`}
           >
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>Согласие на обработку данных</span>
+            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+            <span>Согласие на данные</span>
           </button>
         </div>
 
-        {/* Document Content (Scrollable) */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm text-[#b8a79a] leading-relaxed flex-grow">
+        {/* Document Content (Properly bounded scrollable region with min-h-0) */}
+        <div className="p-5 sm:p-7 overflow-y-auto min-h-0 flex-1 space-y-5 text-sm text-[#D6C4AF] leading-relaxed break-words">
           
-          <div className="pb-4 border-b border-[#2d2117]">
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#f5eee8] mb-1">
+          <div className="pb-4 border-b border-[#322314]">
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#F7EFE4] mb-1 leading-snug">
               {currentDoc.title}
             </h2>
-            <p className="text-xs text-[#f0a843] font-medium">
+            <p className="text-xs text-[#FFB95A] font-medium">
               {currentDoc.subtitle}
             </p>
-            <span className="text-[11px] text-[#78695d] block mt-1">
+            <span className="text-[11px] text-[#8E7A64] block mt-1">
               {currentDoc.date}
             </span>
           </div>
 
           {currentDoc.sections.map((section, idx) => (
             <div key={idx} className="space-y-2">
-              <h4 className="font-semibold text-sm text-[#f5eee8] text-base">
+              <h4 className="font-bold text-sm sm:text-base text-[#F7EFE4]">
                 {section.heading}
               </h4>
-              <div className="space-y-2 text-xs sm:text-sm text-[#9c8c7f]">
+              <div className="space-y-2 text-xs sm:text-sm text-[#C4B098]">
                 {section.content.map((p, pIdx) => (
-                  <p key={pIdx}>{p}</p>
+                  <p key={pIdx} className="break-words">{p}</p>
                 ))}
               </div>
             </div>
           ))}
 
           {/* Requisites Footer Box */}
-          <div className="pt-6 border-t border-[#2d2117] bg-[#120f0c] p-4 rounded-xl text-xs text-[#8c7b6f]">
-            <span className="font-bold text-[#d6c7bc] block mb-1">
+          <div className="bg-[#130D07] border border-[#322314] p-4 rounded-2xl text-xs text-[#A8947C] space-y-1">
+            <span className="font-bold text-[#F7EFE4] block mb-1">
               Реквизиты оператора и мастера:
             </span>
             <p>Жерновой Виталий (Мастерская Millstone)</p>
             <p>Статус: Плательщик налога на профессиональный доход (Самозанятый)</p>
             <p>Регион деятельности: г. Санкт-Петербург, доставка по всей территории РФ</p>
-            <p>Канал связи: vk.ru/millstone_v</p>
+            <p className="break-all">Канал связи: https://vk.ru/millstone_v</p>
           </div>
 
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-[#2d2117] bg-[#14100c] flex items-center justify-between shrink-0">
-          <span className="text-[11px] text-[#78695d]">
-            Соответствует ФЗ-152 и ст. 437 ГК РФ
+        <div className="px-5 py-3.5 sm:px-6 border-t border-[#322314] bg-[#150E08] flex items-center justify-between gap-3 shrink-0">
+          <span className="text-[11px] text-[#8E7A64]">
+            Соответствует 152-ФЗ и ст. 437 ГК РФ
           </span>
           <button
+            type="button"
             onClick={onClose}
-            className="py-2 px-5 rounded-xl bg-[#f0a843] hover:bg-[#f7be63] text-[#0d0a07] font-bold text-xs transition-colors"
+            className="py-2 px-5 rounded-xl bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] font-bold text-xs transition-colors shrink-0"
           >
-            Понятно, закрыть
+            Закрыть
           </button>
         </div>
 

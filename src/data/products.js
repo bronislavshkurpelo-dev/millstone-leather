@@ -57,10 +57,7 @@ export const PRODUCTS = [
     leadTime: '6-9 дней',
     tag: 'На каждый день',
     image: '/images/catalog/maag_bag.png',
-    images: [
-      '/images/catalog/maag_bag.png',
-      '/images/catalog/img6.jpg'
-    ],
+    images: ['/images/catalog/maag_bag.png'],
     description: 'Практичная городская сумка через плечо из мягкой зернистой кожи флотер. Надежная молния, регулируемый плечевой ремень, внешний карман быстрого доступа.',
     details: [
       'Износостойкая зернистая натуральная кожа цвета темный графит / олива',
@@ -78,10 +75,7 @@ export const PRODUCTS = [
     leadTime: '4-6 дней',
     tag: 'Французская кожа',
     image: '/images/catalog/alran_trifold.png',
-    images: [
-      '/images/catalog/alran_trifold.png',
-      '/images/catalog/img5.jpg'
-    ],
+    images: ['/images/catalog/alran_trifold.png'],
     description: 'Эксклюзивный кошелек тройного сложения из эталонной французской козьей кожи Alran Chèvre Sully сочного лаймового оттенка с золотым тиснением монограммы и клеймом Millstone.',
     details: [
       'Кожа: Alran SAS (Франция) — легендарная шевро-кожа премиум-класса',
@@ -99,10 +93,7 @@ export const PRODUCTS = [
     leadTime: '3-5 дней',
     tag: 'Хит мастерской',
     image: '/images/catalog/bifold_wallet.png',
-    images: [
-      '/images/catalog/bifold_wallet.png',
-      '/images/catalog/img5.jpg'
-    ],
+    images: ['/images/catalog/bifold_wallet.png'],
     description: 'Удобное мужское портмоне двойного сложения на надежной кнопке с кожаным хлястиком. Выполнено из коньячной кожи Pull-Up с именным тиснением владельца.',
     details: [
       'Винтажная кожа Pull-Up, красиво высветляющаяся на сгибах',
@@ -188,10 +179,7 @@ export const PRODUCTS = [
     leadTime: '4-6 дней',
     tag: 'Кожа аллигатора',
     image: '/images/catalog/img1.jpg',
-    images: [
-      '/images/catalog/img1.jpg',
-      '/images/catalog/img5.jpg'
-    ],
+    images: ['/images/catalog/img1.jpg'],
     description: 'Эксклюзивный часовой ремешок ручной работы из натуральной кожи аллигатора теплого коньячного оттенка. Точная анатомическая подгонка под изогнутый корпус Franck Muller Conquistador.',
     details: [
       'Материал: премиальная натуральная кожа аллигатора',
@@ -229,10 +217,7 @@ export const PRODUCTS = [
     leadTime: '2-3 дня',
     tag: 'Персонализация',
     image: '/images/catalog/img3.jpg',
-    images: [
-      '/images/catalog/img3.jpg',
-      '/images/catalog/img5.jpg'
-    ],
+    images: ['/images/catalog/img3.jpg'],
     description: 'Элегантная обложка на паспорт из износостойкой кожи с мелким диагональным тиснением сафьяно и именным тиснением серебряной фольгой.',
     details: [
       'Износостойкая кожа сафьяно — не царапается в сумке и кармане',
@@ -250,10 +235,7 @@ export const PRODUCTS = [
     leadTime: '3-5 дней',
     tag: 'Контрастный шов',
     image: '/images/catalog/black_blue_bifold.png',
-    images: [
-      '/images/catalog/black_blue_bifold.png',
-      '/images/catalog/img5.jpg'
-    ],
+    images: ['/images/catalog/black_blue_bifold.png'],
     description: 'Строгий мужской кошелек двойного сложения из черной кожи с контрастной ярко-синей вощеной нитью, хлястиком на кнопке и глубоким именным тиснением.',
     details: [
       'Гладкая натуральная кожа черного цвета с синим урезом',
