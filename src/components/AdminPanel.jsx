@@ -262,31 +262,34 @@ export default function AdminPanel({ onClose }) {
   // VIEW 2: Full Admin Dashboard
   // -------------------------------------------------------------
   return (
-    <div className="fixed inset-0 z-50 bg-[#0d0b09] overflow-y-auto text-[#e8dfd8] flex flex-col">
+    <div className="fixed inset-0 z-50 bg-[#0d0b09] overflow-y-auto overscroll-contain text-[#e8dfd8] flex flex-col">
       
-      {/* Top Admin Navbar */}
-      <header className="sticky top-0 z-40 bg-[#16120e]/95 backdrop-blur-md border-b border-[#33251a] px-4 sm:px-8 py-4 shadow-xl">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+      {/* Top Admin Navbar (responsive, zero overflow on mobile & desktop) */}
+      <header className="sticky top-0 z-40 bg-[#16120e]/95 backdrop-blur-md border-b border-[#33251a] px-3 sm:px-6 lg:px-8 py-3 sm:py-4 shadow-xl">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           
-          <div className="flex items-center gap-3">
-            <BrandLogo variant="badge" size="sm" />
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#f0a843]/20 text-[#f7be63] border border-[#f0a843]/40">
+          <div className="flex items-center gap-2.5 min-w-0 shrink-0">
+            <BrandLogo size="sm" />
+            <span className="hidden sm:inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#FFB95A]/15 text-[#FFB95A] border border-[#FFB95A]/35 whitespace-nowrap">
               Панель мастера
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 shrink-0">
             <button
+              type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-[#241a12] hover:bg-[#33251a] text-xs font-semibold text-[#f5eee8] border border-[#3d2d20] transition-colors flex items-center gap-2"
+              className="px-3 sm:px-4 py-2 rounded-xl bg-[#241a12] hover:bg-[#33251a] text-xs font-semibold text-[#f5eee8] border border-[#3d2d20] transition-colors flex items-center gap-1.5 whitespace-nowrap"
             >
-              <Eye className="w-4 h-4 text-[#f0a843]" />
-              <span>Перейти на сайт</span>
+              <Eye className="w-4 h-4 text-[#FFB95A] shrink-0" />
+              <span className="sm:hidden">На сайт</span>
+              <span className="hidden sm:inline">Перейти на сайт</span>
             </button>
 
             <button
+              type="button"
               onClick={handleLogout}
-              className="px-3 py-2 rounded-xl hover:bg-red-950/40 text-xs font-medium text-[#9c8c7f] hover:text-red-300 transition-colors"
+              className="px-3 py-2 rounded-xl bg-[#1d150e] hover:bg-red-950/50 border border-[#33251a] hover:border-red-800/50 text-xs font-semibold text-[#b8a596] hover:text-red-300 transition-colors whitespace-nowrap"
             >
               Выйти
             </button>
@@ -296,36 +299,38 @@ export default function AdminPanel({ onClose }) {
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto w-full px-4 sm:px-8 py-8 flex-grow">
+      <main className="max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-6 sm:py-8 flex-grow">
         
         {/* Toolbar: Stats & Actions */}
-        <div className="bg-[#18130e] border border-[#33251a] rounded-3xl p-6 sm:p-8 mb-8 shadow-xl">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-[#18130e] border border-[#33251a] rounded-3xl p-5 sm:p-8 mb-8 shadow-xl">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
             
-            <div>
-              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#f5eee8]">
+            <div className="min-w-0">
+              <h1 className="font-display text-xl sm:text-3xl font-bold text-[#f5eee8]">
                 Управление витриной изделий
               </h1>
               <p className="text-xs sm:text-sm text-[#9c8c7f] mt-1">
-                Все изменения мгновенно отражаются в каталоге на сайте. Изделий в каталоге: <strong className="text-[#f0a843]">{products.length}</strong>
+                Все изменения сразу отражаются в каталоге. Изделий: <strong className="text-[#FFB95A]">{products.length}</strong>
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <button
+                type="button"
                 onClick={handleOpenAdd}
-                className="py-3 px-5 rounded-xl bg-gradient-to-r from-[#f7be63] to-[#f0a843] hover:from-[#fbce7e] hover:to-[#e59b32] text-[#0d0a07] font-bold text-sm transition-all shadow-lg shadow-[#f0a843]/20 flex items-center gap-2"
+                className="py-2.5 sm:py-3 px-4 sm:px-5 rounded-xl bg-[#FFB95A] hover:bg-[#F2A238] text-[#0d0a07] font-bold text-xs sm:text-sm transition-all shadow-md flex items-center gap-1.5 whitespace-nowrap"
               >
-                <Plus className="w-4 h-4" />
-                <span>+ Добавить новое изделие</span>
+                <Plus className="w-4 h-4 shrink-0" />
+                <span>Добавить изделие</span>
               </button>
 
               <button
+                type="button"
                 onClick={handleReset}
-                title="Сбросить каталог к оригинальным 9 изделиям"
-                className="p-3 rounded-xl bg-[#241a12] hover:bg-[#33251a] text-[#b5a396] hover:text-[#f5eee8] border border-[#3d2d20] transition-colors flex items-center gap-1.5 text-xs font-semibold"
+                title="Сбросить каталог к исходным изделиям"
+                className="py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl bg-[#241a12] hover:bg-[#33251a] text-[#b5a396] hover:text-[#f5eee8] border border-[#3d2d20] transition-colors flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap"
               >
-                <RotateCcw className="w-4 h-4 text-[#f0a843]" />
+                <RotateCcw className="w-4 h-4 text-[#FFB95A] shrink-0" />
                 <span className="hidden sm:inline">Сбросить к исходным</span>
               </button>
             </div>
