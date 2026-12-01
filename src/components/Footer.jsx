@@ -2,6 +2,7 @@ import React from 'react';
 import { MASTER_VK_LINK } from '../data/products';
 import { ExternalLink, Lock, ShieldCheck, Scale } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import { Link } from '../utils/router';
 
 export default function Footer({ onOpenAdmin, onOpenLegal }) {
   const currentYear = new Date().getFullYear();
@@ -20,9 +21,10 @@ export default function Footer({ onOpenAdmin, onOpenLegal }) {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-5 font-medium">
-            <a href="#catalog" className="hover:text-[#FFB95A] transition-colors">Каталог</a>
-            <a href="#customizer" className="hover:text-[#FFB95A] transition-colors">Калькулятор</a>
-            <a href="#contacts" className="hover:text-[#FFB95A] transition-colors">Контакты</a>
+            <Link to="/" className="hover:text-[#FFB95A] transition-colors">Главная</Link>
+            <Link to="/catalog" className="hover:text-[#FFB95A] transition-colors">Каталог</Link>
+            <Link to="/calculator" className="hover:text-[#FFB95A] transition-colors">Калькулятор</Link>
+            <Link to="/contacts" className="hover:text-[#FFB95A] transition-colors">Контакты</Link>
             <a
               href={MASTER_VK_LINK}
               target="_blank"

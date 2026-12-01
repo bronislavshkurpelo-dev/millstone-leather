@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowDown, Sliders, ShieldCheck, Clock, Truck, Scissors } from 'lucide-react';
+import { ArrowRight, Sliders, ShieldCheck, Clock, Truck, Scissors } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import { Link } from '../utils/router';
 
 export default function Hero() {
   return (
@@ -25,21 +26,21 @@ export default function Hero() {
 
             {/* Compact CTA Buttons */}
             <div className="flex flex-wrap items-center justify-center gap-3 mt-7">
-              <a
-                href="#catalog"
+              <Link
+                to="/catalog"
                 className="px-7 py-3.5 rounded-xl bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] font-bold text-sm transition-all shadow-md flex items-center gap-2"
               >
                 <span>Смотреть каталог</span>
-                <ArrowDown className="w-4 h-4" />
-              </a>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
 
-              <a
-                href="#customizer"
+              <Link
+                to="/calculator"
                 className="px-6 py-3.5 rounded-xl bg-[#241A10] hover:bg-[#2F2215] text-[#F7EFE4] border border-[#3E2C1A] font-semibold text-sm transition-all flex items-center gap-2"
               >
                 <Sliders className="w-4 h-4 text-[#FFB95A]" />
                 <span>Собрать свой заказ</span>
-              </a>
+              </Link>
             </div>
           </div>
         </div>

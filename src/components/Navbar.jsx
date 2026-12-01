@@ -2,8 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, ExternalLink, Lock } from 'lucide-react';
 import { MASTER_VK_LINK } from '../data/products';
 import BrandLogo from './BrandLogo';
+import { Link, useRouter } from '../utils/router';
+
+const NAV_ITEMS = [
+  { to: '/', label: 'Главная' },
+  { to: '/catalog', label: 'Каталог' },
+  { to: '/calculator', label: 'Калькулятор' },
+  { to: '/contacts', label: 'Контакты' }
+];
 
 export default function Navbar({ onOpenAdmin }) {
+  const { path } = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -12,6 +21,12 @@ export default function Navbar({ onOpenAdmin }) {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const isActive = (to) => {
+    if (to === '/') return path === '/' || path === '';
+    if (to === '/catalog') return path.startsWith('/catalog') || path.startsWith('/product');
+    return path.startsWith(to);
+  };
 
   return (
     <header
@@ -25,21 +40,25 @@ export default function Navbar({ onOpenAdmin }) {
         <div className="h-16 sm:h-[72px] flex items-center justify-between gap-4">
           
           {/* Logo */}
-          <a href="#" className="group flex items-center shrink-0">
-            <BrandLogo variant="badge" size="sm" showSubtitle={true} lightMode={false} />
-          </a>
+          <Link to="/" className="group flex items-center shrink-0">
+            <BrandLogo size="sm" showSubtitle={true} />
+          </Link>
 
-          {/* Concise Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#D6C4AF]">
-            <a href="#catalog" className="hover:text-[#FFB95A] transition-colors">
-              Каталог
-            </a>
-            <a href="#customizer" className="hover:text-[#FFB95A] transition-colors">
-              Калькулятор
-            </a>
-            <a href="#contacts" className="hover:text-[#FFB95A] transition-colors">
-              Контакты
-            </a>
+          {/* Desktop Multi-Page Navigation */}
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`transition-colors py-1 ${
+                  isActive(item.to)
+                    ? 'text-[#FFB95A] border-b-2 border-[#FFB95A]'
+                    : 'text-[#D6C4AF] hover:text-[#FFB95A]'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
           {/* Desktop VK CTA */}
@@ -79,15 +98,18 @@ export default function Navbar({ onOpenAdmin }) {
         {/* Mobile dropdown */}
         {mobileMenuOpen && (
           <div className="lg:hidden py-4 border-t border-[#2E2012] space-y-2.5">
-            <a href="#catalog" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#F7EFE4] hover:text-[#FFB95A]">
-              Каталог изделий
-            </a>
-            <a href="#customizer" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#F7EFE4] hover:text-[#FFB95A]">
-              Калькулятор заказа
-            </a>
-            <a href="#contacts" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 text-sm font-semibold text-[#F7EFE4] hover:text-[#FFB95A]">
-              Контакты
-            </a>
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block py-1.5 text-sm font-semibold ${
+                  isActive(item.to) ? 'text-[#FFB95A]' : 'text-[#F7EFE4] hover:text-[#FFB95A]'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
             <div className="pt-2 flex flex-col gap-2">
               <a
                 href={MASTER_VK_LINK}

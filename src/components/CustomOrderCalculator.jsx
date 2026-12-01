@@ -52,7 +52,7 @@ export default function CustomOrderCalculator() {
   };
 
   return (
-    <section id="customizer" className="py-12 sm:py-16 bg-[#191109] border-y border-[#322314] scroll-mt-20">
+    <section id="customizer" className="py-6 sm:py-10 bg-[#130D07] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Compact Header */}
