@@ -1,4 +1,18 @@
 const REVIEWS_STORAGE_KEY = 'millstone_reviews_v1';
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
+export async function syncReviewsFromServer() {
+  try {
+    const res = await fetch(`${API_BASE}/api/reviews`, { headers: { Accept: 'application/json' } });
+    if (!res.ok) return;
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) return;
+    const data = await res.json();
+    if (data && data.reviews && typeof data.reviews === 'object') {
+      localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(data.reviews));
+    }
+  } catch {}
+}
 
 const DEFAULT_REVIEWS = {
   1: [
@@ -292,6 +306,12 @@ export function addReviewForProduct(productId, { author, city, rating, text }) {
   try {
     localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(customMap));
   } catch {}
+  // Also persist to backend API when server/index.js is active
+  fetch(`${API_BASE}/api/reviews`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ productId, author: newReview.author, city: newReview.city, rating: newReview.rating, text: newReview.text })
+  }).catch(() => {});
   return getReviewsForProduct(productId);
 }
 

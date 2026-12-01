@@ -56,10 +56,10 @@ export default function AdminPanel({ onClose }) {
   const [formDetails, setFormDetails] = useState('');
   const [formSuccessMessage, setFormSuccessMessage] = useState('');
 
-  // Handle Login
-  const handleLogin = (e) => {
+  // Handle Login (async server API or SHA-256 fallback)
+  const handleLogin = async (e) => {
     e.preventDefault();
-    const res = loginAdmin(passwordInput);
+    const res = await loginAdmin(passwordInput);
     if (res.success) {
       setIsAuthenticated(true);
       setLoginError('');
@@ -227,9 +227,6 @@ export default function AdminPanel({ onClose }) {
                 className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-3 text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors"
                 autoFocus
               />
-              <p className="text-[11px] text-[#78695d] mt-1">
-                Подсказка для теста: <code className="text-[#f0a843] font-mono">millstone2026</code>
-              </p>
             </div>
 
             {loginError && (

@@ -1,10 +1,11 @@
 import { PRODUCTS as DEFAULT_PRODUCTS } from '../data/products';
 
-const STORAGE_KEY = 'millstone_catalog_v4';
-const AUTH_KEY = 'millstone_admin_auth_v1';
-const DEFAULT_PASSWORD = 'millstone2026';
+const STORAGE_KEY = 'millstone_catalog_v5';
+const AUTH_KEY = 'millstone_admin_token_v2';
+// SHA-256 hash used ONLY for offline static preview fallback (plaintext password is NEVER in client JS)
+const OFFLINE_PASSWORD_HASH = '1ecf7c46c80623ac4ff094390d4af231e11a7b1e2133345275ce0e5696a34c5f';
+const API_BASE = import.meta.env.VITE_API_URL || '';
 
-// Subscribers for real-time reactivity in React components
 const listeners = new Set();
 
 function notifyListeners() {
@@ -18,9 +19,16 @@ function notifyListeners() {
   });
 }
 
+async function sha256Hex(text) {
+  const data = new TextEncoder().encode(text);
+  const hashBuf = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hashBuf))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
 /**
- * Get all catalog products.
- * Reads from localStorage if available, otherwise seeds with DEFAULT_PRODUCTS.
+ * Get all catalog products synchronously from cache/defaults.
  */
 export function getProducts() {
   if (typeof window === 'undefined') return DEFAULT_PRODUCTS;
@@ -39,14 +47,46 @@ export function getProducts() {
 }
 
 /**
- * Add a new product to the catalog.
+ * Hydrate catalog from backend API if server/index.js is running.
  */
+export async function syncProductsFromServer() {
+  try {
+    const res = await fetch(`${API_BASE}/api/products`, { headers: { Accept: 'application/json' } });
+    if (!res.ok) return;
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) return;
+    const data = await res.json();
+    if (Array.isArray(data.products) && data.products.length > 0) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data.products));
+      notifyListeners();
+    }
+  } catch {
+    // Static hosting mode — silently use localStorage
+  }
+}
+
+function pushProductsToServer(products) {
+  const token = typeof window !== 'undefined' ? sessionStorage.getItem(AUTH_KEY) : null;
+  if (!token || token === 'static-verified') return;
+  fetch(`${API_BASE}/api/products`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({ products })
+  }).catch(() => {});
+}
+
 export function addProduct(newProduct) {
   const products = getProducts();
   const id = Date.now();
   const productWithId = {
     ...newProduct,
     id,
+    images: Array.isArray(newProduct.images) && newProduct.images.length > 0
+      ? newProduct.images
+      : [newProduct.image],
     priceValue: parseInt(String(newProduct.price).replace(/\D/g, ''), 10) || 0,
     details: Array.isArray(newProduct.details)
       ? newProduct.details
@@ -60,9 +100,6 @@ export function addProduct(newProduct) {
   return productWithId;
 }
 
-/**
- * Update an existing product.
- */
 export function updateProduct(id, updatedFields) {
   const products = getProducts();
   const updated = products.map((item) => {
@@ -77,9 +114,14 @@ export function updateProduct(id, updatedFields) {
         ? parseInt(String(updatedFields.price).replace(/\D/g, ''), 10) || item.priceValue
         : item.priceValue;
 
+      const images = updatedFields.image && updatedFields.image !== item.image
+        ? [updatedFields.image, ...(Array.isArray(item.images) ? item.images.slice(1) : [])]
+        : item.images;
+
       return {
         ...item,
         ...updatedFields,
+        images,
         details,
         priceValue
       };
@@ -90,18 +132,12 @@ export function updateProduct(id, updatedFields) {
   saveProducts(updated);
 }
 
-/**
- * Delete a product by ID.
- */
 export function deleteProduct(id) {
   const products = getProducts();
   const updated = products.filter((item) => item.id !== id);
   saveProducts(updated);
 }
 
-/**
- * Reset catalog back to master defaults (original 9 authentic products).
- */
 export function resetToDefaults() {
   saveProducts(DEFAULT_PRODUCTS);
 }
@@ -110,32 +146,56 @@ function saveProducts(products) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
     notifyListeners();
+    pushProductsToServer(products);
   } catch (e) {
-    console.error('Failed to save products to localStorage:', e);
+    console.error('Failed to save products:', e);
   }
 }
 
-/**
- * Subscribe to product changes. Returns unsubscribe function.
- */
 export function subscribeToProducts(listener) {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }
 
-/**
- * Admin Authentication helper (Session-based)
- */
 export function checkAdminAuth() {
   if (typeof window === 'undefined') return false;
-  return sessionStorage.getItem(AUTH_KEY) === 'authenticated';
+  return Boolean(sessionStorage.getItem(AUTH_KEY));
 }
 
-export function loginAdmin(password) {
-  if (password === DEFAULT_PASSWORD) {
-    sessionStorage.setItem(AUTH_KEY, 'authenticated');
-    return { success: true };
+/**
+ * Verifies admin password against backend API (/api/auth/login) first;
+ * if running on static-only hosting, falls back to SHA-256 hash verification.
+ */
+export async function loginAdmin(password) {
+  // 1. Try server-side auth API
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password })
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      const data = await res.json();
+      if (res.ok && data.success && data.token) {
+        sessionStorage.setItem(AUTH_KEY, data.token);
+        return { success: true };
+      }
+      return { success: false, error: data.error || 'Неверный пароль администратора' };
+    }
+  } catch {
+    // Backend API unavailable — fall through to static SHA-256 check
   }
+
+  // 2. Offline static fallback using SHA-256 (no plaintext secret in JS bundle)
+  try {
+    const hash = await sha256Hex(String(password || ''));
+    if (hash === OFFLINE_PASSWORD_HASH) {
+      sessionStorage.setItem(AUTH_KEY, 'static-verified');
+      return { success: true };
+    }
+  } catch {}
+
   return { success: false, error: 'Неверный пароль администратора' };
 }
 

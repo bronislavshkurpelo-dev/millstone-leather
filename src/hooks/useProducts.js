@@ -5,21 +5,22 @@ import {
   updateProduct,
   deleteProduct,
   resetToDefaults,
-  subscribeToProducts
+  subscribeToProducts,
+  syncProductsFromServer
 } from '../services/productStore';
 
 export function useProducts() {
   const [products, setProducts] = useState(getProducts());
 
   useEffect(() => {
-    // Sync with store
+    syncProductsFromServer();
+
     const unsubscribe = subscribeToProducts((updated) => {
       setProducts(updated);
     });
 
-    // Also sync on window storage event if modified in another tab
     const handleStorage = (e) => {
-      if (e.key === 'millstone_catalog_v4') {
+      if (e.key === 'millstone_catalog_v5') {
         setProducts(getProducts());
       }
     };

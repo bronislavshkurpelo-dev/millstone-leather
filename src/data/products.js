@@ -31,7 +31,7 @@ export const PRODUCTS = [
     priceValue: 4000,
     leadTime: '3-4 дня',
     tag: 'Анатомическая посадка',
-    image: '/images/catalog/carrera_strap.png',
+    image: '/images/catalog/carrera_strap.jpg',
     description: 'Авторский ремешок для наручных часов TAG Heuer Carrera. Выполнен из плотной фактурной кожи с фирменными красными акцентными стежками у корпуса, перекликающимися с кнопкой хронографа.',
     details: [
       'Материал: натуральная фактурная кожа графитового оттенка',
@@ -49,7 +49,7 @@ export const PRODUCTS = [
     priceValue: 4500,
     leadTime: '3-5 дней',
     tag: 'Мокрая формовка',
-    image: '/images/catalog/wine_case.png',
+    image: '/images/catalog/wine_case.jpg',
     description: 'Статусный футляр ручной работы для винной бутылки. Выполнен в технике мокрой формовки из цельного чепрака теплого коньячного цвета, с высокой дугообразной ручкой и кожаными фиксаторами горлышка.',
     details: [
       'Плотная ременная кожа растительного дубления (чепрак 3.5 мм)',
@@ -67,8 +67,8 @@ export const PRODUCTS = [
     priceValue: 12500,
     leadTime: '6-9 дней',
     tag: 'На каждый день',
-    image: '/images/catalog/maag_bag.png',
-    images: ['/images/catalog/maag_bag.png'],
+    image: '/images/catalog/maag_bag.jpg',
+    images: ['/images/catalog/maag_bag.jpg'],
     description: 'Практичная городская сумка через плечо из мягкой зернистой кожи флотер. Надежная молния, регулируемый плечевой ремень, внешний карман быстрого доступа.',
     details: [
       'Износостойкая зернистая натуральная кожа цвета темный графит / олива',
@@ -85,8 +85,8 @@ export const PRODUCTS = [
     priceValue: 6200,
     leadTime: '4-6 дней',
     tag: 'Французская кожа',
-    image: '/images/catalog/alran_trifold.png',
-    images: ['/images/catalog/alran_trifold.png'],
+    image: '/images/catalog/alran_trifold.jpg',
+    images: ['/images/catalog/alran_trifold.jpg'],
     description: 'Эксклюзивный кошелек тройного сложения из эталонной французской козьей кожи Alran Chèvre Sully сочного лаймового оттенка с золотым тиснением монограммы и клеймом Millstone.',
     details: [
       'Кожа: Alran SAS (Франция) — легендарная шевро-кожа премиум-класса',
@@ -103,8 +103,8 @@ export const PRODUCTS = [
     priceValue: 4800,
     leadTime: '3-5 дней',
     tag: 'Хит мастерской',
-    image: '/images/catalog/bifold_wallet.png',
-    images: ['/images/catalog/bifold_wallet.png'],
+    image: '/images/catalog/bifold_wallet.jpg',
+    images: ['/images/catalog/bifold_wallet.jpg'],
     description: 'Удобное мужское портмоне двойного сложения на надежной кнопке с кожаным хлястиком. Выполнено из коньячной кожи Pull-Up с именным тиснением владельца.',
     details: [
       'Винтажная кожа Pull-Up, красиво высветляющаяся на сгибах',
@@ -121,7 +121,7 @@ export const PRODUCTS = [
     priceValue: 5200,
     leadTime: '3-5 дней',
     tag: 'Именная пряжка',
-    image: '/images/catalog/rybnikov_belt.png',
+    image: '/images/catalog/rybnikov_belt.jpg',
     description: 'Ремень из цельной бычьей полосы высшего сорта с лазерной гравировкой монограммы владельца на пряжке и фирменным клеймом Millstone на кожаном тренчике.',
     details: [
       'Цельная ременная полоса толщиной 4.0 мм (чепрачная часть)',
@@ -138,7 +138,7 @@ export const PRODUCTS = [
     priceValue: 4800,
     leadTime: '3-5 дней',
     tag: 'Сверхпрочность',
-    image: '/images/catalog/cat_belt.png',
+    image: '/images/catalog/cat_belt.jpg',
     description: 'Сверхпрочный ремень для джинсов и активной повседневной носки с массивной литой пряжкой Caterpillar (CAT Diesel Power) и геометрическим тиснением.',
     details: [
       'Мощная ременная кожа 4.0 мм с декоративным рельефным тиснением',
@@ -155,7 +155,7 @@ export const PRODUCTS = [
     priceValue: 22000,
     leadTime: '10-15 дней',
     tag: 'Шедевр мастерской',
-    image: '/images/catalog/gladstone_bag.png',
+    image: '/images/catalog/gladstone_bag.jpg',
     description: 'Классический докторский саквояж (Gladstone) с жесткой металлической рамкой. Выполнен из плотной шорно-седельной кожи глубокого оттенка с массивной латунной фурнитурой.',
     details: [
       'Толстая шорно-седельная кожа 2.4–2.8 мм, идеально держащая форму',
@@ -172,7 +172,7 @@ export const PRODUCTS = [
     priceValue: 24000,
     leadTime: '12-18 дней',
     tag: 'Высокое искусство',
-    image: '/images/catalog/kelly_bag.png',
+    image: '/images/catalog/kelly_bag.jpg',
     description: 'Сложная архитектурная сумка в культовом стиле Kelly 25. Жесткий структурированный каркас из телячьей кожи Epsom, поворотный замок, подвесной замочек с ключиком в кожаном колокольчике.',
     details: [
       'Отборная телячья кожа высшего сорта (типа Epsom) с мелким зерном',
@@ -245,8 +245,8 @@ export const PRODUCTS = [
     priceValue: 4900,
     leadTime: '3-5 дней',
     tag: 'Контрастный шов',
-    image: '/images/catalog/black_blue_bifold.png',
-    images: ['/images/catalog/black_blue_bifold.png'],
+    image: '/images/catalog/black_blue_bifold.jpg',
+    images: ['/images/catalog/black_blue_bifold.jpg'],
     description: 'Строгий мужской кошелек двойного сложения из черной кожи с контрастной ярко-синей вощеной нитью, хлястиком на кнопке и глубоким именным тиснением.',
     details: [
       'Гладкая натуральная кожа черного цвета с синим урезом',
