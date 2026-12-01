@@ -4,12 +4,12 @@ import BrandLogo from './BrandLogo';
 
 export default function Hero() {
   return (
-    <section className="pt-4 sm:pt-6 pb-8 px-4 sm:px-6 lg:px-8 bg-[#130D07]">
+    <section className="hero-logo-banner pt-8 sm:pt-12 pb-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         
-        {/* Restrained, seamless dark hero banner with subtle warm amber glow */}
-        <div className="hero-logo-banner rounded-3xl px-6 py-10 sm:py-14 text-center border border-[#322314] shadow-xl overflow-hidden relative">
-          <div className="relative z-10 flex flex-col items-center max-w-2xl mx-auto">
+        {/* Seamless Hero Content (no border, no box) */}
+        <div className="py-6 sm:py-10 text-center">
+          <div className="flex flex-col items-center max-w-2xl mx-auto">
             
             <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFB95A]/10 border border-[#FFB95A]/25 text-[#FFB95A] text-[11px] font-semibold uppercase tracking-wider mb-6">
               Санкт-Петербург • Пошив на заказ

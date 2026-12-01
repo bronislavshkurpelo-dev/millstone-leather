@@ -24,14 +24,13 @@
   );
 }
 
-/* Subtle warm ambient hero surface (seamless dark espresso with soft amber vignette) */
+/* Subtle seamless warm ambient glow fading directly into #130D07 page background */
 .hero-logo-banner {
   background: radial-gradient(
-    ellipse 62% 70% at 50% 42%,
-    rgba(255, 185, 90, 0.14) 0%,
-    rgba(196, 122, 34, 0.06) 42%,
-    #19110A 78%,
-    #130D07 100%
+    ellipse 55% 65% at 50% 36%,
+    rgba(255, 185, 90, 0.1) 0%,
+    rgba(196, 122, 34, 0.04) 40%,
+    #130D07 78%
   );
 }
 
