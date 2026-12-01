@@ -1,4 +1,15 @@
 export const MASTER_VK_LINK = "https://vk.ru/millstone_v";
+export const MASTER_MAX_LINK = "https://max.ru/channel_millstone";
+export const MASTER_TG_LINK = "https://t.me/millstone_spb";
+export const MASTER_IG_LINK = "https://www.instagram.com/millstone_ru?fqnt=MTB1aXp0dXE1MnIzdw==";
+
+export const SOCIAL_LINKS = [
+  { id: 'vk', name: 'ВКонтакте', short: 'VK', handle: 'vk.ru/millstone_v', url: MASTER_VK_LINK },
+  { id: 'max', name: 'MAX', short: 'MAX', handle: 'max.ru/channel_millstone', url: MASTER_MAX_LINK },
+  { id: 'tg', name: 'Telegram', short: 'Telegram', handle: '@millstone_spb', url: MASTER_TG_LINK },
+  { id: 'ig', name: 'Instagram*', short: 'Instagram*', handle: '@millstone_ru', url: MASTER_IG_LINK, requiresMetaNote: true },
+];
+
 export const MASTER_NAME = "Виталий Жерновой (Millstone)";
 export const MASTER_LOCATION = "Санкт-Петербург (переехал из Норильска), доставка по всей РФ";
 

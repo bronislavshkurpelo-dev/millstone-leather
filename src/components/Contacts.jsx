@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MessageSquare, MapPin, Send, ExternalLink, ChevronDown } from 'lucide-react';
-import { MASTER_VK_LINK } from '../data/products';
+import { MASTER_VK_LINK, SOCIAL_LINKS } from '../data/products';
 
 const FAQ_ITEMS = [
   {
@@ -43,43 +43,62 @@ export default function Contacts({ onOpenLegal }) {
             Обсудим ваш заказ
           </h2>
           <p className="text-xs sm:text-sm text-[#A8947C] mt-1.5">
-            Отвечаю лично в VK каждый день с 10:00 до 22:00
+            Отвечаю лично каждый день с 10:00 до 22:00 в любом удобном мессенджере
           </p>
         </div>
 
         {/* Equal-height 2 columns */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch mb-12">
           
-          {/* Left: Direct VK */}
+          {/* Left: All Direct Social Channels */}
           <div className="bg-[#21170E] border border-[#3A2918] text-white rounded-3xl p-6 sm:p-7 shadow-xl flex flex-col justify-between h-full">
             <div>
-              <div className="flex items-center justify-between gap-4 mb-3">
-                <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#FFB95A] block">
-                    Прямая связь
-                  </span>
-                  <h3 className="text-xl font-extrabold text-[#F7EFE4] mt-0.5">
-                    Страница мастера в VK
-                  </h3>
-                </div>
-                <div className="w-11 h-11 rounded-2xl bg-[#FFB95A]/15 border border-[#FFB95A]/40 flex items-center justify-center text-[#FFB95A] font-extrabold text-base shrink-0">
-                  VK
-                </div>
-              </div>
-
-              <p className="text-xs sm:text-sm text-[#BFA98E] leading-relaxed mb-6">
-                Свежие работы, видео отрезов кожи, процесс пошива и отзывы клиентов.
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#FFB95A] block">
+                Прямая связь
+              </span>
+              <h3 className="text-xl font-extrabold text-[#F7EFE4] mt-0.5 mb-2">
+                Каналы и мессенджеры мастера
+              </h3>
+              <p className="text-xs sm:text-sm text-[#BFA98E] leading-relaxed mb-5">
+                Свежие работы, видео отрезов кожи, процесс пошива и прямая связь с Виталием.
               </p>
 
-              <a
-                href={MASTER_VK_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3.5 px-5 bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 mb-6"
-              >
-                <span>Открыть vk.ru/millstone_v</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
+              {/* 4 Channels Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+                {SOCIAL_LINKS.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`p-3.5 rounded-xl border transition-all flex items-center justify-between gap-2 ${
+                      item.id === 'vk'
+                        ? 'bg-[#FFB95A] hover:bg-[#F2A238] border-[#FFB95A] text-[#0E0A06]'
+                        : 'bg-[#150E08] hover:bg-[#2A1E13] border-[#382717] hover:border-[#FFB95A]/60 text-[#F7EFE4]'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="text-sm font-extrabold leading-tight">{item.name}</div>
+                      <div
+                        className={`text-[11px] truncate mt-0.5 ${
+                          item.id === 'vk' ? 'text-[#2B1C0B] font-medium' : 'text-[#A8947C]'
+                        }`}
+                      >
+                        {item.handle}
+                      </div>
+                    </div>
+                    <ExternalLink
+                      className={`w-4 h-4 shrink-0 ${
+                        item.id === 'vk' ? 'text-[#0E0A06]' : 'text-[#FFB95A]'
+                      }`}
+                    />
+                  </a>
+                ))}
+              </div>
+
+              <p className="text-[10px] text-[#7D6B59] leading-snug mb-5">
+                * Instagram принадлежит компании Meta Platforms Inc., признанной экстремистской организацией и запрещённой на территории РФ.
+              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-5 border-t border-white/10">
@@ -126,7 +145,7 @@ export default function Contacts({ onOpenLegal }) {
                   <input
                     type="text"
                     required
-                    placeholder="VK или телефон"
+                    placeholder="VK, Telegram, MAX или телефон"
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
                     className="w-full bg-[#150E08] border border-[#3D2B1A] rounded-xl px-4 py-2.5 text-sm text-[#F7EFE4] placeholder:text-[#8A755E] focus:outline-none focus:border-[#FFB95A]"

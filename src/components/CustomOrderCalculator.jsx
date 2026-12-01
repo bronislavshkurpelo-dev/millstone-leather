@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Copy, ExternalLink, Sliders } from 'lucide-react';
-import { MASTER_VK_LINK } from '../data/products';
+import { MASTER_VK_LINK, MASTER_TG_LINK, MASTER_MAX_LINK } from '../data/products';
 
 const ITEM_TYPES = [
   { id: 'strap', name: 'Ремешок для часов', basePrice: 3500, time: '3–4 дня' },
@@ -241,6 +241,27 @@ export default function CustomOrderCalculator({ onOpenLegal }) {
                 <span>Отправить Виталию в VK</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
+
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={MASTER_TG_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-[#FFB95A] font-bold text-xs transition-colors flex items-center justify-center gap-1.5"
+                >
+                  <span>Telegram</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href={MASTER_MAX_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-[#FFB95A] font-bold text-xs transition-colors flex items-center justify-center gap-1.5"
+                >
+                  <span>MAX</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
 
               <button
                 type="button"

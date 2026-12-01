@@ -1,5 +1,5 @@
 import React from 'react';
-import { MASTER_VK_LINK } from '../data/products';
+import { SOCIAL_LINKS } from '../data/products';
 import { ExternalLink, Lock, ShieldCheck, Scale } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import StitchDivider from './StitchDivider';
@@ -27,15 +27,18 @@ export default function Footer({ onOpenAdmin, onOpenLegal }) {
             <Link to="/catalog" className="hover:text-[#FFB95A] transition-colors">Каталог</Link>
             <Link to="/calculator" className="hover:text-[#FFB95A] transition-colors">Калькулятор</Link>
             <Link to="/contacts" className="hover:text-[#FFB95A] transition-colors">Контакты</Link>
-            <a
-              href={MASTER_VK_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#FFB95A] hover:underline flex items-center gap-1"
-            >
-              <span>VK</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
+            {SOCIAL_LINKS.map((item) => (
+              <a
+                key={item.id}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#FFB95A] hover:underline flex items-center gap-1"
+              >
+                <span>{item.short}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            ))}
             <button
               onClick={onOpenAdmin}
               className="hover:text-[#FFB95A] text-[#8C7A68] transition-colors flex items-center gap-1.5 py-1 px-2.5 rounded-lg border border-white/10 hover:border-[#FFB95A]/40 text-[11px]"
@@ -73,7 +76,7 @@ export default function Footer({ onOpenAdmin, onOpenLegal }) {
 
           <div className="flex flex-col md:flex-row items-center justify-between gap-3 pt-2 border-t border-white/5 text-[10px] text-[#6E6053]">
             <p className="text-center md:text-left max-w-2xl leading-relaxed">
-              Информация на сайте не является публичной офертой (ст. 437 ГК РФ). Упоминаемые бренды часов принадлежат их правообладателям и указаны для обозначения совместимости. По каждой оплате выдаётся чек ФНС «Мой налог» (422-ФЗ).
+              Информация на сайте не является публичной офертой (ст. 437 ГК РФ). Упоминаемые бренды часов принадлежат их правообладателям и указаны для обозначения совместимости. По каждой оплате выдаётся чек ФНС «Мой налог» (422-ФЗ). * Instagram принадлежит компании Meta Platforms Inc., признанной экстремистской и запрещённой на территории РФ.
             </p>
             <div className="text-center md:text-right shrink-0">
               © {currentYear} Millstone • Виталий Жерновой (Самозанятый, СПб)
