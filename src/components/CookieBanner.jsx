@@ -10,12 +10,10 @@ export default function CookieBanner({ onOpenLegal }) {
     try {
       const consented = localStorage.getItem(STORAGE_KEY);
       if (!consented) {
-        // Small delay so it smoothly slides in after page load
         const timer = setTimeout(() => setVisible(true), 1200);
         return () => clearTimeout(timer);
       }
     } catch (e) {
-      // localStorage may fail in private mode
       setVisible(false);
     }
   }, []);
@@ -30,43 +28,31 @@ export default function CookieBanner({ onOpenLegal }) {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:max-w-md z-40 bg-[#19140f]/95 border border-[#3d2c1f] p-4 sm:p-5 rounded-2xl shadow-2xl backdrop-blur-md text-xs text-[#d6c7bc] animate-in fade-in slide-in-from-bottom-4 duration-300">
+    <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:max-w-sm z-40 bg-[#0E0A06]/95 border border-[#FFB95A]/30 p-4 rounded-2xl shadow-2xl backdrop-blur-md text-xs text-[#E8DDD0]">
       <div className="flex items-start gap-3">
-        <div className="w-8 h-8 rounded-xl bg-[#f0a843]/15 border border-[#f0a843]/30 text-[#f0a843] flex items-center justify-center shrink-0 mt-0.5">
-          <ShieldCheck className="w-4 h-4" />
-        </div>
-
+        <ShieldCheck className="w-4 h-4 text-[#FFB95A] shrink-0 mt-0.5" />
         <div className="flex-grow">
-          <p className="leading-relaxed text-[#b8a79a]">
-            Мы используем файлы cookie для корректной работы сайта. Оставаясь на сайте, вы соглашаетесь с{' '}
+          <p className="leading-relaxed text-[#C9BBA9]">
+            Используем cookie для работы сайта. Продолжая, вы соглашаетесь с{' '}
             <button
               onClick={() => onOpenLegal('privacy')}
-              className="text-[#f0a843] hover:underline font-semibold"
+              className="text-[#FFB95A] hover:underline font-semibold"
             >
-              Политикой конфиденциальности
-            </button>{' '}
-            (152-ФЗ).
+              Политикой (152-ФЗ)
+            </button>.
           </p>
-
-          <div className="flex items-center gap-2.5 mt-3">
+          <div className="flex items-center gap-2 mt-2.5">
             <button
               onClick={handleAccept}
-              className="py-1.5 px-4 rounded-lg bg-[#f0a843] hover:bg-[#f7be63] text-[#0d0a07] font-bold text-xs transition-colors"
+              className="py-1.5 px-4 rounded-lg bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] font-bold text-xs transition-colors"
             >
               Принять
             </button>
-            <button
-              onClick={() => onOpenLegal('privacy')}
-              className="py-1.5 px-3 rounded-lg text-xs text-[#8c7b6f] hover:text-[#f5eee8] transition-colors"
-            >
-              Подробнее
-            </button>
           </div>
         </div>
-
         <button
           onClick={handleAccept}
-          className="text-[#78695d] hover:text-[#f5eee8] p-1 transition-colors"
+          className="text-[#8A7A6A] hover:text-white p-0.5"
           aria-label="Закрыть"
         >
           <X className="w-4 h-4" />

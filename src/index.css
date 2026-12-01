@@ -2,19 +2,17 @@
 
 @layer base {
   body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FFFBF4;
+    color: #140E08;
   }
   h1, h2, h3, .font-display {
-    font-family: 'Cinzel', serif;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.02em;
   }
 }
 
-/* Signature Millstone Vintage Brush Script Logo */
-.font-logo {
-  font-family: 'Pacifico', cursive;
-}
-
-/* Reference-inspired warm honey-amber (#ffb95a) radial vignette surface */
+/* Signature Millstone Logo Vignette (Exact match to reference #ffb95a -> #0d0905) */
 .logo-vignette-bg {
   background: radial-gradient(
     ellipse 74% 70% at 50% 50%,
@@ -26,29 +24,38 @@
   );
 }
 
-/* Hero amber vignette aura behind centerpiece cliché logo */
-.hero-amber-aura {
+/* Full-width Hero Vignette Banner matching the reference logo background */
+.hero-logo-banner {
   background: radial-gradient(
-    ellipse 64% 60% at 50% 50%,
-    rgba(255, 185, 90, 0.98) 0%,
-    rgba(242, 165, 60, 0.9) 38%,
-    rgba(196, 122, 34, 0.45) 64%,
-    rgba(56, 32, 10, 0.12) 84%,
-    rgba(13, 10, 7, 0) 100%
+    ellipse 68% 72% at 50% 48%,
+    #ffb95a 0%,
+    #f5ad46 38%,
+    #cf8324 68%,
+    #3d230b 88%,
+    #0c0804 100%
   );
 }
 
-/* Custom scrollbar */
+/* Hide scrollbars on horizontal filter bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0d0a07;
+  background: #FFF6E8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #3d2c1a;
+  background: #DFC39B;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #f0a843;
+  background: #F2A238;
 }

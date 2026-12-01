@@ -7,93 +7,75 @@ export default function Footer({ onOpenAdmin, onOpenLegal }) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0c0a08] border-t border-[#241a12] py-12 text-[#8c7b6f] text-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <footer className="bg-[#0E0A06] text-[#A89888] text-xs py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         
-        {/* Main Footer Row */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-[#1c1510]">
-          
-          {/* Brand & Tagline */}
-          <div className="text-center md:text-left flex flex-col items-center md:items-start">
+        {/* Top Row */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-5 pb-6 border-b border-white/10">
+          <div className="flex flex-col items-center md:items-start">
             <BrandLogo variant="badge" size="sm" />
-            <p className="text-[11px] text-[#8a7662] mt-2">
-              Авторские изделия из натуральной кожи ручной работы • Санкт-Петербург
+            <p className="text-[11px] text-[#8A7A6A] mt-2">
+              Кожаные изделия ручной работы • Санкт-Петербург
             </p>
           </div>
 
-          {/* Navigation Links */}
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            <a href="#catalog" className="hover:text-[#f0a843] transition-colors">
-              Каталог
-            </a>
-            <a href="#customizer" className="hover:text-[#f0a843] transition-colors">
-              Калькулятор
-            </a>
-            <a href="#philosophy" className="hover:text-[#f0a843] transition-colors">
-              О ремесле
-            </a>
+          <div className="flex flex-wrap items-center justify-center gap-5 font-medium">
+            <a href="#catalog" className="hover:text-[#FFB95A] transition-colors">Каталог</a>
+            <a href="#customizer" className="hover:text-[#FFB95A] transition-colors">Калькулятор</a>
+            <a href="#about" className="hover:text-[#FFB95A] transition-colors">О мастере</a>
+            <a href="#contacts" className="hover:text-[#FFB95A] transition-colors">Контакты</a>
             <a
               href={MASTER_VK_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#f0a843] transition-colors flex items-center gap-1"
+              className="text-[#FFB95A] hover:underline flex items-center gap-1"
             >
-              <span>VK профиль</span>
+              <span>VK</span>
               <ExternalLink className="w-3 h-3" />
             </a>
             <button
               onClick={onOpenAdmin}
-              className="hover:text-[#f0a843] text-[#78695d] transition-colors flex items-center gap-1.5 py-1 px-2.5 rounded-lg border border-[#2b2017] hover:border-[#f0a843]/40 text-[11px]"
-              title="Панель добавления и редактирования изделий"
+              className="hover:text-[#FFB95A] text-[#8C7A68] transition-colors flex items-center gap-1.5 py-1 px-2.5 rounded-lg border border-white/10 hover:border-[#FFB95A]/40 text-[11px]"
             >
-              <Lock className="w-3 h-3 text-[#f0a843]" />
+              <Lock className="w-3 h-3 text-[#FFB95A]" />
               <span>Вход для мастера</span>
             </button>
           </div>
-
         </div>
 
-        {/* Legal & Compliance Row (152-ФЗ, ст. 437 ГК РФ) */}
-        <div className="space-y-4 text-[11px] text-[#6e5f54] leading-relaxed">
-          
-          {/* Legal Documents Links */}
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-2 text-[#948477]">
+        {/* Legal Row (152-ФЗ, ст. 437 ГК РФ) */}
+        <div className="space-y-3 text-[11px] text-[#7D6D5E]">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 text-[#A89888]">
             <button
               onClick={() => onOpenLegal && onOpenLegal('privacy')}
-              className="hover:text-[#f0a843] transition-colors flex items-center gap-1.5 underline decoration-[#3d2e23] hover:decoration-[#f0a843]"
+              className="hover:text-[#FFB95A] transition-colors flex items-center gap-1.5 underline decoration-white/20"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#f0a843]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#FFB95A]" />
               <span>Политика конфиденциальности (152-ФЗ)</span>
             </button>
-
             <button
               onClick={() => onOpenLegal && onOpenLegal('terms')}
-              className="hover:text-[#f0a843] transition-colors flex items-center gap-1.5 underline decoration-[#3d2e23] hover:decoration-[#f0a843]"
+              className="hover:text-[#FFB95A] transition-colors flex items-center gap-1.5 underline decoration-white/20"
             >
-              <Scale className="w-3.5 h-3.5 text-[#f0a843]" />
+              <Scale className="w-3.5 h-3.5 text-[#FFB95A]" />
               <span>Пользовательское соглашение и оферта</span>
             </button>
-
             <button
               onClick={() => onOpenLegal && onOpenLegal('consent')}
-              className="hover:text-[#f0a843] transition-colors underline decoration-[#3d2e23] hover:decoration-[#f0a843]"
+              className="hover:text-[#FFB95A] transition-colors underline decoration-white/20"
             >
-              Согласие на обработку персональных данных
+              Согласие на обработку данных
             </button>
           </div>
 
-          {/* Legal Disclaimer (ст. 437 ГК РФ) */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 pt-2 border-t border-[#1a130e]">
-            <p className="md:col-span-8 text-[10px] text-[#615247]">
-              Информация, представленная на сайте, носит исключительно ознакомительный характер и не является публичной офертой, определяемой положениями Статьи 437 (2) Гражданского кодекса РФ. Все изделия изготавливаются по индивидуальным параметрам заказчика. Окончательная стоимость и сроки согласовываются при оформлении заказа.
+          <div className="flex flex-col md:flex-row items-center justify-between gap-3 pt-2 border-t border-white/5 text-[10px] text-[#6E6053]">
+            <p className="text-center md:text-left max-w-2xl">
+              Информация на сайте носит ознакомительный характер и не является публичной офертой (ст. 437 ГК РФ).
             </p>
-
-            <div className="md:col-span-4 text-center md:text-right text-[10px] text-[#615247] space-y-0.5">
-              <div>© {currentYear} Millstone Leathercraft. Все права защищены.</div>
-              <div>Мастер: Виталий Жерновой (Самозанятый, г. Санкт-Петербург).</div>
+            <div className="text-center md:text-right shrink-0">
+              © {currentYear} Millstone • Виталий Жерновой (Самозанятый, СПб)
             </div>
           </div>
-
         </div>
 
       </div>

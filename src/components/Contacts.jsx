@@ -4,20 +4,16 @@ import { MASTER_VK_LINK } from '../data/products';
 
 const FAQ_ITEMS = [
   {
-    q: 'Как правильно определить размер ремня?',
-    a: 'Самый простой способ — измерить свой старый удобный ремень от внутреннего края пряжки до того отверстия, на которое вы застегиваете чаще всего. Также можно измерить обхват талии поверх брюк в шлёвках. Виталий сделает центральное отверстие ровно под ваш размер, оставив комфортный запас в обе стороны.'
+    q: 'Как определить размер ремня?',
+    a: 'Измерьте старый ремень от края пряжки до рабочего отверстия или обхват талии поверх брюк. Центральное отверстие сделаю ровно под ваш размер.'
   },
   {
-    q: 'Сколько служит изделие из натуральной кожи ручной работы?',
-    a: 'При минимальном уходе (протирание восковым бальзамом раз в полгода) изделия из цельного чепрака и юфти служат десятилетиями. Они не трескаются и не осыпаются, а со временем приобретают глубокую благородную патину.'
+    q: 'Можно ли нанести инициалы?',
+    a: 'Да: горячее тиснение латунным шрифтом или гравировка на пряжке, кошельке или ремне.'
   },
   {
-    q: 'Можно ли нанести мои инициалы или памятную надпись?',
-    a: 'Да! Доступно горячее тиснение латунным шрифтом или лазерная гравировка: инициалы, монограммы, даты, гербы или короткие фразы на внутренней или внешней стороне ремня, кошелька или обложки.'
-  },
-  {
-    q: 'Как упаковывается заказ, если я беру его в подарок?',
-    a: 'По умолчанию каждое изделие упаковывается в плотную крафтовую бумагу с бечёвкой. Также доступна опция премиального деревянного бокса со стружкой и сургучной печатью.'
+    q: 'Как проходит доставка?',
+    a: 'Отправляю из Санкт-Петербурга по всей РФ через СДЭК или Почту России с фотоотчётом перед отправкой.'
   }
 ];
 
@@ -30,147 +26,118 @@ export default function Contacts({ onOpenLegal }) {
   const handleQuickInquiry = (e) => {
     e.preventDefault();
     const query = encodeURIComponent(
-      `Здравствуйте, Виталий! Заявка с сайта Millstone:\nИмя: ${name || 'Клиент'}\nКонтакт для связи: ${contact}\nПожелания: ${comment || 'Хочу проконсультироваться по заказу'}`
+      `Здравствуйте, Виталий! Заявка с сайта Millstone:\nИмя: ${name || 'Клиент'}\nКонтакт: ${contact}\nПожелания: ${comment || 'Консультация по заказу'}`
     );
     window.open(`${MASTER_VK_LINK}?msg=${query}`, '_blank');
   };
 
   return (
-    <section id="contacts" className="py-24 bg-[#0d0a07] relative scroll-mt-24">
+    <section id="contacts" className="py-12 sm:py-16 bg-[#FFF5E4] border-t border-[#EFE2CE] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Centered Section Header for Balanced Geometry */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#f0a843] font-semibold">
-            Связь с мастером
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f5eee8] mt-3 mb-5 leading-tight">
-            Обсудим ваш индивидуальный заказ
+        {/* Header */}
+        <div className="text-center max-w-xl mx-auto mb-8">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#140E08]">
+            Обсудим ваш заказ
           </h2>
-          <p className="text-[#a09083] text-sm sm:text-base leading-relaxed">
-            Мастерская работает напрямую с каждым клиентом. Напишите Виталию в VK — он лично проконсультирует, покажет видео отрезов кожи и рассчитает точные сроки.
+          <p className="text-xs sm:text-sm text-[#6E5C4B] mt-1.5">
+            Отвечаю лично в VK каждый день с 10:00 до 22:00
           </p>
         </div>
 
-        {/* Balanced 2-Column Equal-Height Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch mb-20">
+        {/* Equal-height 2 columns */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch mb-12">
           
-          {/* Left Card: Direct VK Connection & Details */}
-          <div className="bg-[#18130e] border border-[#33251a] rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between h-full">
+          {/* Left: Direct VK */}
+          <div className="bg-[#0E0A06] text-white rounded-3xl p-6 sm:p-7 shadow-lg flex flex-col justify-between h-full">
             <div>
-              <div className="flex items-start justify-between gap-4 mb-3">
+              <div className="flex items-center justify-between gap-4 mb-3">
                 <div>
-                  <span className="text-xs uppercase tracking-wider text-[#f0a843] font-semibold block mb-1">
-                    Основной канал связи
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#FFB95A] block">
+                    Прямая связь
                   </span>
-                  <h3 className="font-display text-2xl font-bold text-[#f5eee8]">
-                    Личная страница мастера в VK
+                  <h3 className="text-xl font-extrabold text-white mt-0.5">
+                    Страница мастера в VK
                   </h3>
                 </div>
-                <div className="w-11 h-11 rounded-2xl bg-[#f0a843]/15 border border-[#f0a843]/40 flex items-center justify-center text-[#f7be63] font-bold text-lg shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-[#FFB95A]/15 border border-[#FFB95A]/40 flex items-center justify-center text-[#FFB95A] font-extrabold text-base shrink-0">
                   VK
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#9c8c7f] leading-relaxed mb-6">
-                Здесь регулярно публикуются свежие готовые изделия, видео из мастерской в Санкт-Петербурге, процесс раскроя и отзывы заказчиков со всей России.
+              <p className="text-xs sm:text-sm text-[#B8A898] leading-relaxed mb-6">
+                Свежие работы, видео отрезов кожи, процесс пошива и отзывы клиентов.
               </p>
 
               <a
                 href={MASTER_VK_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-4 px-6 bg-gradient-to-r from-[#f7be63] to-[#f0a843] hover:from-[#fbce7e] hover:to-[#e59b32] text-[#0d0a07] font-bold text-sm sm:text-base rounded-xl transition-all shadow-lg shadow-[#f0a843]/20 flex items-center justify-center gap-2 mb-8"
+                className="w-full py-3.5 px-5 bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 mb-6"
               >
-                <span>Перейти в профиль vk.ru/millstone_v</span>
+                <span>Открыть vk.ru/millstone_v</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
             </div>
 
-            {/* Location & Response Time embedded cleanly at bottom of card */}
-            <div className="pt-6 border-t border-[#2a1e15] grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-[#120f0c] border border-[#261c13]">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#f7be63] mb-1">
-                  <MapPin className="w-4 h-4" />
-                  <span>Локация</span>
+            <div className="grid grid-cols-2 gap-3 pt-5 border-t border-white/10">
+              <div className="p-3.5 rounded-2xl bg-white/5">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#FFB95A] mb-1">
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>Город</span>
                 </div>
-                <p className="text-sm font-semibold text-[#f5eee8]">
-                  Санкт-Петербург
-                </p>
-                <p className="text-xs text-[#827265] mt-0.5">
-                  Доставка СДЭК и Почтой по РФ
-                </p>
+                <div className="text-xs sm:text-sm font-bold">Санкт-Петербург</div>
+                <div className="text-[11px] text-[#9E8E7E]">СДЭК / Почта по РФ</div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#120f0c] border border-[#261c13]">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#f7be63] mb-1">
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Ответ мастера</span>
+              <div className="p-3.5 rounded-2xl bg-white/5">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#FFB95A] mb-1">
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  <span>Ответ</span>
                 </div>
-                <p className="text-sm font-semibold text-[#f5eee8]">
-                  В течение 1–2 часов
-                </p>
-                <p className="text-xs text-[#827265] mt-0.5">
-                  Каждый день с 10:00 до 22:00
-                </p>
+                <div className="text-xs sm:text-sm font-bold">1–2 часа</div>
+                <div className="text-[11px] text-[#9E8E7E]">Ежедневно 10–22</div>
               </div>
             </div>
           </div>
 
-          {/* Right Card: Quick Consultation Form */}
-          <div className="bg-[#18130e] border border-[#33251a] rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between h-full">
+          {/* Right: Quick Inquiry Form */}
+          <div className="bg-white border border-[#EFE2CE] rounded-3xl p-6 sm:p-7 shadow-xs flex flex-col justify-between h-full">
             <div>
-              <span className="text-xs uppercase tracking-wider text-[#f0a843] font-semibold block mb-1">
-                Быстрая консультация
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#B86E10] block">
+                Быстрая заявка
               </span>
-              <h3 className="font-display text-2xl font-bold text-[#f5eee8] mb-2">
-                Напишите пожелания к изделию
+              <h3 className="text-xl font-extrabold text-[#140E08] mt-0.5 mb-4">
+                Напишите пожелания
               </h3>
-              <p className="text-xs sm:text-sm text-[#9c8c7f] mb-6">
-                Заполните поля ниже, и сообщение автоматически откроется в диалоге с Виталием в VK.
-              </p>
 
-              <form onSubmit={handleQuickInquiry} id="quick-inquiry-form" className="space-y-4">
-                <div>
-                  <label className="block text-xs font-medium text-[#b5a598] mb-1.5">
-                    Ваше имя:
-                  </label>
+              <form onSubmit={handleQuickInquiry} id="quick-inquiry-form" className="space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     type="text"
                     required
-                    placeholder="Как к вам обращаться"
+                    placeholder="Ваше имя"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-[#120f0c] border border-[#33251a] rounded-xl px-4 py-3 text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors"
+                    className="w-full bg-[#FFFBF4] border border-[#E5D6BF] rounded-xl px-4 py-2.5 text-sm text-[#140E08] focus:outline-none focus:border-[#F2A238]"
                   />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-[#b5a598] mb-1.5">
-                    Ссылка на ваш VK или номер телефона:
-                  </label>
                   <input
                     type="text"
                     required
-                    placeholder="vk.com/... или +7 (999) ..."
+                    placeholder="VK или телефон"
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
-                    className="w-full bg-[#120f0c] border border-[#33251a] rounded-xl px-4 py-3 text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors"
+                    className="w-full bg-[#FFFBF4] border border-[#E5D6BF] rounded-xl px-4 py-2.5 text-sm text-[#140E08] focus:outline-none focus:border-[#F2A238]"
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-medium text-[#b5a598] mb-1.5">
-                    Что хотите заказать (размеры, цвет, часы):
-                  </label>
-                  <textarea
-                    rows={3}
-                    placeholder="Например: ремешок для часов TAG Heuer Carrera из темно-коричневой фактурной кожи или ремень 40 мм с латунной пряжкой."
-                    value={comment}
-                    onChange={(e) => setComment(e.target.value)}
-                    className="w-full bg-[#120f0c] border border-[#33251a] rounded-xl px-4 py-3 text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors resize-none leading-relaxed"
-                  />
-                </div>
+                <textarea
+                  rows={3}
+                  placeholder="Что хотите заказать (модель, цвет кожи, размеры)..."
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  className="w-full bg-[#FFFBF4] border border-[#E5D6BF] rounded-xl px-4 py-2.5 text-sm text-[#140E08] focus:outline-none focus:border-[#F2A238] resize-none"
+                />
               </form>
             </div>
 
@@ -178,22 +145,18 @@ export default function Contacts({ onOpenLegal }) {
               <button
                 type="submit"
                 form="quick-inquiry-form"
-                className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-[#f7be63] to-[#f0a843] hover:from-[#fbce7e] hover:to-[#e59b32] text-[#0d0a07] font-bold text-sm sm:text-base transition-all shadow-lg shadow-[#f0a843]/20 flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-5 rounded-xl bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] font-bold text-sm transition-colors flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4" />
                 <span>Написать мастеру в VK</span>
               </button>
 
-              <p className="text-[11px] text-[#78695d] text-center pt-2">
-                Прямой переход на личную страницу vk.ru/millstone_v
-              </p>
-
-              <p className="text-[10px] text-[#6b5c51] text-center pt-1.5 leading-relaxed">
-                Нажимая кнопку, вы даете согласие на обработку персональных данных в соответствии с{' '}
+              <p className="text-[10px] text-[#847260] text-center pt-2 leading-relaxed">
+                Нажимая кнопку, вы соглашаетесь с{' '}
                 <button
                   type="button"
                   onClick={() => onOpenLegal && onOpenLegal('privacy')}
-                  className="text-[#f0a843] hover:underline"
+                  className="text-[#B86E10] hover:underline font-semibold"
                 >
                   Политикой конфиденциальности (152-ФЗ)
                 </button>
@@ -203,38 +166,23 @@ export default function Contacts({ onOpenLegal }) {
 
         </div>
 
-        {/* FAQ Section */}
-        <div className="pt-16 border-t border-[#2d2117] max-w-4xl mx-auto">
-          <div className="text-center mb-10">
-            <span className="text-xs uppercase tracking-[0.25em] text-[#f0a843] font-semibold">
-              Частые вопросы
-            </span>
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#f5eee8] mt-2">
-              Ответы на популярные вопросы заказчиков
-            </h3>
-          </div>
-
-          <div className="space-y-3.5">
+        {/* Compact FAQ */}
+        <div className="max-w-3xl mx-auto">
+          <div className="space-y-2">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div
-                  key={idx}
-                  className="bg-[#17120e] border border-[#2e2117] rounded-2xl overflow-hidden transition-all"
-                >
+                <div key={idx} className="bg-white border border-[#EFE2CE] rounded-2xl overflow-hidden">
                   <button
+                    type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-[#f5eee8] hover:text-[#f0a843] transition-colors"
+                    className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-[#140E08] hover:text-[#B86E10] transition-colors"
                   >
                     <span>{item.q}</span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-[#f0a843] shrink-0 transition-transform duration-300 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
+                    <ChevronDown className={`w-4 h-4 text-[#D98A1E] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#9c8c7f] leading-relaxed border-t border-[#261b13]">
+                    <div className="px-5 pb-4 text-xs sm:text-sm text-[#5C4936] leading-relaxed border-t border-[#F4EBD9] pt-2.5">
                       {item.a}
                     </div>
                   )}

@@ -1,24 +1,28 @@
 import React from 'react';
-import { X, Check, Clock, ExternalLink, Sparkles, MessageSquare } from 'lucide-react';
+import { X, Check, Clock, ExternalLink, MessageSquare, Star } from 'lucide-react';
 import { MASTER_VK_LINK } from '../data/products';
 
 export default function ProductModal({ product, onClose }) {
   if (!product) return null;
 
+  const vkMessage = encodeURIComponent(
+    `Здравствуйте, Виталий! Интересует изделие из каталога Millstone:\n• ${product.title} (${product.price})\nХочу уточнить детали и сроки пошива.`
+  );
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
       {/* Backdrop */}
-      <div 
-        className="fixed inset-0 bg-black/85 backdrop-blur-sm transition-opacity"
+      <div
+        className="fixed inset-0 bg-[#0E0A06]/70 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
 
       {/* Modal Card */}
-      <div className="relative bg-[#181310] border border-[#3d2e23] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl z-10 my-8">
+      <div className="relative bg-white border border-[#EBE0CE] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl z-10 my-8">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#120f0d]/90 text-[#b5a396] hover:text-[#f5eee8] hover:bg-[#2b1f16] flex items-center justify-center transition-all border border-[#3d2e23]"
+          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-[#FFFBF4] hover:bg-[#F5E8D3] text-[#4A3B2D] hover:text-[#140E08] flex items-center justify-center transition-colors border border-[#EBE0CE]"
           aria-label="Закрыть"
         >
           <X className="w-5 h-5" />
@@ -26,86 +30,88 @@ export default function ProductModal({ product, onClose }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2">
           
-          {/* Image Column: object-contain inside clean dark canvas */}
-          <div className="relative bg-[#090807] min-h-[340px] md:min-h-[500px] flex items-center justify-center p-6 border-b md:border-b-0 md:border-r border-[#261c14]">
+          {/* Image Column */}
+          <div className="relative bg-[#F7F1E7] min-h-[300px] md:min-h-[460px] flex items-center justify-center p-6 border-b md:border-b-0 md:border-r border-[#EFE3D0]">
             <img
               src={product.image}
               alt={product.title}
-              className="max-h-[460px] w-full h-auto object-contain object-center drop-shadow-2xl"
+              className="max-h-[420px] w-full h-auto object-contain object-center"
             />
             {product.tag && (
-              <span className="absolute top-4 left-4 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider bg-[#f0a843] text-[#0d0a07] rounded-full shadow-lg">
+              <span className="absolute top-4 left-4 px-3 py-1 text-xs font-bold bg-[#0E0A06] text-[#FFB95A] rounded-lg">
                 {product.tag}
               </span>
             )}
           </div>
 
           {/* Details Column */}
-          <div className="p-6 sm:p-8 flex flex-col justify-between">
+          <div className="p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-3 text-xs text-[#a39487] mb-2.5">
-                <span className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#f0a843]" />
-                  Срок изготовления: {product.leadTime}
+              <div className="flex items-center gap-2 text-xs text-[#7A6856] mb-2">
+                <span className="inline-flex items-center gap-1 font-bold text-[#140E08]">
+                  <Star className="w-3.5 h-3.5 fill-[#F5A623] text-[#F5A623]" />
+                  5.0
                 </span>
                 <span>•</span>
-                <span className="text-[#f0a843] font-medium">100% ручная сборка</span>
+                <span className="flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-[#D98A1E]" />
+                  {product.leadTime}
+                </span>
+                <span>•</span>
+                <span>Ручной шов</span>
               </div>
 
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#f5eee8] mb-3 leading-snug">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-[#140E08] mb-2 leading-snug">
                 {product.title}
               </h3>
 
-              <div className="text-2xl font-bold text-[#f7be63] mb-4">
-                {product.price}
+              <div className="flex items-baseline gap-2 mb-4">
+                <span className="text-2xl font-extrabold text-[#140E08]">
+                  {product.price}
+                </span>
+                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-[#FFF1D6] text-[#9A5B0A]">
+                  индивидуальный пошив
+                </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#b0a093] leading-relaxed mb-6">
+              <p className="text-xs sm:text-sm text-[#4D3F32] leading-relaxed mb-5">
                 {product.description}
               </p>
 
-              {/* Spec bullets */}
-              <div className="space-y-2 mb-6">
-                <span className="text-xs uppercase tracking-wider text-[#8a7a6e] font-semibold block mb-2">
-                  Материалы и особенности:
-                </span>
-                {product.details.map((detail, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#d6c9bd]">
-                    <Check className="w-4 h-4 text-[#f0a843] shrink-0 mt-0.5" />
-                    <span>{detail}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-[#211913] border border-[#382b20] mb-6">
-                <div className="flex items-center gap-2 text-xs text-[#f7be63] font-semibold mb-1">
-                  <Sparkles className="w-4 h-4" />
-                  <span>Индивидуальный пошив</span>
+              {/* Compact Specs */}
+              {Array.isArray(product.details) && product.details.length > 0 && (
+                <div className="space-y-1.5 mb-5">
+                  <span className="text-[11px] uppercase tracking-wider text-[#8C7966] font-bold block mb-1.5">
+                    Характеристики:
+                  </span>
+                  {product.details.slice(0, 4).map((detail, idx) => (
+                    <div key={idx} className="flex items-start gap-2 text-xs text-[#33271D]">
+                      <Check className="w-4 h-4 text-[#D98A1E] shrink-0 mt-0.5" />
+                      <span>{detail}</span>
+                    </div>
+                  ))}
                 </div>
-                <p className="text-xs text-[#a09083]">
-                  Возможна замена цвета кожи, цвета вощеной нити, типа фурнитуры или нанесение персонального клейма/инициалов.
-                </p>
-              </div>
+              )}
             </div>
 
             {/* Actions */}
-            <div className="pt-4 border-t border-[#2e231b] flex flex-col sm:flex-row gap-3">
+            <div className="pt-4 border-t border-[#EFE3D0] flex flex-col sm:flex-row gap-2.5">
               <a
-                href={MASTER_VK_LINK}
+                href={`${MASTER_VK_LINK}?msg=${vkMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#f0a843] to-[#ab7542] hover:from-[#f5b550] hover:to-[#bd824c] text-[#0d0a07] font-bold text-center text-sm transition-all shadow-lg shadow-[#f0a843]/20 flex items-center justify-center gap-2"
+                className="flex-1 py-3.5 px-5 rounded-xl bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] font-bold text-center text-sm transition-colors shadow-sm flex items-center justify-center gap-2"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>Заказать эту модель в VK</span>
+                <span>Заказать в VK</span>
                 <ExternalLink className="w-4 h-4 opacity-75" />
               </a>
 
               <button
                 onClick={onClose}
-                className="py-3.5 px-6 rounded-xl bg-[#231b15] hover:bg-[#2e231b] text-[#b8a79a] text-sm font-medium transition-colors border border-[#3d2e23]"
+                className="py-3.5 px-5 rounded-xl bg-[#F6ECDC] hover:bg-[#EFE0C9] text-[#3D3024] text-sm font-semibold transition-colors"
               >
-                Вернуться
+                Закрыть
               </button>
             </div>
 

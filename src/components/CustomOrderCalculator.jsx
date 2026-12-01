@@ -1,28 +1,28 @@
 import React, { useState } from 'react';
-import { Sparkles, Check, Send, Copy, CheckCheck, Sliders, Info, ExternalLink } from 'lucide-react';
+import { Check, Copy, ExternalLink, Sliders } from 'lucide-react';
 import { MASTER_VK_LINK } from '../data/products';
 
 const ITEM_TYPES = [
-  { id: 'strap', name: 'Ремешок для часов (Carrera, Hanowa, Diesel и др.)', basePrice: 3000, time: '3-4 дня' },
-  { id: 'belt', name: 'Ремень классический / с именной пряжкой', basePrice: 4800, time: '3-5 дней' },
-  { id: 'wallet', name: 'Кошелек (Бифолд / Трифолд Alran)', basePrice: 4800, time: '4-6 дней' },
-  { id: 'bag', name: 'Сумка через плечо / Кожаный рюкзак / Саквояж', basePrice: 12500, time: '7-14 дней' },
-  { id: 'cover', name: 'Чехол для вина / Ножны для ножа / Чехол для Vertu', basePrice: 3500, time: '3-5 дней' },
-  { id: 'clip', name: 'Зажим для купюр / Обложка на паспорт', basePrice: 2900, time: '2-4 дня' },
+  { id: 'strap', name: 'Ремешок для часов', basePrice: 3500, time: '3–4 дня' },
+  { id: 'belt', name: 'Ремень (чепрак 4 мм)', basePrice: 4800, time: '3–5 дней' },
+  { id: 'wallet', name: 'Кошелёк / Трифолд', basePrice: 5200, time: '3–5 дней' },
+  { id: 'bag', name: 'Сумка / Саквояж', basePrice: 16500, time: '7–12 дней' },
+  { id: 'case', name: 'Чехол / Тубус', basePrice: 4500, time: '3–5 дней' },
+  { id: 'cardholder', name: 'Картхолдер / Ключница', basePrice: 2800, time: '2–3 дня' },
 ];
 
 const LEATHER_TYPES = [
-  { id: 'alran', name: 'Французская кожа Alran Chèvre Sully', desc: 'Эталонная фактурная козья кожа (Франция)', hex: '#667a42' },
-  { id: 'dakota', name: 'Итальянская кожа Nero Dakota', desc: 'Плотная шелковистая растишка премиум-класса', hex: '#262423' },
-  { id: 'cheprak', name: 'Цельный чепрак 4.0 мм (Орех/Черный)', desc: 'Тяжелая ременная бычья кожа повышенной прочности', hex: '#4a301d' },
-  { id: 'pullup', name: 'Винтажный коньячный Pull-Up', desc: 'Красиво светлеет на изгибах и покрывается патиной', hex: '#964d23' },
+  { id: 'cheprak', name: 'Цельный чепрак 4 мм', addPrice: 0, color: '#8B4513' },
+  { id: 'pullup', name: 'Pull-Up (винтаж)', addPrice: 600, color: '#6E3B23' },
+  { id: 'alran', name: 'Французская Alran', addPrice: 1200, color: '#5A7838' },
+  { id: 'croc', name: 'Кожа аллигатора', addPrice: 4500, color: '#1F1A17' },
 ];
 
 const THREAD_COLORS = [
-  { id: 'white', name: 'Белая / Светлая нить', desc: 'Классический контрастный шов', hex: '#f0ece1' },
-  { id: 'tone', name: 'В тон кожи', desc: 'Строгий минималистичный шов', hex: '#4a3a2e' },
-  { id: 'graphite', name: 'Графит / Чёрный', desc: 'Сдержанный темный акцент', hex: '#1c1b1a' },
-  { id: 'terracotta', name: 'Охра / Терракот', desc: 'Тёплый винтажный стежок', hex: '#b35d36' },
+  { id: 'beige', name: 'Бежевая', hex: '#D8C3A5' },
+  { id: 'brown', name: 'Шоколад', hex: '#4E311E' },
+  { id: 'black', name: 'Чёрная', hex: '#141414' },
+  { id: 'red', name: 'Красная', hex: '#B91C1C' },
 ];
 
 export default function CustomOrderCalculator() {
@@ -34,300 +34,226 @@ export default function CustomOrderCalculator() {
   const [hasGiftBox, setHasGiftBox] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Price Calculation
-  let totalPrice = selectedItem.basePrice;
+  let totalPrice = selectedItem.basePrice + selectedLeather.addPrice;
   if (hasInitials) totalPrice += 500;
   if (hasGiftBox) totalPrice += 1200;
 
-  // Text message for VK
-  const orderSummaryText = 
-`Здравствуйте, Виталий! Собрал конфигурацию изделия на сайте Millstone:
+  const orderSummaryText =
+`Здравствуйте, Виталий! Расчёт с сайта Millstone:
 • Изделие: ${selectedItem.name}
 • Кожа: ${selectedLeather.name}
-• Нить: ${selectedThread.name}
-${hasInitials ? `• Тиснение / гравировка: "${initialsText || 'ДА'}" (+500 ₽)` : ''}
-${hasGiftBox ? '• Фирменная подарочная упаковка: ДА (+1200 ₽)' : ''}
-• Ориентировочная стоимость: ~${totalPrice.toLocaleString('ru-RU')} ₽
-• Срок изготовления: ${selectedItem.time}
-
-Хочу обсудить детали заказа!`;
+• Нить: ${selectedThread.name}${hasInitials ? `\n• Тиснение: "${initialsText || 'Да'}" (+500 ₽)` : ''}${hasGiftBox ? '\n• Подарочный бокс (+1 200 ₽)' : ''}
+• Ориентир: ~${totalPrice.toLocaleString('ru-RU')} ₽ (${selectedItem.time})`;
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(orderSummaryText);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <section id="customizer" className="py-24 bg-[#14100d] relative border-b border-[#2d2117] scroll-mt-24">
+    <section id="customizer" className="py-12 sm:py-16 bg-[#FFF5E4] border-y border-[#EFE2CE] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#271d15] border border-[#f0a843]/30 text-xs text-[#f7be63] mb-4">
-            <Sliders className="w-3.5 h-3.5 text-[#f0a843]" />
-            <span>Индивидуальный конфигуратор</span>
+        {/* Compact Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B86E10] mb-1">
+              <Sliders className="w-3.5 h-3.5" />
+              <span>Калькулятор заказа</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#140E08]">
+              Соберите своё изделие за 30 секунд
+            </h2>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f5eee8] mb-4">
-            Соберите изделие под ваши размеры
-          </h2>
-          <p className="text-[#a09083] text-sm sm:text-base leading-relaxed">
-            Ремешок для часов под геометрию корпуса, ремень по обхвату талии или сумка с именным тиснением.
-            Калькулятор сформирует готовое техническое задание для Виталия.
+          <p className="text-xs sm:text-sm text-[#6E5C4B]">
+            Готовое ТЗ сразу откроется в диалоге с мастером в VK
           </p>
         </div>
 
-        {/* Interactive Layout: 2 Columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
-          {/* Options Column (7 cols) */}
-          <div className="lg:col-span-7 space-y-7">
+          {/* Left: Compact Controls (7 cols) */}
+          <div className="lg:col-span-7 bg-white border border-[#EFE2CE] rounded-3xl p-5 sm:p-6 shadow-xs space-y-6">
             
-            {/* Step 1: Item type */}
-            <div className="bg-[#1a140f] border border-[#33251a] rounded-2xl p-6">
-              <span className="text-xs uppercase tracking-wider text-[#f0a843] font-semibold block mb-3">
-                Шаг 1: Тип изделия
+            {/* 1. Item */}
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#7A6856] block mb-2.5">
+                1. Изделие
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 {ITEM_TYPES.map((item) => (
                   <button
                     key={item.id}
+                    type="button"
                     onClick={() => setSelectedItem(item)}
-                    className={`p-3.5 rounded-xl text-left transition-all border ${
+                    className={`p-3 rounded-xl text-left border transition-all ${
                       selectedItem.id === item.id
-                        ? 'bg-[#291e16] border-[#f0a843] text-[#f5eee8] shadow-md'
-                        : 'bg-[#14100d] border-[#291e16] text-[#b0a093] hover:border-[#423123]'
+                        ? 'bg-[#0E0A06] border-[#0E0A06] text-white shadow-sm'
+                        : 'bg-[#FFFBF4] border-[#ECE0CE] text-[#2A2018] hover:border-[#FFB95A]'
                     }`}
                   >
-                    <div className="font-medium text-sm text-[#f5eee8] mb-1 leading-snug">{item.name}</div>
-                    <div className="flex items-center justify-between text-xs text-[#8c7a6e] mt-2 pt-2 border-t border-[#261c14]">
-                      <span>от {item.basePrice.toLocaleString('ru-RU')} ₽</span>
-                      <span>{item.time}</span>
+                    <div className="text-xs sm:text-sm font-bold leading-snug">{item.name}</div>
+                    <div className={`text-[11px] mt-1 font-medium ${selectedItem.id === item.id ? 'text-[#FFB95A]' : 'text-[#847260]'}`}>
+                      от {item.basePrice.toLocaleString('ru-RU')} ₽
                     </div>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Step 2: Leather */}
-            <div className="bg-[#1a140f] border border-[#33251a] rounded-2xl p-6">
-              <span className="text-xs uppercase tracking-wider text-[#f0a843] font-semibold block mb-3">
-                Шаг 2: Сорт и оттенок кожи
+            {/* 2. Leather */}
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#7A6856] block mb-2.5">
+                2. Кожа
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 {LEATHER_TYPES.map((leather) => (
                   <button
                     key={leather.id}
+                    type="button"
                     onClick={() => setSelectedLeather(leather)}
-                    className={`p-3.5 rounded-xl text-left transition-all border flex items-start gap-3 ${
+                    className={`p-3 rounded-xl flex items-center gap-3 text-left border transition-all ${
                       selectedLeather.id === leather.id
-                        ? 'bg-[#291e16] border-[#f0a843] text-[#f5eee8] shadow-md'
-                        : 'bg-[#14100d] border-[#291e16] text-[#b0a093] hover:border-[#423123]'
+                        ? 'bg-[#FFF3DC] border-[#F2A238] text-[#140E08] shadow-xs'
+                        : 'bg-[#FFFBF4] border-[#ECE0CE] text-[#3D3024] hover:border-[#FFB95A]'
                     }`}
                   >
-                    <div
-                      className="w-7 h-7 rounded-full border border-white/20 shrink-0 mt-0.5 shadow-inner"
-                      style={{ backgroundColor: leather.hex }}
+                    <span
+                      className="w-6 h-6 rounded-full border border-black/15 shrink-0"
+                      style={{ backgroundColor: leather.color }}
                     />
-                    <div>
-                      <div className="font-medium text-sm text-[#f5eee8] leading-snug">{leather.name}</div>
-                      <div className="text-xs text-[#8c7a6e] mt-1 leading-snug">{leather.desc}</div>
+                    <div className="min-w-0">
+                      <div className="text-xs sm:text-sm font-bold truncate">{leather.name}</div>
+                      <div className="text-[11px] text-[#7A6856]">
+                        {leather.addPrice === 0 ? 'В базе' : `+${leather.addPrice.toLocaleString('ru-RU')} ₽`}
+                      </div>
                     </div>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Step 3: Thread Color */}
-            <div className="bg-[#1a140f] border border-[#33251a] rounded-2xl p-6">
-              <span className="text-xs uppercase tracking-wider text-[#f0a843] font-semibold block mb-3">
-                Шаг 3: Цвет вощеной нити (ручной седельный шов)
-              </span>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {THREAD_COLORS.map((thread) => (
-                  <button
-                    key={thread.id}
-                    onClick={() => setSelectedThread(thread)}
-                    className={`p-3 rounded-xl text-center transition-all border flex flex-col items-center gap-2 ${
-                      selectedThread.id === thread.id
-                        ? 'bg-[#291e16] border-[#f0a843] text-[#f5eee8]'
-                        : 'bg-[#14100d] border-[#291e16] text-[#b0a093] hover:border-[#423123]'
-                    }`}
-                  >
-                    <div
-                      className="w-5 h-5 rounded-full border border-white/20"
-                      style={{ backgroundColor: thread.hex }}
-                    />
-                    <span className="text-xs font-medium text-[#f5eee8]">{thread.name}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Step 4: Personalization & Packaging */}
-            <div className="bg-[#1a140f] border border-[#33251a] rounded-2xl p-6 space-y-4">
-              <span className="text-xs uppercase tracking-wider text-[#f0a843] font-semibold block">
-                Шаг 4: Персонализация и упаковка
-              </span>
-
-              {/* Initials toggle */}
-              <div className="p-4 rounded-xl bg-[#14100d] border border-[#2b1f16] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <div className="font-medium text-sm text-[#f5eee8]">
-                    Горячее тиснение / гравировка (+500 ₽)
-                  </div>
-                  <div className="text-xs text-[#8c7a6e] mt-0.5">
-                    Латунное клише Millstone, инициалы, монограмма или гравировка на пряжке
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  {hasInitials && (
-                    <input
-                      type="text"
-                      placeholder="Инициалы (напр. В.Ж.)"
-                      maxLength={12}
-                      value={initialsText}
-                      onChange={(e) => setInitialsText(e.target.value)}
-                      className="bg-[#241a12] border border-[#423123] rounded-lg px-3 py-1.5 text-xs text-[#f5eee8] focus:outline-none focus:border-[#f0a843] w-36 sm:w-40"
-                    />
-                  )}
-                  <button
-                    onClick={() => setHasInitials(!hasInitials)}
-                    className={`w-6 h-6 rounded-md flex items-center justify-center border transition-all ${
-                      hasInitials
-                        ? 'bg-[#f0a843] border-[#f0a843] text-[#0d0a07]'
-                        : 'bg-[#1a140f] border-[#423123] text-transparent'
-                    }`}
-                  >
-                    <Check className="w-4 h-4 stroke-[3]" />
-                  </button>
+            {/* 3. Thread & Options */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2 border-t border-[#F2E7D6]">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#7A6856] block mb-2.5">
+                  3. Цвет нити
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {THREAD_COLORS.map((thread) => (
+                    <button
+                      key={thread.id}
+                      type="button"
+                      onClick={() => setSelectedThread(thread)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-all ${
+                        selectedThread.id === thread.id
+                          ? 'bg-[#0E0A06] border-[#0E0A06] text-[#FFB95A]'
+                          : 'bg-[#FFFBF4] border-[#ECE0CE] text-[#3D3024]'
+                      }`}
+                    >
+                      <span className="w-3 h-3 rounded-full border border-black/20" style={{ backgroundColor: thread.hex }} />
+                      <span>{thread.name}</span>
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              {/* Wooden Box toggle */}
-              <div className="p-4 rounded-xl bg-[#14100d] border border-[#2b1f16] flex items-center justify-between gap-3">
-                <div>
-                  <div className="font-medium text-sm text-[#f5eee8]">
-                    Подарочная упаковка (+1 200 ₽)
-                  </div>
-                  <div className="text-xs text-[#8c7a6e] mt-0.5">
-                    Деревянный бокс со стружкой и сургучной печатью
-                  </div>
-                </div>
-                <button
-                  onClick={() => setHasGiftBox(!hasGiftBox)}
-                  className={`w-6 h-6 rounded-md flex items-center justify-center border transition-all shrink-0 ${
-                    hasGiftBox
-                      ? 'bg-[#f0a843] border-[#f0a843] text-[#0d0a07]'
-                      : 'bg-[#1a140f] border-[#423123] text-transparent'
-                  }`}
-                >
-                  <Check className="w-4 h-4 stroke-[3]" />
-                </button>
+              <div className="space-y-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#7A6856] block mb-2">
+                  4. Дополнительно
+                </span>
+                <label className="flex items-center gap-2.5 text-xs sm:text-sm text-[#2A2018] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={hasInitials}
+                    onChange={(e) => setHasInitials(e.target.checked)}
+                    className="w-4 h-4 accent-[#0E0A06] rounded"
+                  />
+                  <span>Тиснение инициалов <strong className="text-[#B86E10]">+500 ₽</strong></span>
+                </label>
+                {hasInitials && (
+                  <input
+                    type="text"
+                    maxLength={14}
+                    placeholder="Например: V.Z. или имя"
+                    value={initialsText}
+                    onChange={(e) => setInitialsText(e.target.value)}
+                    className="w-full bg-[#FFFBF4] border border-[#E2D2B8] rounded-lg px-3 py-1.5 text-xs text-[#140E08] focus:outline-none focus:border-[#F2A238]"
+                  />
+                )}
+                <label className="flex items-center gap-2.5 text-xs sm:text-sm text-[#2A2018] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={hasGiftBox}
+                    onChange={(e) => setHasGiftBox(e.target.checked)}
+                    className="w-4 h-4 accent-[#0E0A06] rounded"
+                  />
+                  <span>Подарочный бокс <strong className="text-[#B86E10]">+1 200 ₽</strong></span>
+                </label>
               </div>
-
             </div>
 
           </div>
 
-          {/* Result / Summary Column (5 cols) */}
-          <div className="lg:col-span-5 sticky top-28">
-            <div className="bg-[#1b1510] border-2 border-[#f0a843]/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-[#f0a843]/10 rounded-full blur-3xl pointer-events-none" />
+          {/* Right: Crisp Obsidian Summary Card (5 cols) */}
+          <div className="lg:col-span-5 bg-[#0E0A06] text-[#FFFBF4] rounded-3xl p-6 sm:p-7 shadow-xl">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#FFB95A] block mb-1">
+              Ваш заказ
+            </span>
+            <h3 className="text-xl font-extrabold text-white mb-5">
+              Предварительный расчёт
+            </h3>
 
-              <span className="text-xs uppercase tracking-wider text-[#f0a843] font-semibold block mb-2">
-                Ваша персональная конфигурация
+            <div className="space-y-2.5 text-xs sm:text-sm pb-5 border-b border-white/10">
+              <div className="flex justify-between gap-2">
+                <span className="text-[#B5A392]">Изделие</span>
+                <span className="font-semibold text-right">{selectedItem.name}</span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[#B5A392]">Кожа</span>
+                <span className="font-semibold text-right">{selectedLeather.name}</span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[#B5A392]">Нить</span>
+                <span className="font-semibold">{selectedThread.name}</span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[#B5A392]">Срок пошива</span>
+                <span className="font-semibold text-[#FFB95A]">{selectedItem.time}</span>
+              </div>
+            </div>
+
+            <div className="py-5 flex items-baseline justify-between">
+              <span className="text-sm text-[#B5A392]">Ориентир цены:</span>
+              <span className="text-3xl font-extrabold text-[#FFB95A]">
+                ~{totalPrice.toLocaleString('ru-RU')} ₽
               </span>
-              <h3 className="font-display text-2xl font-bold text-[#f5eee8] mb-6">
-                Итог расчета
-              </h3>
+            </div>
 
-              {/* Summary List */}
-              <div className="space-y-3.5 pb-6 border-b border-[#30241b] text-sm">
-                <div className="flex justify-between items-start gap-3">
-                  <span className="text-[#9e8f82] shrink-0">Изделие:</span>
-                  <span className="font-medium text-[#f5eee8] text-right text-xs leading-relaxed">{selectedItem.name}</span>
-                </div>
-                <div className="flex justify-between items-start gap-3">
-                  <span className="text-[#9e8f82] shrink-0">Кожа:</span>
-                  <span className="font-medium text-[#f5eee8] text-right text-xs leading-relaxed">{selectedLeather.name}</span>
-                </div>
-                <div className="flex justify-between items-center gap-3">
-                  <span className="text-[#9e8f82] shrink-0">Нить:</span>
-                  <span className="font-medium text-[#f5eee8] text-xs">{selectedThread.name}</span>
-                </div>
-                {hasInitials && (
-                  <div className="flex justify-between items-center text-[#f0a843] text-xs">
-                    <span>Персонализация:</span>
-                    <span>{initialsText ? `"${initialsText}"` : 'Да'} (+500 ₽)</span>
-                  </div>
-                )}
-                {hasGiftBox && (
-                  <div className="flex justify-between items-center text-[#f0a843] text-xs">
-                    <span>Подарочный бокс:</span>
-                    <span>Да (+1 200 ₽)</span>
-                  </div>
-                )}
-                <div className="flex justify-between items-center pt-2">
-                  <span className="text-[#9e8f82]">Срок изготовления:</span>
-                  <span className="text-[#f7be63] font-medium">{selectedItem.time}</span>
-                </div>
-              </div>
+            <div className="space-y-2.5">
+              <a
+                href={`${MASTER_VK_LINK}?msg=${encodeURIComponent(orderSummaryText)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 px-5 rounded-xl bg-[#FFB95A] hover:bg-[#F2A238] text-[#0E0A06] font-bold text-sm transition-colors flex items-center justify-center gap-2"
+              >
+                <span>Отправить Виталию в VK</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
 
-              {/* Price Row */}
-              <div className="py-6 border-b border-[#30241b] flex items-baseline justify-between">
-                <div>
-                  <span className="text-xs text-[#8a796e] block uppercase tracking-wider">
-                    Ориентировочная цена
-                  </span>
-                  <span className="font-display text-3xl font-extrabold text-[#f5eee8]">
-                    ~{totalPrice.toLocaleString('ru-RU')} ₽
-                  </span>
-                </div>
-                <span className="text-xs text-[#8a796e] italic">без учета доставки</span>
-              </div>
-
-              {/* Direct Buttons */}
-              <div className="pt-6 space-y-3">
-                <a
-                  href={MASTER_VK_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-4 px-6 bg-gradient-to-r from-[#f0a843] to-[#ab7542] hover:from-[#f5b550] hover:to-[#bd824c] text-[#0d0a07] font-bold text-center text-sm sm:text-base rounded-xl transition-all shadow-xl shadow-[#f0a843]/20 flex items-center justify-center gap-2"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>Отправить Виталию в VK</span>
-                  <ExternalLink className="w-4 h-4 opacity-75" />
-                </a>
-
-                <button
-                  onClick={copyToClipboard}
-                  className="w-full py-3 px-6 bg-[#241a12] hover:bg-[#302319] text-[#d6c7bc] text-xs sm:text-sm font-medium rounded-xl transition-colors border border-[#3d2c1e] flex items-center justify-center gap-2"
-                >
-                  {copied ? (
-                    <>
-                      <CheckCheck className="w-4 h-4 text-emerald-400" />
-                      <span className="text-emerald-400">Текст заказа скопирован!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4 text-[#f0a843]" />
-                      <span>Скопировать текст заказа в буфер</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <div className="mt-4 flex items-center gap-2 text-[11px] text-[#7a6b5f]">
-                <Info className="w-3.5 h-3.5 text-[#f0a843] shrink-0" />
-                <span>Мастер согласует точные размеры и фурнитуру перед стартом пошива.</span>
-              </div>
-
+              <button
+                type="button"
+                onClick={copyToClipboard}
+                className="w-full py-3 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-[#F2E7D8] font-semibold text-xs transition-colors flex items-center justify-center gap-2"
+              >
+                {copied ? <Check className="w-4 h-4 text-[#FFB95A]" /> : <Copy className="w-4 h-4" />}
+                <span>{copied ? 'Скопировано в буфер' : 'Скопировать расчёт'}</span>
+              </button>
             </div>
           </div>
 
         </div>
-
       </div>
     </section>
   );

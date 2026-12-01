@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Features from './components/Features';
 import Portfolio from './components/Portfolio';
 import CustomOrderCalculator from './components/CustomOrderCalculator';
 import MasterStory from './components/MasterStory';
-import OrderSteps from './components/OrderSteps';
 import Contacts from './components/Contacts';
 import Footer from './components/Footer';
 import AdminPanel from './components/AdminPanel';
@@ -56,15 +54,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0d0a07] text-[#e8dfd8] flex flex-col font-sans selection:bg-[#f0a843] selection:text-[#0d0a07]">
+    <div className="min-h-screen bg-[#FFFBF4] text-[#140E08] flex flex-col font-sans selection:bg-[#FFB95A] selection:text-[#0E0A06]">
       <Navbar onOpenAdmin={handleOpenAdmin} />
       <main className="flex-grow">
         <Hero />
-        <Features />
         <Portfolio />
         <CustomOrderCalculator />
         <MasterStory />
-        <OrderSteps />
         <Contacts onOpenLegal={handleOpenLegal} />
       </main>
       <Footer onOpenAdmin={handleOpenAdmin} onOpenLegal={handleOpenLegal} />

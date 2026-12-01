@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Clock, Sparkles } from 'lucide-react';
+import { Heart, Star, ShoppingBag } from 'lucide-react';
 import { CATEGORIES } from '../data/products';
 import { useProducts } from '../hooks/useProducts';
 import ProductModal from './ProductModal';
@@ -7,131 +7,139 @@ import ProductModal from './ProductModal';
 export default function Portfolio() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [favorites, setFavorites] = useState({});
   const { products } = useProducts();
 
   const filteredProducts = activeCategory === 'all'
     ? products
     : products.filter((item) => item.category === activeCategory);
 
+  const toggleFavorite = (e, id) => {
+    e.stopPropagation();
+    setFavorites((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
-    <section id="catalog" className="py-24 bg-[#0d0a07] relative scroll-mt-24">
+    <section id="catalog" className="py-10 sm:py-14 bg-[#FFFBF4] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        {/* Compact Marketplace Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
           <div>
-            <span className="text-xs uppercase tracking-[0.25em] text-[#f0a843] font-semibold">
-              Витрина работ мастера
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f5eee8] mt-2">
-              Каталог изделий на заказ
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#140E08]">
+              Каталог изделий
             </h2>
+            <p className="text-xs sm:text-sm text-[#7A6856] mt-1">
+              Отшиваем под ваши мерки • {filteredProducts.length} моделей
+            </p>
           </div>
-          <p className="text-[#a09083] text-sm max-w-md mt-4 md:mt-0 leading-relaxed">
-            Каждое изделие отшивается индивидуально: выбор кожи, точные размеры, цвет нити и персональная гравировка.
-          </p>
+
+          {/* Horizontal Category Pills (Marketplace style) */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+                  activeCategory === cat.id
+                    ? 'bg-[#0E0A06] text-[#FFB95A] shadow-sm'
+                    : 'bg-white text-[#4A3B2D] hover:bg-[#F7ECDC] border border-[#EBE0CE]'
+                }`}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Category Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 no-scrollbar">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
-                activeCategory === cat.id
-                  ? 'bg-[#f0a843] text-[#0d0a07] font-semibold shadow-lg shadow-[#f0a843]/20'
-                  : 'bg-[#1e1813] text-[#b8a79a] hover:bg-[#2c221a] hover:text-[#f5eee8] border border-[#33251c]'
-              }`}
-            >
-              {cat.name}
-            </button>
-          ))}
-        </div>
+        {/* Ozon-style Marketplace Product Grid (2 cols mobile, 3 tablet, 4 desktop) */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+          {filteredProducts.map((product) => {
+            const isFav = Boolean(favorites[product.id]);
+            return (
+              <article
+                key={product.id}
+                onClick={() => setSelectedProduct(product)}
+                className="group bg-white rounded-2xl p-2.5 sm:p-3 border border-[#EFE3D0] hover:border-[#FFB95A] hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between"
+              >
+                <div>
+                  {/* Ozon-style Tall Product Photo Container */}
+                  <div className="relative aspect-[3/4] rounded-xl bg-[#F7F1E7] overflow-hidden flex items-center justify-center p-2.5 sm:p-3 mb-2.5">
+                    <img
+                      src={product.image}
+                      alt={product.title}
+                      className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
 
-        {/* Products Grid: 3 columns for balanced 3x3 layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-          {filteredProducts.map((product) => (
-            <div
-              key={product.id}
-              onClick={() => setSelectedProduct(product)}
-              className="group bg-[#191410] border border-[#302319] hover:border-[#f0a843]/60 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between shadow-xl"
-            >
-              <div>
-                {/* Image Container: Full view (общий план) with object-contain */}
-                <div className="relative aspect-[4/5] bg-[#0b0908] overflow-hidden flex items-center justify-center p-4 border-b border-[#241a12]">
-                  <img
-                    src={product.image}
-                    alt={product.title}
-                    className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500 drop-shadow-lg"
-                    loading="lazy"
-                  />
-                  {product.tag && (
-                    <span className="absolute top-3 left-3 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider bg-[#0d0a07]/90 backdrop-blur-md text-[#f7be63] border border-[#f0a843]/40 rounded-full shadow-md">
-                      {product.tag}
-                    </span>
-                  )}
-                </div>
+                    {/* Top-right Favorite Heart (Ozon classic) */}
+                    <button
+                      type="button"
+                      onClick={(e) => toggleFavorite(e, product.id)}
+                      aria-label="В избранное"
+                      className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow-sm flex items-center justify-center transition-transform active:scale-90"
+                    >
+                      <Heart
+                        className={`w-4 h-4 transition-colors ${
+                          isFav
+                            ? 'fill-[#E04F3E] text-[#E04F3E]'
+                            : 'text-[#8C7966] hover:text-[#140E08]'
+                        }`}
+                      />
+                    </button>
 
-                {/* Content */}
-                <div className="p-5">
-                  <div className="flex items-center gap-1.5 text-xs text-[#8c7c70] mb-2.5">
-                    <Clock className="w-3.5 h-3.5 text-[#f0a843]" />
-                    <span>Срок изготовления: {product.leadTime}</span>
+                    {/* Bottom-left Compact Tag Pill (Ozon classic) */}
+                    {product.tag && (
+                      <span className="absolute bottom-2 left-2 px-2 py-0.5 text-[10px] font-bold bg-[#0E0A06]/85 text-[#FFB95A] rounded-md backdrop-blur-sm">
+                        {product.tag}
+                      </span>
+                    )}
                   </div>
 
-                  <h3 className="h-14 font-display text-lg font-bold text-[#f5eee8] group-hover:text-[#f0a843] transition-colors line-clamp-2 mb-2 leading-snug">
-                    {product.title}
+                  {/* 1. Price Row FIRST (exact Ozon hierarchy) */}
+                  <div className="flex items-baseline flex-wrap gap-1.5 mb-1 px-0.5">
+                    <span className="text-base sm:text-lg font-extrabold text-[#140E08] tracking-tight">
+                      {product.price}
+                    </span>
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FFF1D6] text-[#9A5B0A]">
+                      под заказ
+                    </span>
+                  </div>
+
+                  {/* 2. Brand + 2-line Title (clean & scannable, no long text) */}
+                  <h3 className="text-xs sm:text-[13px] font-medium text-[#2A2018] group-hover:text-[#B86E10] transition-colors line-clamp-2 leading-snug min-h-[2.3rem] px-0.5 mb-1.5">
+                    <span className="font-bold text-[#140E08]">Millstone</span> / {product.title}
                   </h3>
 
-                  <p className="text-xs text-[#a09083] line-clamp-3 leading-relaxed mb-4">
-                    {product.description}
-                  </p>
-                </div>
-              </div>
-
-              {/* Bottom Row */}
-              <div className="px-5 pb-5 pt-3 border-t border-[#261c14] flex items-center justify-between">
-                <div>
-                  <span className="text-[11px] text-[#807267] block uppercase tracking-wider">Ориентир цены</span>
-                  <span className="text-lg font-bold text-[#f7be63]">{product.price}</span>
+                  {/* 3. Rating & Lead Time Micro-row (exact Ozon style) */}
+                  <div className="flex items-center gap-1.5 text-[11px] text-[#7D6B59] px-0.5 mb-3">
+                    <Star className="w-3.5 h-3.5 fill-[#F5A623] text-[#F5A623] shrink-0" />
+                    <span className="font-bold text-[#140E08]">5.0</span>
+                    <span>•</span>
+                    <span className="truncate">{product.leadTime}</span>
+                  </div>
                 </div>
 
-                <div className="w-10 h-10 rounded-xl bg-[#241a13] border border-[#382b20] group-hover:bg-[#f0a843] group-hover:border-[#f0a843] text-[#f0a843] group-hover:text-[#0d0a07] flex items-center justify-center transition-all shadow-sm">
-                  <ArrowUpRight className="w-4 h-4" />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Custom Order Callout */}
-        <div className="mt-14 p-8 rounded-3xl bg-gradient-to-r from-[#211812] to-[#1a130e] border border-[#3d2c1f] flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#f0a843]/10 border border-[#f0a843]/30 flex items-center justify-center text-[#f0a843] shrink-0">
-              <Sparkles className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="font-display text-xl font-bold text-[#f5eee8]">
-                Не нашли нужную модель или есть свой эскиз?
-              </h4>
-              <p className="text-sm text-[#a09083] mt-1">
-                Виталий изготавливает изделия по вашим фото, чертежам и меркам корпуса часов / обхвата талии.
-              </p>
-            </div>
-          </div>
-
-          <a
-            href="#customizer"
-            className="px-6 py-3.5 rounded-xl bg-[#f0a843] hover:bg-[#f7be63] text-[#0d0a07] font-bold text-sm whitespace-nowrap transition-all shadow-md"
-          >
-            Собрать свой проект
-          </a>
+                {/* 4. Full-width Marketplace CTA Button */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedProduct(product);
+                  }}
+                  className="w-full py-2.5 px-3 rounded-xl bg-[#FFB95A] hover:bg-[#F2A238] active:scale-[0.98] text-[#0E0A06] font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 shadow-xs"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <span>Заказать</span>
+                </button>
+              </article>
+            );
+          })}
         </div>
 
       </div>
 
-      {/* Modal */}
+      {/* Product Details Modal */}
       {selectedProduct && (
         <ProductModal
           product={selectedProduct}
