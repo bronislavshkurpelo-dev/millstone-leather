@@ -16,11 +16,11 @@ export default function LegalModal({ isOpen, onClose, initialTab = 'privacy' }) 
         {/* Header */}
         <div className="p-6 border-b border-[#2d2117] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#c28e5c]/15 border border-[#c28e5c]/30 flex items-center justify-center text-[#c28e5c]">
+            <div className="w-10 h-10 rounded-xl bg-[#f0a843]/15 border border-[#f0a843]/30 flex items-center justify-center text-[#f0a843]">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] uppercase font-bold tracking-widest text-[#c28e5c] block">
+              <span className="text-[10px] uppercase font-bold tracking-widest text-[#f0a843] block">
                 Юридическая информация • РФ
               </span>
               <h3 className="font-display text-lg sm:text-xl font-bold text-[#f5eee8]">
@@ -44,7 +44,7 @@ export default function LegalModal({ isOpen, onClose, initialTab = 'privacy' }) 
             onClick={() => setActiveTab('privacy')}
             className={`py-3.5 px-4 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors flex items-center gap-2 ${
               activeTab === 'privacy'
-                ? 'border-[#c28e5c] text-[#f5eee8]'
+                ? 'border-[#f0a843] text-[#f5eee8]'
                 : 'border-transparent text-[#8c7b6f] hover:text-[#d6c7bc]'
             }`}
           >
@@ -56,7 +56,7 @@ export default function LegalModal({ isOpen, onClose, initialTab = 'privacy' }) 
             onClick={() => setActiveTab('terms')}
             className={`py-3.5 px-4 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors flex items-center gap-2 ${
               activeTab === 'terms'
-                ? 'border-[#c28e5c] text-[#f5eee8]'
+                ? 'border-[#f0a843] text-[#f5eee8]'
                 : 'border-transparent text-[#8c7b6f] hover:text-[#d6c7bc]'
             }`}
           >
@@ -68,7 +68,7 @@ export default function LegalModal({ isOpen, onClose, initialTab = 'privacy' }) 
             onClick={() => setActiveTab('consent')}
             className={`py-3.5 px-4 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors flex items-center gap-2 ${
               activeTab === 'consent'
-                ? 'border-[#c28e5c] text-[#f5eee8]'
+                ? 'border-[#f0a843] text-[#f5eee8]'
                 : 'border-transparent text-[#8c7b6f] hover:text-[#d6c7bc]'
             }`}
           >
@@ -84,7 +84,7 @@ export default function LegalModal({ isOpen, onClose, initialTab = 'privacy' }) 
             <h2 className="font-display text-xl sm:text-2xl font-bold text-[#f5eee8] mb-1">
               {currentDoc.title}
             </h2>
-            <p className="text-xs text-[#c28e5c] font-medium">
+            <p className="text-xs text-[#f0a843] font-medium">
               {currentDoc.subtitle}
             </p>
             <span className="text-[11px] text-[#78695d] block mt-1">
@@ -125,7 +125,7 @@ export default function LegalModal({ isOpen, onClose, initialTab = 'privacy' }) 
           </span>
           <button
             onClick={onClose}
-            className="py-2 px-5 rounded-xl bg-[#c28e5c] hover:bg-[#d9a56f] text-[#12100e] font-bold text-xs transition-colors"
+            className="py-2 px-5 rounded-xl bg-[#f0a843] hover:bg-[#f7be63] text-[#0d0a07] font-bold text-xs transition-colors"
           >
             Понятно, закрыть
           </button>

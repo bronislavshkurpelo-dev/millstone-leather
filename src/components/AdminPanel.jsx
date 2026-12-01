@@ -19,6 +19,7 @@ import {
 import { CATEGORIES } from '../data/products';
 import { useProducts } from '../hooks/useProducts';
 import { checkAdminAuth, loginAdmin, logoutAdmin } from '../services/productStore';
+import BrandLogo from './BrandLogo';
 
 const CATEGORY_MAP = {
   straps: 'Ремешки для часов',
@@ -199,13 +200,10 @@ export default function AdminPanel({ onClose }) {
           </button>
 
           <div className="text-center mb-6">
-            <div className="w-14 h-14 rounded-2xl bg-[#c28e5c]/15 border border-[#c28e5c]/30 text-[#c28e5c] flex items-center justify-center mx-auto mb-3">
-              <Lock className="w-7 h-7" />
+            <div className="flex justify-center mb-3">
+              <BrandLogo variant="badge" size="md" />
             </div>
-            <span className="font-display text-xl font-bold tracking-[0.2em] text-[#f5eee8] block">
-              MILLSTONE
-            </span>
-            <h3 className="text-base font-semibold text-[#e8dfd8] mt-1">
+            <h3 className="text-base font-semibold text-[#e8dfd8] mt-2">
               Вход в панель мастера
             </h3>
             <p className="text-xs text-[#8c7b6f] mt-1">
@@ -224,11 +222,11 @@ export default function AdminPanel({ onClose }) {
                 placeholder="Введите пароль..."
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
-                className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-3 text-sm text-[#f5eee8] focus:outline-none focus:border-[#c28e5c] transition-colors"
+                className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-3 text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors"
                 autoFocus
               />
               <p className="text-[11px] text-[#78695d] mt-1">
-                Подсказка для теста: <code className="text-[#c28e5c] font-mono">millstone2026</code>
+                Подсказка для теста: <code className="text-[#f0a843] font-mono">millstone2026</code>
               </p>
             </div>
 
@@ -241,7 +239,7 @@ export default function AdminPanel({ onClose }) {
 
             <button
               type="submit"
-              className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#d9a56f] to-[#c28e5c] hover:from-[#e3b584] hover:to-[#ce9b6a] text-[#12100e] font-bold text-sm transition-all shadow-lg shadow-[#c28e5c]/20"
+              className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#f7be63] to-[#f0a843] hover:from-[#fbce7e] hover:to-[#e59b32] text-[#0d0a07] font-bold text-sm transition-all shadow-lg shadow-[#f0a843]/20"
             >
               Войти в панель мастера
             </button>
@@ -250,7 +248,7 @@ export default function AdminPanel({ onClose }) {
           <div className="mt-6 text-center">
             <button
               onClick={onClose}
-              className="text-xs text-[#a09083] hover:text-[#c28e5c] transition-colors"
+              className="text-xs text-[#a09083] hover:text-[#f0a843] transition-colors"
             >
               ← Вернуться на витрину сайта
             </button>
@@ -272,10 +270,8 @@ export default function AdminPanel({ onClose }) {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           
           <div className="flex items-center gap-3">
-            <span className="font-display text-xl font-bold tracking-[0.2em] text-[#f5eee8]">
-              MILLSTONE
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#c28e5c]/20 text-[#d9a56f] border border-[#c28e5c]/40">
+            <BrandLogo variant="badge" size="sm" />
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#f0a843]/20 text-[#f7be63] border border-[#f0a843]/40">
               Панель мастера
             </span>
           </div>
@@ -285,7 +281,7 @@ export default function AdminPanel({ onClose }) {
               onClick={onClose}
               className="px-4 py-2 rounded-xl bg-[#241a12] hover:bg-[#33251a] text-xs font-semibold text-[#f5eee8] border border-[#3d2d20] transition-colors flex items-center gap-2"
             >
-              <Eye className="w-4 h-4 text-[#c28e5c]" />
+              <Eye className="w-4 h-4 text-[#f0a843]" />
               <span>Перейти на сайт</span>
             </button>
 
@@ -312,14 +308,14 @@ export default function AdminPanel({ onClose }) {
                 Управление витриной изделий
               </h1>
               <p className="text-xs sm:text-sm text-[#9c8c7f] mt-1">
-                Все изменения мгновенно отражаются в каталоге на сайте. Изделий в каталоге: <strong className="text-[#c28e5c]">{products.length}</strong>
+                Все изменения мгновенно отражаются в каталоге на сайте. Изделий в каталоге: <strong className="text-[#f0a843]">{products.length}</strong>
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={handleOpenAdd}
-                className="py-3 px-5 rounded-xl bg-gradient-to-r from-[#d9a56f] to-[#c28e5c] hover:from-[#e3b584] hover:to-[#ce9b6a] text-[#12100e] font-bold text-sm transition-all shadow-lg shadow-[#c28e5c]/20 flex items-center gap-2"
+                className="py-3 px-5 rounded-xl bg-gradient-to-r from-[#f7be63] to-[#f0a843] hover:from-[#fbce7e] hover:to-[#e59b32] text-[#0d0a07] font-bold text-sm transition-all shadow-lg shadow-[#f0a843]/20 flex items-center gap-2"
               >
                 <Plus className="w-4 h-4" />
                 <span>+ Добавить новое изделие</span>
@@ -330,7 +326,7 @@ export default function AdminPanel({ onClose }) {
                 title="Сбросить каталог к оригинальным 9 изделиям"
                 className="p-3 rounded-xl bg-[#241a12] hover:bg-[#33251a] text-[#b5a396] hover:text-[#f5eee8] border border-[#3d2d20] transition-colors flex items-center gap-1.5 text-xs font-semibold"
               >
-                <RotateCcw className="w-4 h-4 text-[#c28e5c]" />
+                <RotateCcw className="w-4 h-4 text-[#f0a843]" />
                 <span className="hidden sm:inline">Сбросить к исходным</span>
               </button>
             </div>
@@ -347,7 +343,7 @@ export default function AdminPanel({ onClose }) {
                 placeholder="Поиск по названию или описанию изделия..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#120f0c] border border-[#33251a] rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#f5eee8] focus:outline-none focus:border-[#c28e5c] transition-colors"
+                className="w-full bg-[#120f0c] border border-[#33251a] rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors"
               />
             </div>
 
@@ -356,7 +352,7 @@ export default function AdminPanel({ onClose }) {
                 onClick={() => setSelectedCategory('all')}
                 className={`px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-colors ${
                   selectedCategory === 'all'
-                    ? 'bg-[#c28e5c] text-[#12100e] font-bold'
+                    ? 'bg-[#f0a843] text-[#0d0a07] font-bold'
                     : 'bg-[#120f0c] text-[#9c8c7f] hover:text-[#f5eee8] border border-[#33251a]'
                 }`}
               >
@@ -370,7 +366,7 @@ export default function AdminPanel({ onClose }) {
                     onClick={() => setSelectedCategory(cat.id)}
                     className={`px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-colors ${
                       selectedCategory === cat.id
-                        ? 'bg-[#c28e5c] text-[#12100e] font-bold'
+                        ? 'bg-[#f0a843] text-[#0d0a07] font-bold'
                         : 'bg-[#120f0c] text-[#9c8c7f] hover:text-[#f5eee8] border border-[#33251a]'
                     }`}
                   >
@@ -388,7 +384,7 @@ export default function AdminPanel({ onClose }) {
           {filteredProducts.map((product) => (
             <div
               key={product.id}
-              className="bg-[#18130e] border border-[#33251a] rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between hover:border-[#c28e5c]/40 transition-colors group"
+              className="bg-[#18130e] border border-[#33251a] rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between hover:border-[#f0a843]/40 transition-colors group"
             >
               <div>
                 {/* Product Thumbnail */}
@@ -399,7 +395,7 @@ export default function AdminPanel({ onClose }) {
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                   />
                   {product.tag && (
-                    <span className="absolute top-3 left-3 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#120f0c]/90 text-[#d9a56f] border border-[#c28e5c]/30 rounded-md">
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#120f0c]/90 text-[#f7be63] border border-[#f0a843]/30 rounded-md">
                       {product.tag}
                     </span>
                   )}
@@ -419,7 +415,7 @@ export default function AdminPanel({ onClose }) {
                   <p className="text-xs text-[#9c8c7f] line-clamp-2 leading-relaxed mb-3">
                     {product.description}
                   </p>
-                  <div className="text-sm font-bold text-[#d9a56f]">
+                  <div className="text-sm font-bold text-[#f7be63]">
                     {product.price}
                   </div>
                 </div>
@@ -431,7 +427,7 @@ export default function AdminPanel({ onClose }) {
                   onClick={() => handleOpenEdit(product)}
                   className="px-3 py-1.5 rounded-lg bg-[#271d15] hover:bg-[#3d2d20] text-xs font-semibold text-[#f5eee8] transition-colors flex items-center gap-1.5"
                 >
-                  <Pencil className="w-3.5 h-3.5 text-[#c28e5c]" />
+                  <Pencil className="w-3.5 h-3.5 text-[#f0a843]" />
                   <span>Редактировать</span>
                 </button>
                 <button
@@ -455,7 +451,7 @@ export default function AdminPanel({ onClose }) {
             </p>
             <button
               onClick={() => { setSearchQuery(''); setSelectedCategory('all'); }}
-              className="mt-3 text-xs text-[#c28e5c] hover:underline"
+              className="mt-3 text-xs text-[#f0a843] hover:underline"
             >
               Сбросить фильтры
             </button>
@@ -474,7 +470,7 @@ export default function AdminPanel({ onClose }) {
             {/* Modal Header */}
             <div className="p-6 border-b border-[#2d2117] flex items-center justify-between">
               <div>
-                <span className="text-xs uppercase tracking-wider text-[#c28e5c] font-semibold">
+                <span className="text-xs uppercase tracking-wider text-[#f0a843] font-semibold">
                   {editingProduct === 'new' ? 'Новое изделие' : 'Редактирование'}
                 </span>
                 <h3 className="font-display text-xl font-bold text-[#f5eee8]">
@@ -495,7 +491,7 @@ export default function AdminPanel({ onClose }) {
               {/* Row 1: Title */}
               <div>
                 <label className="block text-xs font-semibold text-[#d6c7bc] mb-1.5">
-                  Название изделия <span className="text-[#c28e5c]">*</span>
+                  Название изделия <span className="text-[#f0a843]">*</span>
                 </label>
                 <input
                   type="text"
@@ -503,7 +499,7 @@ export default function AdminPanel({ onClose }) {
                   placeholder="Например: Ремешок для часов TAG Heuer CARRERA"
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
-                  className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-sm text-[#f5eee8] focus:outline-none focus:border-[#c28e5c] transition-colors"
+                  className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors"
                 />
               </div>
 
@@ -511,12 +507,12 @@ export default function AdminPanel({ onClose }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#d6c7bc] mb-1.5">
-                    Категория <span className="text-[#c28e5c]">*</span>
+                    Категория <span className="text-[#f0a843]">*</span>
                   </label>
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value)}
-                    className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-sm text-[#f5eee8] focus:outline-none focus:border-[#c28e5c] transition-colors"
+                    className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors"
                   >
                     <option value="straps">Ремешки для часов</option>
                     <option value="belts">Ремни</option>
@@ -535,7 +531,7 @@ export default function AdminPanel({ onClose }) {
                     placeholder="Например: Анатомическая посадка, Хит"
                     value={formTag}
                     onChange={(e) => setFormTag(e.target.value)}
-                    className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-sm text-[#f5eee8] focus:outline-none focus:border-[#c28e5c] transition-colors"
+                    className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors"
                   />
                 </div>
               </div>
@@ -544,14 +540,14 @@ export default function AdminPanel({ onClose }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#d6c7bc] mb-1.5">
-                    Ориентир цены <span className="text-[#c28e5c]">*</span>
+                    Ориентир цены <span className="text-[#f0a843]">*</span>
                   </label>
                   <input
                     type="text"
                     placeholder="Например: от 4 500 ₽"
                     value={formPrice}
                     onChange={(e) => setFormPrice(e.target.value)}
-                    className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-sm text-[#f5eee8] focus:outline-none focus:border-[#c28e5c] transition-colors"
+                    className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors"
                   />
                 </div>
 
@@ -564,7 +560,7 @@ export default function AdminPanel({ onClose }) {
                     placeholder="Например: 3–5 дней"
                     value={formLeadTime}
                     onChange={(e) => setFormLeadTime(e.target.value)}
-                    className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-sm text-[#f5eee8] focus:outline-none focus:border-[#c28e5c] transition-colors"
+                    className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors"
                   />
                 </div>
               </div>
@@ -572,7 +568,7 @@ export default function AdminPanel({ onClose }) {
               {/* Row 4: Photo Uploader & Preview */}
               <div>
                 <label className="block text-xs font-semibold text-[#d6c7bc] mb-1.5">
-                  Фотография изделия <span className="text-[#c28e5c]">*</span>
+                  Фотография изделия <span className="text-[#f0a843]">*</span>
                 </label>
 
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
@@ -597,7 +593,7 @@ export default function AdminPanel({ onClose }) {
                   <div className="sm:col-span-8 space-y-3">
                     <div>
                       <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#271d15] hover:bg-[#382a1e] text-xs font-semibold text-[#f5eee8] cursor-pointer border border-[#3d2c1f] transition-colors">
-                        <Upload className="w-4 h-4 text-[#c28e5c]" />
+                        <Upload className="w-4 h-4 text-[#f0a843]" />
                         <span>Выбрать фото с устройства</span>
                         <input
                           type="file"
@@ -620,7 +616,7 @@ export default function AdminPanel({ onClose }) {
                         placeholder="/images/catalog/... или https://..."
                         value={formImage}
                         onChange={(e) => setFormImage(e.target.value)}
-                        className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-3 py-2 text-xs text-[#f5eee8] focus:outline-none focus:border-[#c28e5c]"
+                        className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-3 py-2 text-xs text-[#f5eee8] focus:outline-none focus:border-[#f0a843]"
                       />
                     </div>
                   </div>
@@ -638,7 +634,7 @@ export default function AdminPanel({ onClose }) {
                   placeholder="Опишите особенности изделия, назначение, тактильные ощущения от кожи..."
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
-                  className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#f5eee8] focus:outline-none focus:border-[#c28e5c] transition-colors resize-none leading-relaxed"
+                  className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors resize-none leading-relaxed"
                 />
               </div>
 
@@ -652,7 +648,7 @@ export default function AdminPanel({ onClose }) {
                   placeholder="Материал: натуральная кожа растительного дубления&#10;Шов: ручной седельный двумя иглами&#10;Фурнитура: литая латунь"
                   value={formDetails}
                   onChange={(e) => setFormDetails(e.target.value)}
-                  className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#f5eee8] focus:outline-none focus:border-[#c28e5c] transition-colors resize-none font-mono text-[11px] leading-relaxed"
+                  className="w-full bg-[#120f0c] border border-[#382b20] rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#f5eee8] focus:outline-none focus:border-[#f0a843] transition-colors resize-none font-mono text-[11px] leading-relaxed"
                 />
               </div>
 
@@ -675,7 +671,7 @@ export default function AdminPanel({ onClose }) {
                 </button>
                 <button
                   type="submit"
-                  className="py-2.5 px-6 rounded-xl bg-gradient-to-r from-[#d9a56f] to-[#c28e5c] hover:from-[#e3b584] hover:to-[#ce9b6a] text-[#12100e] font-bold text-xs sm:text-sm transition-all shadow-lg shadow-[#c28e5c]/20 flex items-center gap-2"
+                  className="py-2.5 px-6 rounded-xl bg-gradient-to-r from-[#f7be63] to-[#f0a843] hover:from-[#fbce7e] hover:to-[#e59b32] text-[#0d0a07] font-bold text-xs sm:text-sm transition-all shadow-lg shadow-[#f0a843]/20 flex items-center gap-2"
                 >
                   <Save className="w-4 h-4" />
                   <span>Сохранить изделие</span>

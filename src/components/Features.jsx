@@ -16,7 +16,7 @@ export default function Features() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#c28e5c] font-semibold">
+          <span className="text-xs uppercase tracking-[0.25em] text-[#f0a843] font-semibold">
             Философия мастерской
           </span>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f5eee8] mt-3 mb-5">
@@ -35,10 +35,10 @@ export default function Features() {
             return (
               <div
                 key={idx}
-                className="bg-[#1b1612] p-6 rounded-2xl border border-[#33251c] hover:border-[#c28e5c]/50 transition-all duration-300 hover:-translate-y-1 group flex flex-col justify-between"
+                className="bg-[#1b1612] p-6 rounded-2xl border border-[#33251c] hover:border-[#f0a843]/50 transition-all duration-300 hover:-translate-y-1 group flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#2a1f17] flex items-center justify-center text-[#c28e5c] mb-5 group-hover:bg-[#c28e5c] group-hover:text-[#12100e] transition-colors shadow-md">
+                  <div className="w-12 h-12 rounded-xl bg-[#2a1f17] flex items-center justify-center text-[#f0a843] mb-5 group-hover:bg-[#f0a843] group-hover:text-[#0d0a07] transition-colors shadow-md">
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 className="font-display text-lg font-bold text-[#f2ebe5] mb-2">
@@ -95,28 +95,28 @@ export default function Features() {
             </div>
 
             {/* Millstone Handmade */}
-            <div className="bg-[#241a13]/70 rounded-2xl p-6 border border-[#c28e5c]/40 relative overflow-hidden flex flex-col justify-between">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#c28e5c]/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="bg-[#241a13]/70 rounded-2xl p-6 border border-[#f0a843]/40 relative overflow-hidden flex flex-col justify-between">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#f0a843]/10 rounded-full blur-2xl pointer-events-none" />
               <div>
                 <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#3d2b1f]">
-                  <span className="font-display font-bold text-[#c28e5c]">Мастерская Millstone</span>
-                  <span className="text-xs text-[#12100e] bg-[#c28e5c] font-semibold px-2.5 py-1 rounded-md">10+ лет службы</span>
+                  <span className="font-display font-bold text-[#f0a843]">Мастерская Millstone</span>
+                  <span className="text-xs text-[#0d0a07] bg-[#f0a843] font-semibold px-2.5 py-1 rounded-md">10+ лет службы</span>
                 </div>
                 <ul className="space-y-3.5 text-xs sm:text-sm text-[#e0d3c7]">
                   <li className="flex items-start gap-3">
-                    <Check className="w-4 h-4 text-[#c28e5c] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-[#f0a843] shrink-0 mt-0.5" />
                     <span><strong>Седельный шов двумя иглами:</strong> каждый узел затянут вручную и не может распуститься.</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Check className="w-4 h-4 text-[#c28e5c] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-[#f0a843] shrink-0 mt-0.5" />
                     <span><strong>Цельный отборный чепрак:</strong> со временем благородно темнеет и покрывается патиной.</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Check className="w-4 h-4 text-[#c28e5c] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-[#f0a843] shrink-0 mt-0.5" />
                     <span><strong>Литая латунь / сталь:</strong> тяжелая фурнитура, устойчивая к любым нагрузкам.</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Check className="w-4 h-4 text-[#c28e5c] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-[#f0a843] shrink-0 mt-0.5" />
                     <span><strong>Индивидуальный пошив:</strong> точный обхват талии, персональные инициалы, ваш выбор нити.</span>
                   </li>
                 </ul>

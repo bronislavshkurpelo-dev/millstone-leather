@@ -64,8 +64,8 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#271d15] border border-[#c28e5c]/30 text-xs text-[#d9a56f] mb-4">
-            <Sliders className="w-3.5 h-3.5 text-[#c28e5c]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#271d15] border border-[#f0a843]/30 text-xs text-[#f7be63] mb-4">
+            <Sliders className="w-3.5 h-3.5 text-[#f0a843]" />
             <span>Индивидуальный конфигуратор</span>
           </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f5eee8] mb-4">
@@ -85,7 +85,7 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
             
             {/* Step 1: Item type */}
             <div className="bg-[#1a140f] border border-[#33251a] rounded-2xl p-6">
-              <span className="text-xs uppercase tracking-wider text-[#c28e5c] font-semibold block mb-3">
+              <span className="text-xs uppercase tracking-wider text-[#f0a843] font-semibold block mb-3">
                 Шаг 1: Тип изделия
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -95,7 +95,7 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
                     onClick={() => setSelectedItem(item)}
                     className={`p-3.5 rounded-xl text-left transition-all border ${
                       selectedItem.id === item.id
-                        ? 'bg-[#291e16] border-[#c28e5c] text-[#f5eee8] shadow-md'
+                        ? 'bg-[#291e16] border-[#f0a843] text-[#f5eee8] shadow-md'
                         : 'bg-[#14100d] border-[#291e16] text-[#b0a093] hover:border-[#423123]'
                     }`}
                   >
@@ -111,7 +111,7 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
 
             {/* Step 2: Leather */}
             <div className="bg-[#1a140f] border border-[#33251a] rounded-2xl p-6">
-              <span className="text-xs uppercase tracking-wider text-[#c28e5c] font-semibold block mb-3">
+              <span className="text-xs uppercase tracking-wider text-[#f0a843] font-semibold block mb-3">
                 Шаг 2: Сорт и оттенок кожи
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -121,7 +121,7 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
                     onClick={() => setSelectedLeather(leather)}
                     className={`p-3.5 rounded-xl text-left transition-all border flex items-start gap-3 ${
                       selectedLeather.id === leather.id
-                        ? 'bg-[#291e16] border-[#c28e5c] text-[#f5eee8] shadow-md'
+                        ? 'bg-[#291e16] border-[#f0a843] text-[#f5eee8] shadow-md'
                         : 'bg-[#14100d] border-[#291e16] text-[#b0a093] hover:border-[#423123]'
                     }`}
                   >
@@ -140,7 +140,7 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
 
             {/* Step 3: Thread Color */}
             <div className="bg-[#1a140f] border border-[#33251a] rounded-2xl p-6">
-              <span className="text-xs uppercase tracking-wider text-[#c28e5c] font-semibold block mb-3">
+              <span className="text-xs uppercase tracking-wider text-[#f0a843] font-semibold block mb-3">
                 Шаг 3: Цвет вощеной нити (ручной седельный шов)
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -150,7 +150,7 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
                     onClick={() => setSelectedThread(thread)}
                     className={`p-3 rounded-xl text-center transition-all border flex flex-col items-center gap-2 ${
                       selectedThread.id === thread.id
-                        ? 'bg-[#291e16] border-[#c28e5c] text-[#f5eee8]'
+                        ? 'bg-[#291e16] border-[#f0a843] text-[#f5eee8]'
                         : 'bg-[#14100d] border-[#291e16] text-[#b0a093] hover:border-[#423123]'
                     }`}
                   >
@@ -166,7 +166,7 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
 
             {/* Step 4: Personalization & Packaging */}
             <div className="bg-[#1a140f] border border-[#33251a] rounded-2xl p-6 space-y-4">
-              <span className="text-xs uppercase tracking-wider text-[#c28e5c] font-semibold block">
+              <span className="text-xs uppercase tracking-wider text-[#f0a843] font-semibold block">
                 Шаг 4: Персонализация и упаковка
               </span>
 
@@ -188,14 +188,14 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
                       maxLength={12}
                       value={initialsText}
                       onChange={(e) => setInitialsText(e.target.value)}
-                      className="bg-[#241a12] border border-[#423123] rounded-lg px-3 py-1.5 text-xs text-[#f5eee8] focus:outline-none focus:border-[#c28e5c] w-36 sm:w-40"
+                      className="bg-[#241a12] border border-[#423123] rounded-lg px-3 py-1.5 text-xs text-[#f5eee8] focus:outline-none focus:border-[#f0a843] w-36 sm:w-40"
                     />
                   )}
                   <button
                     onClick={() => setHasInitials(!hasInitials)}
                     className={`w-6 h-6 rounded-md flex items-center justify-center border transition-all ${
                       hasInitials
-                        ? 'bg-[#c28e5c] border-[#c28e5c] text-[#12100e]'
+                        ? 'bg-[#f0a843] border-[#f0a843] text-[#0d0a07]'
                         : 'bg-[#1a140f] border-[#423123] text-transparent'
                     }`}
                   >
@@ -218,7 +218,7 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
                   onClick={() => setHasGiftBox(!hasGiftBox)}
                   className={`w-6 h-6 rounded-md flex items-center justify-center border transition-all shrink-0 ${
                     hasGiftBox
-                      ? 'bg-[#c28e5c] border-[#c28e5c] text-[#12100e]'
+                      ? 'bg-[#f0a843] border-[#f0a843] text-[#0d0a07]'
                       : 'bg-[#1a140f] border-[#423123] text-transparent'
                   }`}
                 >
@@ -232,10 +232,10 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
 
           {/* Result / Summary Column (5 cols) */}
           <div className="lg:col-span-5 sticky top-28">
-            <div className="bg-[#1b1510] border-2 border-[#c28e5c]/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-[#c28e5c]/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="bg-[#1b1510] border-2 border-[#f0a843]/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-40 h-40 bg-[#f0a843]/10 rounded-full blur-3xl pointer-events-none" />
 
-              <span className="text-xs uppercase tracking-wider text-[#c28e5c] font-semibold block mb-2">
+              <span className="text-xs uppercase tracking-wider text-[#f0a843] font-semibold block mb-2">
                 Ваша персональная конфигурация
               </span>
               <h3 className="font-display text-2xl font-bold text-[#f5eee8] mb-6">
@@ -257,20 +257,20 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
                   <span className="font-medium text-[#f5eee8] text-xs">{selectedThread.name}</span>
                 </div>
                 {hasInitials && (
-                  <div className="flex justify-between items-center text-[#c28e5c] text-xs">
+                  <div className="flex justify-between items-center text-[#f0a843] text-xs">
                     <span>Персонализация:</span>
                     <span>{initialsText ? `"${initialsText}"` : 'Да'} (+500 ₽)</span>
                   </div>
                 )}
                 {hasGiftBox && (
-                  <div className="flex justify-between items-center text-[#c28e5c] text-xs">
+                  <div className="flex justify-between items-center text-[#f0a843] text-xs">
                     <span>Подарочный бокс:</span>
                     <span>Да (+1 200 ₽)</span>
                   </div>
                 )}
                 <div className="flex justify-between items-center pt-2">
                   <span className="text-[#9e8f82]">Срок изготовления:</span>
-                  <span className="text-[#d9a56f] font-medium">{selectedItem.time}</span>
+                  <span className="text-[#f7be63] font-medium">{selectedItem.time}</span>
                 </div>
               </div>
 
@@ -293,7 +293,7 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
                   href={MASTER_VK_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-4 px-6 bg-gradient-to-r from-[#c28e5c] to-[#ab7542] hover:from-[#d19b67] hover:to-[#bd824c] text-[#12100e] font-bold text-center text-sm sm:text-base rounded-xl transition-all shadow-xl shadow-[#c28e5c]/20 flex items-center justify-center gap-2"
+                  className="w-full py-4 px-6 bg-gradient-to-r from-[#f0a843] to-[#ab7542] hover:from-[#f5b550] hover:to-[#bd824c] text-[#0d0a07] font-bold text-center text-sm sm:text-base rounded-xl transition-all shadow-xl shadow-[#f0a843]/20 flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" />
                   <span>Отправить Виталию в VK</span>
@@ -311,7 +311,7 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
                     </>
                   ) : (
                     <>
-                      <Copy className="w-4 h-4 text-[#c28e5c]" />
+                      <Copy className="w-4 h-4 text-[#f0a843]" />
                       <span>Скопировать текст заказа в буфер</span>
                     </>
                   )}
@@ -319,7 +319,7 @@ ${hasGiftBox ? '• Фирменная подарочная упаковка: Д
               </div>
 
               <div className="mt-4 flex items-center gap-2 text-[11px] text-[#7a6b5f]">
-                <Info className="w-3.5 h-3.5 text-[#c28e5c] shrink-0" />
+                <Info className="w-3.5 h-3.5 text-[#f0a843] shrink-0" />
                 <span>Мастер согласует точные размеры и фурнитуру перед стартом пошива.</span>
               </div>
 

@@ -14,13 +14,13 @@ export default function Portfolio() {
     : products.filter((item) => item.category === activeCategory);
 
   return (
-    <section id="catalog" className="py-24 bg-[#12100e] relative scroll-mt-24">
+    <section id="catalog" className="py-24 bg-[#0d0a07] relative scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
           <div>
-            <span className="text-xs uppercase tracking-[0.25em] text-[#c28e5c] font-semibold">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#f0a843] font-semibold">
               Витрина работ мастера
             </span>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f5eee8] mt-2">
@@ -40,7 +40,7 @@ export default function Portfolio() {
               onClick={() => setActiveCategory(cat.id)}
               className={`px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
                 activeCategory === cat.id
-                  ? 'bg-[#c28e5c] text-[#12100e] font-semibold shadow-lg shadow-[#c28e5c]/20'
+                  ? 'bg-[#f0a843] text-[#0d0a07] font-semibold shadow-lg shadow-[#f0a843]/20'
                   : 'bg-[#1e1813] text-[#b8a79a] hover:bg-[#2c221a] hover:text-[#f5eee8] border border-[#33251c]'
               }`}
             >
@@ -55,7 +55,7 @@ export default function Portfolio() {
             <div
               key={product.id}
               onClick={() => setSelectedProduct(product)}
-              className="group bg-[#191410] border border-[#302319] hover:border-[#c28e5c]/60 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between shadow-xl"
+              className="group bg-[#191410] border border-[#302319] hover:border-[#f0a843]/60 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between shadow-xl"
             >
               <div>
                 {/* Image Container: Full view (общий план) with object-contain */}
@@ -67,7 +67,7 @@ export default function Portfolio() {
                     loading="lazy"
                   />
                   {product.tag && (
-                    <span className="absolute top-3 left-3 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider bg-[#12100e]/90 backdrop-blur-md text-[#d9a56f] border border-[#c28e5c]/40 rounded-full shadow-md">
+                    <span className="absolute top-3 left-3 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider bg-[#0d0a07]/90 backdrop-blur-md text-[#f7be63] border border-[#f0a843]/40 rounded-full shadow-md">
                       {product.tag}
                     </span>
                   )}
@@ -76,11 +76,11 @@ export default function Portfolio() {
                 {/* Content */}
                 <div className="p-5">
                   <div className="flex items-center gap-1.5 text-xs text-[#8c7c70] mb-2.5">
-                    <Clock className="w-3.5 h-3.5 text-[#c28e5c]" />
+                    <Clock className="w-3.5 h-3.5 text-[#f0a843]" />
                     <span>Срок изготовления: {product.leadTime}</span>
                   </div>
 
-                  <h3 className="h-14 font-display text-lg font-bold text-[#f5eee8] group-hover:text-[#c28e5c] transition-colors line-clamp-2 mb-2 leading-snug">
+                  <h3 className="h-14 font-display text-lg font-bold text-[#f5eee8] group-hover:text-[#f0a843] transition-colors line-clamp-2 mb-2 leading-snug">
                     {product.title}
                   </h3>
 
@@ -94,10 +94,10 @@ export default function Portfolio() {
               <div className="px-5 pb-5 pt-3 border-t border-[#261c14] flex items-center justify-between">
                 <div>
                   <span className="text-[11px] text-[#807267] block uppercase tracking-wider">Ориентир цены</span>
-                  <span className="text-lg font-bold text-[#d9a56f]">{product.price}</span>
+                  <span className="text-lg font-bold text-[#f7be63]">{product.price}</span>
                 </div>
 
-                <div className="w-10 h-10 rounded-xl bg-[#241a13] border border-[#382b20] group-hover:bg-[#c28e5c] group-hover:border-[#c28e5c] text-[#c28e5c] group-hover:text-[#12100e] flex items-center justify-center transition-all shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-[#241a13] border border-[#382b20] group-hover:bg-[#f0a843] group-hover:border-[#f0a843] text-[#f0a843] group-hover:text-[#0d0a07] flex items-center justify-center transition-all shadow-sm">
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>
@@ -108,7 +108,7 @@ export default function Portfolio() {
         {/* Custom Order Callout */}
         <div className="mt-14 p-8 rounded-3xl bg-gradient-to-r from-[#211812] to-[#1a130e] border border-[#3d2c1f] flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#c28e5c]/10 border border-[#c28e5c]/30 flex items-center justify-center text-[#c28e5c] shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#f0a843]/10 border border-[#f0a843]/30 flex items-center justify-center text-[#f0a843] shrink-0">
               <Sparkles className="w-6 h-6" />
             </div>
             <div>
@@ -123,7 +123,7 @@ export default function Portfolio() {
 
           <a
             href="#customizer"
-            className="px-6 py-3.5 rounded-xl bg-[#c28e5c] hover:bg-[#d9a56f] text-[#12100e] font-bold text-sm whitespace-nowrap transition-all shadow-md"
+            className="px-6 py-3.5 rounded-xl bg-[#f0a843] hover:bg-[#f7be63] text-[#0d0a07] font-bold text-sm whitespace-nowrap transition-all shadow-md"
           >
             Собрать свой проект
           </a>

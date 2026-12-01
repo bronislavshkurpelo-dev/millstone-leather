@@ -34,7 +34,7 @@ export default function ProductModal({ product, onClose }) {
               className="max-h-[460px] w-full h-auto object-contain object-center drop-shadow-2xl"
             />
             {product.tag && (
-              <span className="absolute top-4 left-4 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider bg-[#c28e5c] text-[#12100e] rounded-full shadow-lg">
+              <span className="absolute top-4 left-4 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider bg-[#f0a843] text-[#0d0a07] rounded-full shadow-lg">
                 {product.tag}
               </span>
             )}
@@ -45,18 +45,18 @@ export default function ProductModal({ product, onClose }) {
             <div>
               <div className="flex items-center gap-3 text-xs text-[#a39487] mb-2.5">
                 <span className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#c28e5c]" />
+                  <Clock className="w-3.5 h-3.5 text-[#f0a843]" />
                   Срок изготовления: {product.leadTime}
                 </span>
                 <span>•</span>
-                <span className="text-[#c28e5c] font-medium">100% ручная сборка</span>
+                <span className="text-[#f0a843] font-medium">100% ручная сборка</span>
               </div>
 
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#f5eee8] mb-3 leading-snug">
                 {product.title}
               </h3>
 
-              <div className="text-2xl font-bold text-[#d9a56f] mb-4">
+              <div className="text-2xl font-bold text-[#f7be63] mb-4">
                 {product.price}
               </div>
 
@@ -71,14 +71,14 @@ export default function ProductModal({ product, onClose }) {
                 </span>
                 {product.details.map((detail, idx) => (
                   <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#d6c9bd]">
-                    <Check className="w-4 h-4 text-[#c28e5c] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-[#f0a843] shrink-0 mt-0.5" />
                     <span>{detail}</span>
                   </div>
                 ))}
               </div>
 
               <div className="p-3.5 rounded-xl bg-[#211913] border border-[#382b20] mb-6">
-                <div className="flex items-center gap-2 text-xs text-[#d9a56f] font-semibold mb-1">
+                <div className="flex items-center gap-2 text-xs text-[#f7be63] font-semibold mb-1">
                   <Sparkles className="w-4 h-4" />
                   <span>Индивидуальный пошив</span>
                 </div>
@@ -94,7 +94,7 @@ export default function ProductModal({ product, onClose }) {
                 href={MASTER_VK_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#c28e5c] to-[#ab7542] hover:from-[#d19b67] hover:to-[#bd824c] text-[#12100e] font-bold text-center text-sm transition-all shadow-lg shadow-[#c28e5c]/20 flex items-center justify-center gap-2"
+                className="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#f0a843] to-[#ab7542] hover:from-[#f5b550] hover:to-[#bd824c] text-[#0d0a07] font-bold text-center text-sm transition-all shadow-lg shadow-[#f0a843]/20 flex items-center justify-center gap-2"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Заказать эту модель в VK</span>

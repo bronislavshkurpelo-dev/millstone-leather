@@ -4,7 +4,7 @@ import { MASTER_VK_LINK } from '../data/products';
 
 export default function MasterStory() {
   return (
-    <section id="about" className="py-24 bg-[#12100e] relative overflow-hidden scroll-mt-24">
+    <section id="about" className="py-24 bg-[#0d0a07] relative overflow-hidden scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
@@ -18,23 +18,23 @@ export default function MasterStory() {
                 alt="Ремешок из кожи аллигатора на золотые часы Franck Muller"
                 className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 drop-shadow-2xl"
               />
-              <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-xl bg-[#12100e]/90 backdrop-blur-md border border-[#c28e5c]/30 text-xs text-[#e8dfd8] shadow-lg flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#c28e5c]" />
+              <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-xl bg-[#0d0a07]/90 backdrop-blur-md border border-[#f0a843]/30 text-xs text-[#e8dfd8] shadow-lg flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#f0a843]" />
                 <span className="font-medium">Кожа аллигатора • Franck Muller</span>
               </div>
             </div>
 
             {/* Master Identity Card - clean standalone block without any overlapping */}
-            <div className="bg-[#1c1611] border border-[#c28e5c]/30 p-5 rounded-2xl shadow-xl">
+            <div className="bg-[#1c1611] border border-[#f0a843]/30 p-5 rounded-2xl shadow-xl">
               <div className="flex items-center gap-3.5 mb-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#c28e5c]/15 border border-[#c28e5c]/30 flex items-center justify-center text-[#c28e5c] shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#f0a843]/15 border border-[#f0a843]/30 flex items-center justify-center text-[#f0a843] shrink-0">
                   <Compass className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="text-sm font-bold text-[#f5eee8]">
                     Виталий Жерновой
                   </div>
-                  <div className="text-xs text-[#c28e5c] font-medium">
+                  <div className="text-xs text-[#f0a843] font-medium">
                     Норильск ➔ Санкт-Петербург
                   </div>
                 </div>
@@ -48,7 +48,7 @@ export default function MasterStory() {
 
           {/* Story Content Column (7 cols) */}
           <div className="lg:col-span-7">
-            <span className="text-xs uppercase tracking-[0.25em] text-[#c28e5c] font-semibold">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#f0a843] font-semibold">
               О мастере и бренде
             </span>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f5eee8] mt-2 mb-6 leading-tight">
@@ -57,7 +57,7 @@ export default function MasterStory() {
 
             <div className="space-y-4 text-[#a8998d] text-sm sm:text-base leading-relaxed">
               <p>
-                Меня зовут <strong className="text-[#f5eee8] font-semibold">Виталий Жерновой</strong>. Бренд <strong className="text-[#c28e5c] font-semibold">Millstone</strong> появился как ответ на засилье пластика и прессованной кожи: я создаю вещи, которые приятно держать в руках и которые служат десятилетиями.
+                Меня зовут <strong className="text-[#f5eee8] font-semibold">Виталий Жерновой</strong>. Бренд <strong className="text-[#f0a843] font-semibold">Millstone</strong> появился как ответ на засилье пластика и прессованной кожи: я создаю вещи, которые приятно держать в руках и которые служат десятилетиями.
               </p>
               <p>
                 Начав путь кожевника на севере — в Норильске, я перевез мастерскую в <strong className="text-[#f5eee8] font-semibold">Санкт-Петербург</strong>. Строгая северная эстетика, четкие линии и уважение к честному труду стали основой каждого изделия.
@@ -70,7 +70,7 @@ export default function MasterStory() {
             {/* Values micro-grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-8 mt-8 border-t border-[#2d2218]">
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#271d15] flex items-center justify-center text-[#c28e5c] shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-lg bg-[#271d15] flex items-center justify-center text-[#f0a843] shrink-0 mt-0.5">
                   <Hammer className="w-4 h-4" />
                 </div>
                 <div>
@@ -80,7 +80,7 @@ export default function MasterStory() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#271d15] flex items-center justify-center text-[#c28e5c] shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-lg bg-[#271d15] flex items-center justify-center text-[#f0a843] shrink-0 mt-0.5">
                   <HeartHandshake className="w-4 h-4" />
                 </div>
                 <div>
@@ -96,7 +96,7 @@ export default function MasterStory() {
                 href={MASTER_VK_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#c28e5c] hover:bg-[#d9a56f] text-[#12100e] font-bold text-sm transition-all shadow-lg shadow-[#c28e5c]/20"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#f0a843] hover:bg-[#f7be63] text-[#0d0a07] font-bold text-sm transition-all shadow-lg shadow-[#f0a843]/20"
               >
                 <span>Личная страница Виталия в VK</span>
                 <span>→</span>

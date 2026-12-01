@@ -9,17 +9,46 @@
   }
 }
 
+/* Signature Millstone Vintage Brush Script Logo */
+.font-logo {
+  font-family: 'Pacifico', cursive;
+}
+
+/* Reference-inspired warm honey-amber (#ffb95a) radial vignette surface */
+.logo-vignette-bg {
+  background: radial-gradient(
+    ellipse 74% 70% at 50% 50%,
+    #ffb95a 0%,
+    #f2a53c 44%,
+    #b66d1b 74%,
+    #2a1808 93%,
+    #0a0704 100%
+  );
+}
+
+/* Hero amber vignette aura behind centerpiece cliché logo */
+.hero-amber-aura {
+  background: radial-gradient(
+    ellipse 64% 60% at 50% 50%,
+    rgba(255, 185, 90, 0.98) 0%,
+    rgba(242, 165, 60, 0.9) 38%,
+    rgba(196, 122, 34, 0.45) 64%,
+    rgba(56, 32, 10, 0.12) 84%,
+    rgba(13, 10, 7, 0) 100%
+  );
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #12100e;
+  background: #0d0a07;
 }
 ::-webkit-scrollbar-thumb {
-  background: #382c23;
+  background: #3d2c1a;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c28e5c;
+  background: #f0a843;
 }

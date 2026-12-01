@@ -32,7 +32,7 @@ export default function CookieBanner({ onOpenLegal }) {
   return (
     <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:max-w-md z-40 bg-[#19140f]/95 border border-[#3d2c1f] p-4 sm:p-5 rounded-2xl shadow-2xl backdrop-blur-md text-xs text-[#d6c7bc] animate-in fade-in slide-in-from-bottom-4 duration-300">
       <div className="flex items-start gap-3">
-        <div className="w-8 h-8 rounded-xl bg-[#c28e5c]/15 border border-[#c28e5c]/30 text-[#c28e5c] flex items-center justify-center shrink-0 mt-0.5">
+        <div className="w-8 h-8 rounded-xl bg-[#f0a843]/15 border border-[#f0a843]/30 text-[#f0a843] flex items-center justify-center shrink-0 mt-0.5">
           <ShieldCheck className="w-4 h-4" />
         </div>
 
@@ -41,7 +41,7 @@ export default function CookieBanner({ onOpenLegal }) {
             Мы используем файлы cookie для корректной работы сайта. Оставаясь на сайте, вы соглашаетесь с{' '}
             <button
               onClick={() => onOpenLegal('privacy')}
-              className="text-[#c28e5c] hover:underline font-semibold"
+              className="text-[#f0a843] hover:underline font-semibold"
             >
               Политикой конфиденциальности
             </button>{' '}
@@ -51,7 +51,7 @@ export default function CookieBanner({ onOpenLegal }) {
           <div className="flex items-center gap-2.5 mt-3">
             <button
               onClick={handleAccept}
-              className="py-1.5 px-4 rounded-lg bg-[#c28e5c] hover:bg-[#d9a56f] text-[#12100e] font-bold text-xs transition-colors"
+              className="py-1.5 px-4 rounded-lg bg-[#f0a843] hover:bg-[#f7be63] text-[#0d0a07] font-bold text-xs transition-colors"
             >
               Принять
             </button>

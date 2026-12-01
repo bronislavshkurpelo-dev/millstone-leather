@@ -1,6 +1,7 @@
 import React from 'react';
 import { MASTER_VK_LINK } from '../data/products';
 import { ExternalLink, Lock, ShieldCheck, Scale } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 export default function Footer({ onOpenAdmin, onOpenLegal }) {
   const currentYear = new Date().getFullYear();
@@ -13,41 +14,39 @@ export default function Footer({ onOpenAdmin, onOpenLegal }) {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-[#1c1510]">
           
           {/* Brand & Tagline */}
-          <div className="text-center md:text-left">
-            <span className="font-display text-xl font-bold tracking-[0.2em] text-[#f5eee8] block">
-              MILLSTONE
-            </span>
-            <p className="text-[11px] text-[#736357] mt-1">
+          <div className="text-center md:text-left flex flex-col items-center md:items-start">
+            <BrandLogo variant="badge" size="sm" />
+            <p className="text-[11px] text-[#8a7662] mt-2">
               Авторские изделия из натуральной кожи ручной работы • Санкт-Петербург
             </p>
           </div>
 
           {/* Navigation Links */}
           <div className="flex flex-wrap items-center justify-center gap-6">
-            <a href="#catalog" className="hover:text-[#c28e5c] transition-colors">
+            <a href="#catalog" className="hover:text-[#f0a843] transition-colors">
               Каталог
             </a>
-            <a href="#customizer" className="hover:text-[#c28e5c] transition-colors">
+            <a href="#customizer" className="hover:text-[#f0a843] transition-colors">
               Калькулятор
             </a>
-            <a href="#philosophy" className="hover:text-[#c28e5c] transition-colors">
+            <a href="#philosophy" className="hover:text-[#f0a843] transition-colors">
               О ремесле
             </a>
             <a
               href={MASTER_VK_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#c28e5c] transition-colors flex items-center gap-1"
+              className="hover:text-[#f0a843] transition-colors flex items-center gap-1"
             >
               <span>VK профиль</span>
               <ExternalLink className="w-3 h-3" />
             </a>
             <button
               onClick={onOpenAdmin}
-              className="hover:text-[#c28e5c] text-[#78695d] transition-colors flex items-center gap-1.5 py-1 px-2.5 rounded-lg border border-[#2b2017] hover:border-[#c28e5c]/40 text-[11px]"
+              className="hover:text-[#f0a843] text-[#78695d] transition-colors flex items-center gap-1.5 py-1 px-2.5 rounded-lg border border-[#2b2017] hover:border-[#f0a843]/40 text-[11px]"
               title="Панель добавления и редактирования изделий"
             >
-              <Lock className="w-3 h-3 text-[#c28e5c]" />
+              <Lock className="w-3 h-3 text-[#f0a843]" />
               <span>Вход для мастера</span>
             </button>
           </div>
@@ -61,23 +60,23 @@ export default function Footer({ onOpenAdmin, onOpenLegal }) {
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-2 text-[#948477]">
             <button
               onClick={() => onOpenLegal && onOpenLegal('privacy')}
-              className="hover:text-[#c28e5c] transition-colors flex items-center gap-1.5 underline decoration-[#3d2e23] hover:decoration-[#c28e5c]"
+              className="hover:text-[#f0a843] transition-colors flex items-center gap-1.5 underline decoration-[#3d2e23] hover:decoration-[#f0a843]"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#c28e5c]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#f0a843]" />
               <span>Политика конфиденциальности (152-ФЗ)</span>
             </button>
 
             <button
               onClick={() => onOpenLegal && onOpenLegal('terms')}
-              className="hover:text-[#c28e5c] transition-colors flex items-center gap-1.5 underline decoration-[#3d2e23] hover:decoration-[#c28e5c]"
+              className="hover:text-[#f0a843] transition-colors flex items-center gap-1.5 underline decoration-[#3d2e23] hover:decoration-[#f0a843]"
             >
-              <Scale className="w-3.5 h-3.5 text-[#c28e5c]" />
+              <Scale className="w-3.5 h-3.5 text-[#f0a843]" />
               <span>Пользовательское соглашение и оферта</span>
             </button>
 
             <button
               onClick={() => onOpenLegal && onOpenLegal('consent')}
-              className="hover:text-[#c28e5c] transition-colors underline decoration-[#3d2e23] hover:decoration-[#c28e5c]"
+              className="hover:text-[#f0a843] transition-colors underline decoration-[#3d2e23] hover:decoration-[#f0a843]"
             >
               Согласие на обработку персональных данных
             </button>

@@ -9,7 +9,7 @@ export default function OrderSteps() {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#c28e5c] font-semibold">
+          <span className="text-xs uppercase tracking-[0.25em] text-[#f0a843] font-semibold">
             Простой и понятный процесс
           </span>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f5eee8] mt-2 mb-4">
@@ -25,10 +25,10 @@ export default function OrderSteps() {
           {WORK_STEPS.map((item, idx) => (
             <div
               key={idx}
-              className="bg-[#1b1510] border border-[#332419] rounded-2xl p-6 relative flex flex-col justify-between hover:border-[#c28e5c]/40 transition-colors"
+              className="bg-[#1b1510] border border-[#332419] rounded-2xl p-6 relative flex flex-col justify-between hover:border-[#f0a843]/40 transition-colors"
             >
               <div>
-                <span className="font-display text-3xl sm:text-4xl font-extrabold text-[#c28e5c]/40 block mb-4">
+                <span className="font-display text-3xl sm:text-4xl font-extrabold text-[#f0a843]/40 block mb-4">
                   {item.step}
                 </span>
                 <h3 className="font-display text-lg font-bold text-[#f5eee8] mb-2">
@@ -40,7 +40,7 @@ export default function OrderSteps() {
               </div>
 
               {idx < WORK_STEPS.length - 1 && (
-                <div className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-[#241a12] border border-[#423123] text-center text-xs leading-5 text-[#c28e5c]">
+                <div className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-[#241a12] border border-[#423123] text-center text-xs leading-5 text-[#f0a843]">
                   →
                 </div>
               )}
@@ -52,7 +52,7 @@ export default function OrderSteps() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
           
           <div className="bg-[#1e1712] border border-[#38281d] rounded-2xl p-6 flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-[#291f16] flex items-center justify-center text-[#c28e5c] shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#291f16] flex items-center justify-center text-[#f0a843] shrink-0">
               <Truck className="w-5 h-5" />
             </div>
             <div>
@@ -66,7 +66,7 @@ export default function OrderSteps() {
           </div>
 
           <div className="bg-[#1e1712] border border-[#38281d] rounded-2xl p-6 flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-[#291f16] flex items-center justify-center text-[#c28e5c] shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#291f16] flex items-center justify-center text-[#f0a843] shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -80,7 +80,7 @@ export default function OrderSteps() {
           </div>
 
           <div className="bg-[#1e1712] border border-[#38281d] rounded-2xl p-6 flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-[#291f16] flex items-center justify-center text-[#c28e5c] shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#291f16] flex items-center justify-center text-[#f0a843] shrink-0">
               <RefreshCw className="w-5 h-5" />
             </div>
             <div>
