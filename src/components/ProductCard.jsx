@@ -46,7 +46,7 @@ export default function ProductCard({ product }) {
     <article
       onClick={openProduct}
       onMouseLeave={() => hasCarousel && setActiveSlide(0)}
-      className="group bg-[#1E160E] rounded-2xl p-2.5 sm:p-3 border border-[#362617] hover:border-[#FFB95A] hover:shadow-xl hover:shadow-black/40 transition-all duration-200 cursor-pointer flex flex-col justify-between"
+      className="group h-full bg-[#1E160E] rounded-2xl p-2.5 sm:p-3 border border-[#362617] hover:border-[#FFB95A] hover:shadow-xl hover:shadow-black/40 transition-all duration-200 cursor-pointer flex flex-col justify-between"
     >
       <div>
         {/* Ozon-style Tall Product Photo Container with Image Carousel */}

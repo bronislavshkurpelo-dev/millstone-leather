@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowRight, Sliders } from 'lucide-react';
+import React, { useRef, useState, useEffect } from 'react';
+import { ArrowRight, Sliders, ChevronLeft, ChevronRight } from 'lucide-react';
 import Hero from '../components/Hero';
 import ProductCard from '../components/ProductCard';
 import { useProducts } from '../hooks/useProducts';
@@ -18,8 +18,32 @@ const CRAFT_TAGS = [
 
 export default function HomePage() {
   const { products } = useProducts();
-  const featured = products.slice(0, 4);
+  const featured = products.slice(0, 12);
   const showcaseRail = products.slice(0, 10);
+
+  const popularRef = useRef(null);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(true);
+
+  const updateScrollButtons = () => {
+    const el = popularRef.current;
+    if (!el) return;
+    setCanLeft(el.scrollLeft > 8);
+    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  };
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener('resize', updateScrollButtons);
+    return () => window.removeEventListener('resize', updateScrollButtons);
+  }, [products.length]);
+
+  const scrollPopular = (direction) => {
+    const el = popularRef.current;
+    if (!el) return;
+    const step = Math.max(260, el.clientWidth * 0.78);
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
 
   return (
     <div>
@@ -40,7 +64,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Featured Catalog Preview (Top 4 Ozon-style cards) */}
+      {/* Featured Catalog Scrollable Shelf (Ozon-style horizontal carousel) */}
       <section className="py-10 sm:py-14 bg-[#130D07]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
@@ -50,26 +74,65 @@ export default function HomePage() {
                 Популярные работы
               </h2>
               <p className="text-xs sm:text-sm text-[#A8947C] mt-0.5">
-                Реальные изделия мастерской — отшиваем под ваши мерки
+                Листайте подборку или откройте весь каталог
               </p>
             </div>
 
-            <Link
-              to="/catalog"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1F160E] hover:bg-[#2B1F14] border border-[#382717] text-xs font-bold text-[#FFB95A] transition-colors shrink-0"
-            >
-              <span>Весь каталог ({products.length})</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex items-center gap-2 shrink-0">
+              {/* Prev / Next Scroll Buttons */}
+              <button
+                type="button"
+                onClick={() => scrollPopular(-1)}
+                disabled={!canLeft}
+                aria-label="Листать влево"
+                className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all ${
+                  canLeft
+                    ? 'bg-[#1F160E] hover:bg-[#FFB95A] text-[#FFB95A] hover:text-[#0E0A06] border-[#382717] cursor-pointer'
+                    : 'bg-[#171009] text-[#574636] border-[#291C10] cursor-not-allowed'
+                }`}
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollPopular(1)}
+                disabled={!canRight}
+                aria-label="Листать вправо"
+                className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all ${
+                  canRight
+                    ? 'bg-[#1F160E] hover:bg-[#FFB95A] text-[#FFB95A] hover:text-[#0E0A06] border-[#382717] cursor-pointer'
+                    : 'bg-[#171009] text-[#574636] border-[#291C10] cursor-not-allowed'
+                }`}
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+
+              <Link
+                to="/catalog"
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1F160E] hover:bg-[#2B1F14] border border-[#382717] text-xs font-bold text-[#FFB95A] transition-colors ml-1"
+              >
+                <span>Весь каталог ({products.length})</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div
+            ref={popularRef}
+            onScroll={updateScrollButtons}
+            className="flex gap-3 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth overscroll-x-contain touch-pan-x no-scrollbar pb-2"
+          >
             {featured.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <div
+                key={product.id}
+                className="w-[47%] sm:w-[42%] md:w-[31%] lg:w-[23.5%] shrink-0 snap-start flex flex-col"
+              >
+                <ProductCard product={product} />
+              </div>
             ))}
           </div>
 
-          <div className="mt-6 text-center sm:hidden">
+          <div className="mt-5 text-center sm:hidden">
             <Link
               to="/catalog"
               className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#1F160E] border border-[#382717] text-sm font-bold text-[#FFB95A]"
