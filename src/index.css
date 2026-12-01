@@ -38,6 +38,84 @@
   );
 }
 
+/* Dynamic leathercraft animations */
+@keyframes stitch-flow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes ember-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.animate-stitch-flow {
+  animation: stitch-flow 12s linear infinite;
+}
+
+.animate-slow-spin {
+  animation: slow-spin 55s linear infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 48s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee,
+.marquee-wrap:hover .animate-marquee-slow {
+  animation-play-state: paused;
+}
+
+.animate-ember {
+  animation: ember-pulse 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stitch-flow,
+  .animate-slow-spin,
+  .animate-marquee,
+  .animate-marquee-slow,
+  .animate-ember {
+    animation: none !important;
+  }
+}
+
 /* Hide scrollbars on horizontal filter bars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
