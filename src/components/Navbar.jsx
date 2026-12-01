@@ -137,29 +137,31 @@ export default function Navbar({ onOpenAdmin }) {
       {/* Subtle animated golden stitch seam along header bottom */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 1440 2"
+        viewBox="0 0 1440 4"
         preserveAspectRatio="none"
-        className="w-full h-[2px] block opacity-40 pointer-events-none"
+        className="w-full h-[3px] block pointer-events-none"
       >
         <defs>
-          <linearGradient id="navStitchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="navStitchGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0">
             <stop offset="0%" stopColor="#FFB95A" stopOpacity="0" />
-            <stop offset="15%" stopColor="#FFB95A" stopOpacity="0.55" />
-            <stop offset="85%" stopColor="#FFB95A" stopOpacity="0.55" />
+            <stop offset="12%" stopColor="#FFB95A" stopOpacity="0.55" />
+            <stop offset="50%" stopColor="#FFB95A" stopOpacity="0.8" />
+            <stop offset="88%" stopColor="#FFB95A" stopOpacity="0.55" />
             <stop offset="100%" stopColor="#FFB95A" stopOpacity="0" />
           </linearGradient>
         </defs>
         <line
           x1="0"
-          y1="1"
+          y1="2"
           x2="1440"
-          y2="1"
+          y2="2"
           stroke="url(#navStitchGrad)"
-          strokeWidth="1.2"
-          strokeDasharray="7 8"
+          strokeWidth="1.8"
+          strokeDasharray="9 9"
           strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
           className="animate-stitch-flow"
-          style={{ animationDuration: '24s' }}
+          style={{ animationDuration: '18s' }}
         />
       </svg>
     </header>
